@@ -150,7 +150,7 @@
 @media (max-width:760px){#ww .intro{grid-template-columns:1fr}#ww .intro-f{display:none}#ww .lede{font-size:14px}}
 #ww #ww-s4:not([hidden]){display:grid;grid-template-columns:auto minmax(200px,280px);column-gap:28px;align-content:start;justify-content:start}
 #ww #ww-s4 > *{grid-column:2}
-#ww #ww-s4 > .pcflip{grid-column:1;grid-row:1 / span 6;width:min(calc(100vw - 470px),calc((var(--fh,640px) - 72px) * .8));margin:0}
+#ww #ww-s4 > .pcflip{grid-column:1;grid-row:1 / span 6;width:min(calc(100vw - 470px),calc((var(--fh,640px) - 72px) * .5625));margin:0}
 #ww #ww-s4 > h2{margin-top:4px}
 #ww #ww-s4 .row{flex-direction:column;align-items:stretch;margin-top:14px}
 @media (max-width:760px){#ww #ww-s4:not([hidden]){display:block}#ww #ww-s4 > .pcflip{width:100%;margin:0 0 12px}#ww #ww-s4 .row{flex-direction:row;margin-top:0}}
@@ -312,6 +312,29 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
 #ww .mem-url b{font-weight:600}
 #ww .mem .mem-credit{font-size:.95cqw;color:#2e7d4f;margin:.9cqw 0 0;line-height:1.4;letter-spacing:.02em}
 @media (max-width:760px){#ww #ww-s4 > .pcflip{width:100%}}
+#ww .mem.van{aspect-ratio:9/16;background:#120d08;color:#f3ead8}
+#ww .van-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none!important;display:block}
+#ww .van-top{position:absolute;left:0;right:0;top:0;padding:8cqw 7cqw 16cqw;text-align:center;background:linear-gradient(#0d0906f2 0%,#0d0906c8 55%,#0d090600 100%)}
+#ww .van-k{font:600 2.3cqw "Pontano Sans",sans-serif;letter-spacing:.34em;color:#c9a55a;margin:0;text-transform:uppercase}
+#ww .van-k span{letter-spacing:.34em}
+#ww .van-title{font:400 8.6cqw/1.08 "Tenor Sans",serif;margin:3.4cqw 0 2.4cqw;color:#f6eedd;text-transform:none;letter-spacing:0;text-shadow:0 .4cqw 2cqw #000a}
+#ww .van-rare{display:inline-block;font:600 2.2cqw "Pontano Sans",sans-serif;letter-spacing:.3em;color:#120d08;background:#c9a55a;padding:1cqw 2.4cqw;margin:0 0 3.4cqw}
+#ww .van-read{font:400 3.6cqw/1.45 "Tenor Sans",serif;font-style:italic;margin:0 auto;max-width:78cqw;color:#efe4cf;text-shadow:0 .3cqw 1.5cqw #000c}
+#ww .van-bot{position:absolute;left:0;right:0;bottom:0;padding:22cqw 7cqw 6cqw;background:linear-gradient(#0d090600 0%,#0d0906d0 26%,#0d0906f5 100%)}
+#ww .van-h{font:600 2cqw "Pontano Sans",sans-serif;letter-spacing:.34em;color:#c9a55a;margin:0 0 2cqw;text-align:center}
+#ww .van-sym{list-style:none;margin:0 0 4cqw;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2cqw 4cqw}
+#ww .van-sym li{font:400 2.5cqw/1.35 "Pontano Sans",sans-serif;color:#d9ccb4}
+#ww .van-sym b{display:block;font:400 3cqw/1.2 "Tenor Sans",serif;color:#f6eedd;text-transform:capitalize}
+#ww .van-th{display:flex;justify-content:center;gap:1.6cqw;margin:0 0 3.4cqw}
+#ww .van-th button{all:unset;cursor:pointer;width:9.6cqw;text-align:center}
+#ww .van-th img{display:block;width:9.6cqw;height:9.6cqw;object-fit:cover;border:.5cqw solid #c9a55a;box-sizing:border-box;max-width:none!important}
+#ww .van-th span{display:block;font:600 1.5cqw "Pontano Sans",sans-serif;letter-spacing:.14em;color:#c9a55a;margin-top:.8cqw;text-transform:uppercase}
+#ww .van-msg{display:block;margin:0 0 3cqw}
+#ww .mem.van textarea.pc-note{display:block;width:100%;background:transparent;border:0;border-top:.25cqw solid #c9a55a66;border-bottom:.25cqw solid #c9a55a66;color:#f6eedd;font:italic 400 3.4cqw/1.4 "Tenor Sans",serif;text-align:center;padding:1.6cqw 0;resize:none;height:auto;min-height:0;box-shadow:none;outline:none;background-image:none}
+#ww .mem.van textarea.pc-note::placeholder{color:#c9a55a;opacity:.85}
+#ww .van-url{font-size:2.1cqw;letter-spacing:.24em;margin:0;text-align:center;color:#f3ead8}
+#ww .van-url b{font-weight:600}
+#ww .van-credit{font-size:1.45cqw;color:#b8a88c;margin:1.6cqw 0 0;text-align:center;line-height:1.45}
 #ww footer{color:var(--quiet);font-size:13px;border-top:1px solid var(--line)}
 </style>
 
@@ -387,30 +410,32 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
   </section>
   <section class="panel txt p4" aria-label="Step 3, your memento">
     <div class="step" id="ww-s4" hidden>
-      <h2>3. Your Memento Terrae</h2>
-      <p class="sub">Write your message, then share it, print it or frame it.</p>
+      <h2>3. Your Vanitas</h2>
+      <p class="sub">Your map has been read. This still life was made for you: add a line if you like, then share it.</p>
       <div class="pcflip" id="ww-pcflip">
-      <div class="mem" id="ww-pc" aria-label="Your Memento Terrae">
-        <canvas class="mem-bg" id="ww-membg"></canvas>
-        <div class="mem-card">
-          <p class="mem-k">🌙 Memento Terrae 🌙</p>
-          <h3 class="mem-place"><span id="ww-pcfrom"></span><svg class="mem-oval" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M22 46 C 8 14, 270 2, 290 32 C 302 64, 50 82, 14 54 C 2 40, 70 18, 168 16" fill="none" stroke="#7b1fa2" stroke-width="3" stroke-linecap="round"/></svg></h3>
-          <p class="mem-date" id="ww-pcfeel"></p>
-          <div class="mem-mid">
-            <div class="pc-l mem-map" id="ww-pcmapbox"></div>
-            <label class="pc-msg mem-msg"><span>MESSAGE</span><textarea class="pc-note" id="ww-note" maxlength="120" aria-label="Write your message on your memento" placeholder="Tap here to write your message…"></textarea><p class="pc-note" id="ww-pcnote" hidden></p></label>
-          </div>
-          <div class="pc-idx mem-idx" id="ww-pcgrid"></div>
-          <p class="mem-end">Look again at the place where you are.</p>
-          <p class="mem-url"><b>WHO HOLDS THE SKY</b> · <span id="ww-pcurl"></span></p>
-          <p class="pc-credit mem-credit" id="ww-pccredit"></p>
+      <div class="mem van" id="ww-pc" aria-label="Your vanitas">
+        <img class="van-img" id="ww-vimg" alt="">
+        <div class="van-top">
+          <p class="van-k">MEMENTO TERRAE · <span id="ww-pcfrom"></span></p>
+          <h3 class="van-title" id="ww-vtitle"></h3>
+          <p class="van-rare" id="ww-vrare"></p>
+          <p class="van-read" id="ww-vread"></p>
         </div>
+        <div class="van-bot">
+          <p class="van-h">YOUR VANITAS HOLDS</p>
+          <ul class="van-sym" id="ww-vsym"></ul>
+          <div class="van-th" id="ww-vthumbs"></div>
+          <label class="van-msg"><textarea class="pc-note" id="ww-note" maxlength="90" rows="2" aria-label="Add a line to your vanitas" placeholder="Tap to add a line of your own…"></textarea><p class="pc-note" id="ww-pcnote" hidden></p></label>
+          <p class="van-url"><b>WHO HOLDS THE SKY</b> · <span id="ww-pcurl"></span></p>
+          <p class="van-credit"><span id="ww-vcredit"></span></p>
+        </div>
+        <div hidden><p id="ww-pcfeel"></p><div class="pc-l" id="ww-pcmapbox"></div><div id="ww-pcgrid"></div><p id="ww-pccredit"></p></div>
         <span id="ww-pccap" hidden></span><span id="ww-pccapd" hidden></span>
       </div>
       </div>
       <div class="row">
         <button type="button" id="ww-share">Share it</button>
-        <button type="button" class="ghost" id="ww-print">Download to print (PDF)</button>
+        <button type="button" class="ghost" id="ww-print">Save the picture</button>
         <button type="button" class="ghost" id="ww-email">Email it</button>
         <button type="button" class="ghost" id="ww-toexplore">Finish →</button>
       </div>
@@ -1072,7 +1097,7 @@ const loadJS = u => new Promise((ok, no) => { if (document.querySelector('script
 const viaRelay = u => !u || /^data:|openstreetmap\.org|nasa\.gov|wellcomecollection\.org|europeana\.eu|harvard\.edu|wsrv\.nl/.test(u) ? u : 'https://wsrv.nl/?url=' + encodeURIComponent(u);
 const escH = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const H2I = 'https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js';
-const memName = ext => 'Memento Terrae ' + state.place.name.split(',')[0].trim().replace(/[^\p{L}\p{N} ]/gu, '').trim() + '.' + ext;
+const memName = ext => 'My Vanitas ' + state.place.name.split(',')[0].trim().replace(/[^\p{L}\p{N} ]/gu, '').trim() + '.' + ext;
 async function memImage(type) {
   const pc = $('ww-pc'), note = $('ww-note'), ph = note.placeholder, swapped = [];
   await loadJS(H2I);
@@ -1081,7 +1106,7 @@ async function memImage(type) {
     note.placeholder = '';
     await Promise.all([...pc.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
     try { await document.fonts.ready; } catch (e) {}
-    const opt = { pixelRatio: 1080 / pc.offsetWidth, quality: .93, backgroundColor: '#1f4d2b', includeQueryParams: true, imagePlaceholder: 'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==' };
+    const opt = { pixelRatio: 1080 / pc.offsetWidth, quality: .93, backgroundColor: '#120d08', includeQueryParams: true, imagePlaceholder: 'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==' };
     return type === 'png' ? await htmlToImage.toBlob(pc, opt) : await htmlToImage.toJpeg(pc, opt);
   } finally {
     note.placeholder = ph; swapped.forEach(([im, u]) => { im.removeAttribute('crossorigin'); im.src = u; });
@@ -1090,35 +1115,29 @@ async function memImage(type) {
 let memFile = null;
 $('ww-share').onclick = async () => {
   const st = $('ww-pcstatus'), btn = $('ww-share');
-  const city = state.place.name.split(',')[0].trim(), text = 'My memento terrae from ' + city + '. Make your own: https://' + SITE;
-  if (memFile) { try { await navigator.share({ files: [memFile], title: 'Memento Terrae', text }); st.textContent = ''; } catch (e) {} memFile = null; btn.textContent = 'Share it'; return; }
-  if (btn.disabled) return; btn.disabled = true; st.textContent = 'Making your memento…';
+  const city = state.place.name.split(',')[0].trim(), text = 'My vanitas from ' + city + ': ' + $('ww-vtitle').textContent + '. Find yours: https://' + SITE;
+  if (memFile) { try { await navigator.share({ files: [memFile], title: 'My Vanitas', text }); st.textContent = ''; } catch (e) {} memFile = null; btn.textContent = 'Share it'; return; }
+  if (btn.disabled) return; btn.disabled = true; st.textContent = 'Making your vanitas…';
   try {
     const blob = await memImage('png'), file = new File([blob], memName('png'), { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: 'Memento Terrae', text }); st.textContent = ''; }
-      catch (e) { if (e && e.name === 'NotAllowedError') { memFile = file; btn.textContent = 'Tap to share ↗'; st.textContent = 'Your memento is ready. Tap the button again to share it.'; } else st.textContent = ''; }
+      try { await navigator.share({ files: [file], title: 'My Vanitas', text }); st.textContent = ''; }
+      catch (e) { if (e && e.name === 'NotAllowedError') { memFile = file; btn.textContent = 'Tap to share ↗'; st.textContent = 'Your vanitas is ready. Tap the button again to share it.'; } else st.textContent = ''; }
     } else {
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = memName('png'); document.body.append(a); a.click(); a.remove();
-      st.textContent = 'Your memento is saved as a picture, sized for Instagram. Text it, post it or email it.';
+      st.textContent = 'Your vanitas is saved as a tall picture, ready for your story or a text.';
     }
-  } catch (e) { st.textContent = 'Sorry, your memento could not be made this time. Please try again.'; }
+  } catch (e) { st.textContent = 'Sorry, your vanitas could not be made this time. Please try again.'; }
   finally { btn.disabled = false; }
 };
 $('ww-print').onclick = async () => {
-  const st = $('ww-pcstatus'), btn = $('ww-print'), pc = $('ww-pc');
-  if (btn.disabled) return; btn.disabled = true; st.textContent = 'Making your print…';
+  const st = $('ww-pcstatus'), btn = $('ww-print');
+  if (btn.disabled) return; btn.disabled = true; st.textContent = 'Making your vanitas\u2026';
   try {
-    await loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
-    const img = await memImage('jpeg');
-    const pdf = new jspdf.jsPDF({ orientation: 'portrait', unit: 'in', format: [8, 10] });
-    pdf.addImage(img, 'JPEG', 0, 0, 8, 10);
-    const k = 8 / pc.offsetWidth, off = el => { let x = 0, y = 0; for (let n = el; n && n !== pc; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return [x, y]; };
-    pc.querySelectorAll('[data-i]').forEach(el => { const o = yours[+el.dataset.i].o, [x, y] = off(el); if (o.url) pdf.link(x * k, y * k, el.offsetWidth * k, el.offsetHeight * k, { url: o.url }); });
-    const u = pc.querySelector('.mem-url'); if (u) { const [x, y] = off(u); pdf.link(x * k, y * k, u.offsetWidth * k, u.offsetHeight * k, { url: 'https://' + SITE }); }
-    pdf.save(memName('pdf'));
-    st.textContent = 'Your memento is downloaded as an 8 \u00d7 10 inch page, ready to print or frame. Each object links to its collection.';
-  } catch (e) { st.textContent = 'Sorry, your memento could not be made this time. Please try again.'; }
+    const blob = await memImage('png'), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = memName('png'); document.body.append(a); a.click(); a.remove();
+    st.textContent = 'Your vanitas is saved as a tall picture, ready for your story or a text.';
+  } catch (e) { st.textContent = 'Sorry, your vanitas could not be made this time. Please try again.'; }
   finally { btn.disabled = false; }
 };
 $('ww-email').onclick = () => {
@@ -1202,8 +1221,7 @@ let yours = [];
 function renderYours(list) {
   yours = list;
   renderBack();
-  decorate();
-  stitchBg();
+  renderVanitas();
   const ul = $('ww-yolist'); if (!ul) return; ul.innerHTML = '';
   for (const it of list) {
     const o = it.o, li = document.createElement('li'), b = document.createElement('button'), im = document.createElement('img'), tx = document.createElement('span'), w = document.createElement('b'), t = document.createElement('i'), h = document.createElement('small');
@@ -1226,6 +1244,44 @@ function renderBack() {
     '<text x="60" y="57" text-anchor="middle" font-family="Tenor Sans, serif" font-size="' + cs + '" fill="#000">' + c + '</text><text x="60" y="72" text-anchor="middle" font-family="Pontano Sans, sans-serif" font-size="7.5" letter-spacing="1" fill="#000">' + escH(date) + '</text></svg>' +
     '<div class="pcb-to"><p>TO</p><div></div><div></div><div></div><div></div></div>' +
     '<p class="pcb-end">Look again at the place where you are.</p>';
+}
+const VAN = {"water":{"fig":"Keeper of Tides","read":["You carry what moves through you without holding it back.","Things arrive in your life the way water arrives: quietly, and all at once."],"sym":[["half-filled roemer glass","what moves through you"],["peeled lemon","beauty with a bitter edge"],["clear-shelled portable CD player","the songs that carried you"],["single pearl","a tear that hardened into something kept"]]},"air":{"fig":"Lifted","read":["You rise when others expect you to settle.","Lightness is your strength, not your weakness."],"sym":[["white feathers","what lifts you"],["soap bubble","joy that knows it will end"],["paper airplane folded from printed directions","a journey planned and let go"],["beeper on a belt clip","a call you were always ready to answer"]]},"wind":{"fig":"Unholdable","read":["You are shaped by what you could not keep.","Let it pass through, and notice what remains."],"sym":[["guttering candle","time leaning away from you"],["hourglass","what you can't hold"],["tangled wired earbuds","the knots we carry everywhere"],["wind-up tin toy","energy that runs down"]]},"earth":{"fig":"Gardener","read":["You feed people, and the ground feeds you back.","What you tend in secret grows in public."],"sym":[["broken loaf of bread","what sustains you"],["plums with their bloom","sweetness that will not last"],["egg-shaped virtual pet toy","care given to something small"],["clay pot with a seedling","patience"]]},"rock":{"fig":"Stayer","read":["You are the one who stays when others drift.","Your steadiness is a kind of love."],"sym":[["fossil shell","what stays"],["indestructible brick phone","loyalty that outlasts fashion"],["brass key","a door you still can open"],["river stone","time worn smooth"]]},"landscape":{"fig":"Wanderer","read":["You belong to the land around you, and it knows your steps.","Every view you love has changed you a little."],"sym":[["folded paper map","the roads you chose"],["disposable camera","moments you saved for later"],["brass compass","the way home"],["pressed dried flowers","a place remembered"]]},"view":{"fig":"Witness","read":["You see what others walk past.","Where you stand is a gift; look from it often."],"sym":[["silver ewer reflecting a window","the world in a curved mirror"],["stereo picture viewer toy","seeing in two at once"],["magnifying lens","attention as devotion"],["open window latch","a choice to look out"]]},"sky":{"fig":"Holder","read":["You make room for everything and everyone.","Your openness is the shape of your strength."],"sym":[["celestial globe","what holds everything"],["glass sphere","the world held lightly"],["translucent handheld game console","play suspended in the clouds"],["blue silk ribbon","a promise to the open air"]]},"stars":{"fig":"Navigator","read":["You are guided by lights no one else can see.","Trust the old directions; they still point true."],"sym":[["brass astrolabe","what guides you"],["sheet of glow-in-the-dark star stickers","a ceiling sky from childhood"],["stylus pocket organizer","plans written to the stars"],["burning taper","a small light kept going"]]},"moon":{"fig":"Returner","read":["You come back, again and again, changed and the same.","What you lose returns to you in another form."],"sym":[["open oyster with a pearl","what returns"],["silver pocket music player","a song played on repeat"],["string of pearls","cycles worn close"],["crescent of pale cheese","the moon on a plate"]]},"dawn":{"fig":"Beginner","read":["You begin again more bravely than most people begin once.","Every morning is a quiet permission."],"sym":[["cracked egg","what begins again"],["struck match","the first spark"],["digital alarm clock","a new day insisting"],["ripe peach","sweetness that arrives early"]]},"hope":{"fig":"Reacher","read":["You reach for what is not here yet.","Your hope is practical: it makes things happen."],"sym":[["blue butterfly","what you reach for"],["flip phone with one unread message","news still on its way"],["sprouting onion","life insisting on itself"],["bird's nest with one egg","something worth waiting for"]]},"longing":{"fig":"Rememberer","read":["You keep the people you miss alive by missing them well.","Longing is how you measure love across distance."],"sym":[["folded letter","what you miss"],["wilting roses","love past its bloom, still beautiful"],["cassette tape with a handwritten label","a mixtape for someone"],["stopped pocket watch","a moment you return to"]]},"love":{"fig":"Keeper","read":["You keep close what matters, and let the rest go.","The people near you are your truest treasure."],"sym":[["open locket","what you keep close"],["cherries","the sweetness of being chosen"],["instant photograph","a face you wanted to keep"],["red ribbon","ties that hold"]]},"today":{"fig":"Present","read":["You live where life is actually happening: now.","The ordinary moment is your sacred one."],"sym":[["fresh tulip","what is here now"],["half-eaten pastry","the pleasure of the moment"],["keyboard smartphone with a blinking light","the world asking for you"],["warm cup of coffee","a morning ritual"]]},"yesterday":{"fig":"Inheritor","read":["You carry the ones who were here before you.","Your past is not behind you; it walks with you."],"sym":[["skull","who was here before"],["old book with worn edges","what was passed down"],["video tape in a paper sleeve","memories recorded over"],["snuffed candle","a life complete"]]},"dream":{"fig":"Imaginer","read":["You live half in the world and half in what could be.","Your imagination is a place others want to visit."],"sym":[["red poppies","sleep and visions"],["game controller with a coiled cord","worlds you entered at night"],["moth","drawn toward light"],["open book face down","a story paused mid-sentence"]]},"calm":{"fig":"Rester","read":["You are where others come to rest.","Stillness is your quiet power."],"sym":[["still glass of water","where you rest"],["white lily","peace"],["coiled white earbuds","the quiet you choose"],["closed book","a story you have finished"]]},"wisdom":{"fig":"Learned","read":["You learned the hard way, and kept the lesson soft.","What you know, you share."],"sym":[["stack of old books","what you have learned"],["graphing calculator","knowledge you worked for"],["spectacles","seeing clearly"],["owl feather","quiet watchfulness"]]}};
+const VAN_IMG = {}; // word -> painting URL, filled as Amelia's paintings arrive
+const VAN_STANDIN = [436485, 435918, 359336];
+const SPREAD = { gathered: ['GATHERED', 'Everything you love lives close together. That is rare.'], wandering: ['WANDERING', 'Your life keeps a home base and a horizon.'], scattered: ['SCATTERED', 'You are spread wide, and at home in many places.'] };
+function readVanitas() {
+  const keys = yours.map(it => it.key).filter(k => VAN[k] && state.spots[k]);
+  const ll = keys.map(k => state.spots[k]);
+  let hearth = keys[0], best = Infinity;
+  keys.forEach((k, i) => { const d = ll.reduce((t, p) => t + map.distance(ll[i], p), 0); if (d < best) { best = d; hearth = k; } });
+  const c = L.latLng(ll.reduce((t, p) => t + p.lat, 0) / ll.length, ll.reduce((t, p) => t + p.lng, 0) / ll.length);
+  const mean = ll.reduce((t, p) => t + map.distance(c, p), 0) / Math.max(1, ll.length);
+  const spread = mean < 1300 ? 'gathered' : mean < 3600 ? 'wandering' : 'scattered';
+  const names = keys.map(k => state.names[k] || '').join(' | ').toLowerCase();
+  const count = re => (names.match(re) || []).length;
+  const realms = [['the Harbor', count(/river|bay|pond|pier|harbou?r|beach|creek|lake|canal|basin|waterfront|pool|marina|shore/g)], ['the High Ground', count(/hill|heights|mount|ridge|rock|summit|cliff|bluff/g)], ['the Garden', count(/park|garden|grove|field|wood|meadow|green|botanic|cemetery/g)], ['the Street', count(/street|avenue|road|square|place|lane|boulevard|plaza|\bst\b|\bave\b/g)]];
+  const top = realms.reduce((a, b) => b[1] > a[1] ? b : a, ['the Crossroads', 0]);
+  const v = VAN[hearth] || VAN.calm;
+  return { hearth, v, spread, title: 'The ' + v.fig + ' of ' + top[0] };
+}
+async function renderVanitas() {
+  const r = readVanitas(), city = state.place.name.split(',')[0].trim();
+  $('ww-pcfrom').textContent = city; $('ww-pcurl').textContent = SITE;
+  $('ww-vtitle').textContent = r.title;
+  $('ww-vrare').textContent = SPREAD[r.spread][0] + ' \u00b7 ONE OF 57';
+  $('ww-vread').textContent = r.v.read.join(' ') + ' ' + SPREAD[r.spread][1];
+  const ul = $('ww-vsym'); ul.innerHTML = '';
+  r.v.sym.forEach(([o, m]) => { const li = document.createElement('li'), b = document.createElement('b'); b.textContent = o; li.append(b, document.createTextNode(m)); ul.append(li); });
+  const th = $('ww-vthumbs'); th.innerHTML = '';
+  yours.forEach((it, i) => { const b = document.createElement('button'), im = document.createElement('img'), sp = document.createElement('span'); b.type = 'button'; b.dataset.i = i; im.alt = ''; im.src = it.o.img; sp.textContent = it.label; b.append(im, sp); b.onclick = () => openCard(it.o); th.append(b); });
+  $('ww-vcredit').textContent = 'Your seven objects live at ' + [...new Set(yours.map(it => String(it.o.home || MUSEUMS[it.o.museum]).replace(/ \(sound recording\)$/, '')))].join(' \u00b7 ') + '.';
+  const img = $('ww-vimg');
+  if (VAN_IMG[r.hearth]) { img.src = VAN_IMG[r.hearth]; return; }
+  try {
+    const id = VAN_STANDIN[Object.keys(VAN).indexOf(r.hearth) % VAN_STANDIN.length];
+    const o = await getJSON('https://collectionapi.metmuseum.org/public/collection/v1/objects/' + id, null, 10000);
+    img.src = o.primaryImage || o.primaryImageSmall;
+  } catch (e) {}
 }
 async function stitchBg() {
   const cv = $('ww-membg'), mem = $('ww-pc'); if (!cv || !mem) return;
