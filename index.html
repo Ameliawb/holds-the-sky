@@ -150,7 +150,7 @@
 @media (max-width:760px){#ww .intro{grid-template-columns:1fr}#ww .intro-f{display:none}#ww .lede{font-size:14px}}
 #ww #ww-s4:not([hidden]){display:grid;grid-template-columns:auto minmax(200px,280px);column-gap:28px;align-content:start;justify-content:start}
 #ww #ww-s4 > *{grid-column:2}
-#ww #ww-s4 > .pcflip{grid-column:1;grid-row:1 / span 6;width:min(calc(100vw - 470px),calc((var(--fh,640px) - 50px) * 1.5));margin:0}
+#ww #ww-s4 > .pcflip{grid-column:1;grid-row:1 / span 6;width:min(calc(100vw - 470px),calc((var(--fh,640px) - 72px) * .8));margin:0}
 #ww #ww-s4 > h2{margin-top:4px}
 #ww #ww-s4 .row{flex-direction:column;align-items:stretch;margin-top:14px}
 @media (max-width:760px){#ww #ww-s4:not([hidden]){display:block}#ww #ww-s4 > .pcflip{width:100%;margin:0 0 12px}#ww #ww-s4 .row{flex-direction:row;margin-top:0}}
@@ -289,6 +289,29 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
 #ww .tape.ink{background:repeating-linear-gradient(-45deg,#111 0 .45cqw,#2a2a2a .45cqw .9cqw);color:#fffc;opacity:.92}
 #ww .stk{filter:drop-shadow(.12cqw .25cqw .3cqw #0005)}
 #ww .stk svg{display:block;width:100%;height:100%;overflow:visible}
+#ww .mem{container-type:inline-size;position:relative;width:100%;aspect-ratio:4/5;background:#1f4d2b;overflow:hidden;box-shadow:0 24px 60px #000c;font-family:"Pontano Sans",sans-serif;color:#111}
+#ww .mem-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ww .mem-card{position:absolute;left:7.5cqw;right:7.5cqw;top:7cqw;bottom:7cqw;background:#fff;padding:4.4cqw 4.6cqw 3.4cqw;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 1cqw 3cqw #0007}
+#ww .mem-k{font:400 2.2cqw "Tenor Sans",serif;letter-spacing:.06em;margin:0;color:#000}
+#ww .mem-place{position:relative;font:400 7.6cqw/1.05 "Tenor Sans",serif;margin:1.8cqw 0 1.2cqw;padding:.8cqw 4.5cqw 1.2cqw;color:#000;text-transform:none;letter-spacing:0;white-space:nowrap;max-width:100%}
+#ww .mem-oval{position:absolute;left:-1cqw;top:-.6cqw;width:calc(100% + 2cqw);height:calc(100% + 1.2cqw);overflow:visible;pointer-events:none}
+#ww .mem-date{font-size:1.55cqw;color:#2e7d4f;margin:0 0 2.6cqw;letter-spacing:.04em}
+#ww .mem-mid{display:grid;grid-template-columns:1.35fr 1fr;gap:2.4cqw;width:100%;align-items:stretch}
+#ww .mem-map{position:relative;overflow:hidden;aspect-ratio:3/2;container-type:inline-size;outline:.25cqw solid #111;outline-offset:.6cqw;background:#fff}
+#ww .mem .mem-msg{margin:.6cqw 0 0;display:flex;flex-direction:column;text-align:left;box-shadow:.45cqw .45cqw 0 #7b1fa2;padding:1.2cqw 1.4cqw}
+#ww .mem .mem-msg span{font-size:1.1cqw}
+#ww .mem .mem-msg textarea.pc-note{flex:1;height:auto;font-size:2cqw;line-height:3.3cqw}
+#ww .mem-idx{width:100%;margin-top:3.4cqw;text-align:left;flex:none}
+#ww .mem-idx .ix{font-size:1.55cqw;gap:1.4cqw;margin-bottom:.8cqw}
+#ww .mem-idx .ix img{width:4cqw;height:4cqw}
+#ww .mem-idx .l1 b{width:10cqw;font-size:1.2cqw;letter-spacing:.16em}
+#ww .mem-idx .l1 span i{color:#222}
+#ww .mem-idx .l2{font-size:1.3cqw;color:#2e7d4f}
+#ww .mem-end{font:400 2.3cqw/1.25 "Tenor Sans",serif;margin:auto 0 1cqw;color:#000}
+#ww .mem-url{font-size:1.3cqw;letter-spacing:.14em;margin:0;color:#111}
+#ww .mem-url b{font-weight:600}
+#ww .mem .mem-credit{font-size:.95cqw;color:#2e7d4f;margin:.9cqw 0 0;line-height:1.4;letter-spacing:.02em}
+@media (max-width:760px){#ww #ww-s4 > .pcflip{width:100%}}
 #ww footer{color:var(--quiet);font-size:13px;border-top:1px solid var(--line)}
 </style>
 
@@ -315,7 +338,7 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
       <p class="lede">A vanitas is a still life painted to make you pause: a skull, a candle, fading flowers. It is a <em>memento mori</em>, Latin for “remember you will die,” a reminder of how brief our time is.</p>
       <p class="lede">This work makes a new type: a <em>memento terrae</em>, “remember the land,” as a way to pause in your day. Instead of your own death, it asks you to remember the place where you are.</p>
       <p class="lede">Words like Water, Rock and Dawn are pinned to the land of a place you choose. Move them to where they live in your life, and the world’s museums and libraries answer each one with a painting, photograph or recording.</p>
-      <p class="flow">Choose a place <span>→</span> Move the pins <span>→</span> Receive the collections <span>→</span> Keep your postcard</p>
+      <p class="flow">Choose a place <span>→</span> Move the pins <span>→</span> Receive the collections <span>→</span> Keep your memento</p>
     <div class="step" id="ww-s1">
       <h2>1. Choose a place</h2>
       <form class="row" id="ww-placeform">
@@ -354,39 +377,40 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
       <p class="ov-t" id="ww-ovt"></p>
       <p class="ov-s" id="ww-buildstatus"></p>
       <div class="row">
-        <button type="button" id="ww-build" disabled>Make my postcard →</button>
-        <button type="button" class="ghost" id="ww-see" hidden>See my postcard →</button>
+        <button type="button" id="ww-build" disabled>Make my memento →</button>
+        <button type="button" class="ghost" id="ww-see" hidden>See my memento →</button>
         <button type="button" class="ghost" id="ww-auto" hidden>Place the words again</button>
       </div>
     </div>
   </div>
 
   </section>
-  <section class="panel txt p4" aria-label="Step 4, your postcard">
+  <section class="panel txt p4" aria-label="Step 3, your memento">
     <div class="step" id="ww-s4" hidden>
       <h2>3. Your Memento Terrae</h2>
-      <p class="sub">Turn it over to write your message, then keep or send your memento.</p>
-      <div class="pcflip" id="ww-pcflip"><div class="pcin">
-      <div class="pc" id="ww-pc" aria-label="Your Memento Terrae, front">
-        <div class="pc-l" id="ww-pcmapbox"></div>
-        <div class="pc-cap"><p>MEMENTO TERRAE</p><h4 id="ww-pccap"></h4><span id="ww-pccapd"></span></div>
-      </div>
-      <div class="pc pcb" id="ww-pcb" aria-label="Your Memento Terrae, back">
-        <div class="pc-r">
-          <p class="pc-k">MEMENTO TERRAE</p>
-          <h3 class="pc-from" id="ww-pcfrom"></h3>
-          <p class="pc-feel" id="ww-pcfeel"></p>
-          <label class="pc-msg"><span>MESSAGE</span><textarea class="pc-note" id="ww-note" maxlength="120" aria-label="Write your message on the postcard" placeholder="Tap here to write your message…"></textarea><p class="pc-note" id="ww-pcnote" hidden></p></label>
-          <div class="pc-idx" id="ww-pcgrid"></div>
-          <div class="pc-foot"><b>WHO HOLDS THE SKY</b><span id="ww-pcurl"></span></div>
-          <p class="pc-credit" id="ww-pccredit">Objects: The Metropolitan Museum of Art · The Cleveland Museum of Art · The Library of Congress · Wellcome Collection. Map © OpenStreetMap contributors.</p>
+      <p class="sub">Write your message, then share it, print it or frame it.</p>
+      <div class="pcflip" id="ww-pcflip">
+      <div class="mem" id="ww-pc" aria-label="Your Memento Terrae">
+        <canvas class="mem-bg" id="ww-membg"></canvas>
+        <div class="mem-card">
+          <p class="mem-k">🌙 Memento Terrae 🌙</p>
+          <h3 class="mem-place"><span id="ww-pcfrom"></span><svg class="mem-oval" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M22 46 C 8 14, 270 2, 290 32 C 302 64, 50 82, 14 54 C 2 40, 70 18, 168 16" fill="none" stroke="#7b1fa2" stroke-width="3" stroke-linecap="round"/></svg></h3>
+          <p class="mem-date" id="ww-pcfeel"></p>
+          <div class="mem-mid">
+            <div class="pc-l mem-map" id="ww-pcmapbox"></div>
+            <label class="pc-msg mem-msg"><span>MESSAGE</span><textarea class="pc-note" id="ww-note" maxlength="120" aria-label="Write your message on your memento" placeholder="Tap here to write your message…"></textarea><p class="pc-note" id="ww-pcnote" hidden></p></label>
+          </div>
+          <div class="pc-idx mem-idx" id="ww-pcgrid"></div>
+          <p class="mem-end">Look again at the place where you are.</p>
+          <p class="mem-url"><b>WHO HOLDS THE SKY</b> · <span id="ww-pcurl"></span></p>
+          <p class="pc-credit mem-credit" id="ww-pccredit"></p>
         </div>
-        <div class="pcb-r" id="ww-pcbr"></div>
+        <span id="ww-pccap" hidden></span><span id="ww-pccapd" hidden></span>
       </div>
-      </div></div>
+      </div>
       <div class="row">
-        <button type="button" class="ghost" id="ww-flip">Turn it over ↻</button>
-        <button type="button" id="ww-print">Download postcard (PDF)</button>
+        <button type="button" id="ww-share">Share it</button>
+        <button type="button" class="ghost" id="ww-print">Download to print (PDF)</button>
         <button type="button" class="ghost" id="ww-email">Email it</button>
         <button type="button" class="ghost" id="ww-toexplore">Finish →</button>
       </div>
@@ -548,7 +572,7 @@ function showMap(lat, lon, name) {
     for (const k of Object.keys(state.spots)) delete state.spots[k]; state.pick = null;
     for (const k of Object.keys(wordMarkers)) { map.removeLayer(wordMarkers[k]); delete wordMarkers[k]; }
     objLayer.clearLayers(); for (const k of Object.keys(objMarkers)) delete objMarkers[k]; state.objs = []; soundTaken = 0;
-    $('ww-s4').hidden = true; $('ww-build').textContent = 'Make my postcard →'; $('ww-build').className = ''; $('ww-build').disabled = true; $('ww-see').hidden = true;
+    $('ww-s4').hidden = true; $('ww-build').textContent = 'Make my memento →'; $('ww-build').className = ''; $('ww-build').disabled = true; $('ww-see').hidden = true;
     if (state.feeling) setTimeout(landNow, 400);
   }
   setTimeout(() => map.invalidateSize(), 100);
@@ -726,7 +750,7 @@ $('ww-auto').onclick = async () => {
   for (const k of Object.keys(wordMarkers)) { map.removeLayer(wordMarkers[k]); delete wordMarkers[k]; }
   objLayer.clearLayers(); for (const k of Object.keys(objMarkers)) delete objMarkers[k];
   [...$('ww-words').children].forEach(c => c.classList.remove('placed'));
-  $('ww-s4').hidden = true; $('ww-build').textContent = 'Make my postcard →'; $('ww-build').className = '';
+  $('ww-s4').hidden = true; $('ww-build').textContent = 'Make my memento →'; $('ww-build').className = '';
   await landNow();
 };
 
@@ -935,8 +959,8 @@ async function build() {
   const worker = async () => { while (order.length) { const r = order.shift(); const o = await find(r); done++; if (o) { o.region = r[1]; o.key = r[0]; state.objs.push(o); reveal(r[0], o); } else if (wordMarkers[r[0]]) { const w = wordMarkers[r[0]].getElement(); if (w) w.querySelector('.wlabel').classList.remove('wait'); } $('ww-buildstatus').textContent = done + ' of ' + keys.length + ' words have found their object.'; } };
   await Promise.all([worker(), worker(), worker(), resolveNames()]);
   while (revealing) await revealing;
-  $('ww-ovt').textContent = 'Your postcard is ready.'; $('ww-ovrip').hidden = true;
-  $('ww-buildstatus').textContent = state.objs.length + ' objects from ' + new Set(state.objs.map(o => o.museum)).size + ' collections now live on your map. Tap any one to see it up close, then write your message on the postcard.';
+  $('ww-ovt').textContent = 'Your memento is ready.'; $('ww-ovrip').hidden = true;
+  $('ww-buildstatus').textContent = state.objs.length + ' objects from ' + new Set(state.objs.map(o => o.museum)).size + ' collections now live on your map. Tap any one to see it up close, then write your message on your memento.';
   $('ww-build').disabled = false; $('ww-auto').disabled = false;
   $('ww-build').textContent = 'Try other objects'; $('ww-build').className = 'ghost'; $('ww-see').className = ''; $('ww-see').hidden = false;
   $('ww-see').parentNode.prepend($('ww-see'));
@@ -1047,43 +1071,61 @@ $('ww-note').oninput = () => { $('ww-pcnote').textContent = $('ww-note').value; 
 const loadJS = u => new Promise((ok, no) => { if (document.querySelector('script[src="' + u + '"]')) return ok(); const sc = document.createElement('script'); sc.src = u; sc.onload = ok; sc.onerror = no; document.head.append(sc); });
 const viaRelay = u => !u || /^data:|openstreetmap\.org|nasa\.gov|wellcomecollection\.org|europeana\.eu|harvard\.edu|wsrv\.nl/.test(u) ? u : 'https://wsrv.nl/?url=' + encodeURIComponent(u);
 const escH = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-$('ww-print').onclick = async () => {
-  const st = $('ww-pcstatus'), btn = $('ww-print');
-  if (btn.disabled) return; btn.disabled = true;
-  st.textContent = 'Making your postcard…';
+const H2I = 'https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js';
+const memName = ext => 'Memento Terrae ' + state.place.name.split(',')[0].trim().replace(/[^\p{L}\p{N} ]/gu, '').trim() + '.' + ext;
+async function memImage(type) {
   const pc = $('ww-pc'), note = $('ww-note'), ph = note.placeholder, swapped = [];
+  await loadJS(H2I);
   try {
-    await loadJS('https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js');
-    await loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
-    const pb = $('ww-pcb');
-    [...pc.querySelectorAll('img'), ...pb.querySelectorAll('img')].forEach(im => { const r = viaRelay(im.src); if (r !== im.src) { swapped.push([im, im.src]); im.crossOrigin = 'anonymous'; im.src = r; } });
+    pc.querySelectorAll('img').forEach(im => { const r = viaRelay(im.src); if (r !== im.src) { swapped.push([im, im.src]); im.crossOrigin = 'anonymous'; im.src = r; } });
     note.placeholder = '';
-    const imgs = [...pc.querySelectorAll('img'), ...pb.querySelectorAll('img')];
-    await Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    await Promise.all([...pc.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
     try { await document.fonts.ready; } catch (e) {}
-    const opt = { quality: .92, pixelRatio: 2, backgroundColor: '#fff', includeQueryParams: true, imagePlaceholder: 'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==' };
-    const front = await htmlToImage.toJpeg(pc, opt);
-    const backImg = await htmlToImage.toJpeg(pb, Object.assign({}, opt, { style: { transform: 'none', position: 'relative', inset: 'auto' } }));
-    const pdf = new jspdf.jsPDF({ orientation: 'landscape', unit: 'in', format: [4, 6] });
-    pdf.addImage(front, 'JPEG', 0, 0, 6, 4);
-    pdf.addPage([4, 6], 'landscape');
-    pdf.addImage(backImg, 'JPEG', 0, 0, 6, 4);
-    const k = 6 / pb.offsetWidth, off = el => { let x = 0, y = 0; for (let n = el; n && n !== pb; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return [x, y]; };
-    pb.querySelectorAll('[data-i]').forEach(el => { const o = yours[+el.dataset.i].o, [x, y] = off(el); if (o.url) pdf.link(x * k, y * k, el.offsetWidth * k, el.offsetHeight * k, { url: o.url }); });
-    const city = state.place.name.split(',')[0].trim();
-    pdf.save('Memento Terrae ' + city.replace(/[^\p{L}\p{N} ]/gu, '').trim() + '.pdf');
-    st.textContent = 'Your postcard is downloaded: the front, and your objects on the back. Print it, keep it, or attach it to an email.';
-  } catch (e) {
-    st.textContent = 'Sorry, the postcard could not be made this time. Please try again.';
+    const opt = { pixelRatio: 1080 / pc.offsetWidth, quality: .93, backgroundColor: '#1f4d2b', includeQueryParams: true, imagePlaceholder: 'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==' };
+    return type === 'png' ? await htmlToImage.toBlob(pc, opt) : await htmlToImage.toJpeg(pc, opt);
   } finally {
-    note.placeholder = ph; swapped.forEach(([im, u]) => { im.removeAttribute('crossorigin'); im.src = u; }); btn.disabled = false;
+    note.placeholder = ph; swapped.forEach(([im, u]) => { im.removeAttribute('crossorigin'); im.src = u; });
   }
+}
+let memFile = null;
+$('ww-share').onclick = async () => {
+  const st = $('ww-pcstatus'), btn = $('ww-share');
+  const city = state.place.name.split(',')[0].trim(), text = 'My memento terrae from ' + city + '. Make your own: https://' + SITE;
+  if (memFile) { try { await navigator.share({ files: [memFile], title: 'Memento Terrae', text }); st.textContent = ''; } catch (e) {} memFile = null; btn.textContent = 'Share it'; return; }
+  if (btn.disabled) return; btn.disabled = true; st.textContent = 'Making your memento…';
+  try {
+    const blob = await memImage('png'), file = new File([blob], memName('png'), { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: 'Memento Terrae', text }); st.textContent = ''; }
+      catch (e) { if (e && e.name === 'NotAllowedError') { memFile = file; btn.textContent = 'Tap to share ↗'; st.textContent = 'Your memento is ready. Tap the button again to share it.'; } else st.textContent = ''; }
+    } else {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = memName('png'); document.body.append(a); a.click(); a.remove();
+      st.textContent = 'Your memento is saved as a picture, sized for Instagram. Text it, post it or email it.';
+    }
+  } catch (e) { st.textContent = 'Sorry, your memento could not be made this time. Please try again.'; }
+  finally { btn.disabled = false; }
+};
+$('ww-print').onclick = async () => {
+  const st = $('ww-pcstatus'), btn = $('ww-print'), pc = $('ww-pc');
+  if (btn.disabled) return; btn.disabled = true; st.textContent = 'Making your print…';
+  try {
+    await loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    const img = await memImage('jpeg');
+    const pdf = new jspdf.jsPDF({ orientation: 'portrait', unit: 'in', format: [8, 10] });
+    pdf.addImage(img, 'JPEG', 0, 0, 8, 10);
+    const k = 8 / pc.offsetWidth, off = el => { let x = 0, y = 0; for (let n = el; n && n !== pc; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return [x, y]; };
+    pc.querySelectorAll('[data-i]').forEach(el => { const o = yours[+el.dataset.i].o, [x, y] = off(el); if (o.url) pdf.link(x * k, y * k, el.offsetWidth * k, el.offsetHeight * k, { url: o.url }); });
+    const u = pc.querySelector('.mem-url'); if (u) { const [x, y] = off(u); pdf.link(x * k, y * k, u.offsetWidth * k, u.offsetHeight * k, { url: 'https://' + SITE }); }
+    pdf.save(memName('pdf'));
+    st.textContent = 'Your memento is downloaded as an 8 \u00d7 10 inch page, ready to print or frame. Each object links to its collection.';
+  } catch (e) { st.textContent = 'Sorry, your memento could not be made this time. Please try again.'; }
+  finally { btn.disabled = false; }
 };
 $('ww-email').onclick = () => {
   const city = state.place.name.split(',')[0].trim();
-  const body = ($('ww-note').value ? $('ww-note').value + '\n\n' : '') + 'I built a world in ' + city + ' from the world\'s museums and libraries. Make your own at https://' + SITE + '\n\nWhat answered me:\n' + yours.map(it => it.label + ': ' + (it.o.title || 'Untitled') + ', lives at ' + String(it.o.home || MUSEUMS[it.o.museum] || '').replace(/ \(sound recording\)$/, '') + (it.o.url ? '\n' + it.o.url : '')).join('\n\n') + '\n\n(Download the postcard PDF and attach it here.)';
-  location.href = 'mailto:?subject=' + encodeURIComponent('A postcard from my world in ' + city) + '&body=' + encodeURIComponent(body);
-  $('ww-pcstatus').textContent = 'Your email opened with your note, your objects and their links. To send the postcard itself, download it first and attach it.';
+  const body = ($('ww-note').value ? $('ww-note').value + '\n\n' : '') + 'I built a world in ' + city + ' from the world\'s museums and libraries. Make your own at https://' + SITE + '\n\nWhat answered me:\n' + yours.map(it => it.label + ': ' + (it.o.title || 'Untitled') + ', lives at ' + String(it.o.home || MUSEUMS[it.o.museum] || '').replace(/ \(sound recording\)$/, '') + (it.o.url ? '\n' + it.o.url : '')).join('\n\n') + '\n\n(Attach your memento picture or PDF here.)';
+  location.href = 'mailto:?subject=' + encodeURIComponent('A memento terrae from ' + city) + '&body=' + encodeURIComponent(body);
+  $('ww-pcstatus').textContent = 'Your email opened with your note, your objects and their links. To include the picture, use Share it or Download first, then attach it.';
 };
 $('ww-build').onclick = build;
 $('ww-see').onclick = () => goTo(2);
@@ -1161,6 +1203,7 @@ function renderYours(list) {
   yours = list;
   renderBack();
   decorate();
+  stitchBg();
   const ul = $('ww-yolist'); if (!ul) return; ul.innerHTML = '';
   for (const it of list) {
     const o = it.o, li = document.createElement('li'), b = document.createElement('button'), im = document.createElement('img'), tx = document.createElement('span'), w = document.createElement('b'), t = document.createElement('i'), h = document.createElement('small');
@@ -1184,7 +1227,36 @@ function renderBack() {
     '<div class="pcb-to"><p>TO</p><div></div><div></div><div></div><div></div></div>' +
     '<p class="pcb-end">Look again at the place where you are.</p>';
 }
-$('ww-flip').onclick = () => { const f = $('ww-pcflip').classList.toggle('flipped'); $('ww-flip').textContent = f ? 'Turn to the front ↻' : 'Turn it over ↻'; };
+async function stitchBg() {
+  const cv = $('ww-membg'), mem = $('ww-pc'); if (!cv || !mem) return;
+  const W = Math.round(mem.offsetWidth * 2) || 1080, H = Math.round(W * 1.25), cols = 64, rows = 80, cell = W / cols;
+  cv.width = W; cv.height = H;
+  const sm = document.createElement('canvas'); sm.width = cols; sm.height = rows; const g = sm.getContext('2d');
+  g.fillStyle = '#2f7d45'; g.fillRect(0, 0, cols, rows);
+  const load = u => new Promise(ok => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => ok(im); im.onerror = () => ok(null); im.src = viaRelay(u); });
+  const imgs = (await Promise.all(yours.filter(it => !it.o.audio).map(it => load(it.o.img)))).filter(Boolean);
+  const cover = im => { const r = Math.max(cols / im.width, rows / im.height); g.drawImage(im, (cols - im.width * r) / 2, (rows - im.height * r) / 2, im.width * r, im.height * r); };
+  if (imgs.length) cover(imgs[0]);
+  const ang = -0.5 + Math.random() * 0.25;
+  let pos = -rows * 0.6;
+  for (let i = 1; i < imgs.length + 2; i++) {
+    const w = rows * (0.18 + Math.random() * 0.28);
+    g.save(); g.translate(cols / 2, rows / 2); g.rotate(ang); g.beginPath(); g.rect(-cols * 1.5, pos, cols * 3, w); g.restore(); g.save(); g.clip();
+    if (i < imgs.length && Math.random() > .2) cover(imgs[i]); else { g.fillStyle = Math.random() < .5 ? '#2f7d45' : '#1f5a33'; g.fillRect(0, 0, cols, rows); }
+    g.restore(); pos += w + rows * 0.04;
+  }
+  let px; try { px = g.getImageData(0, 0, cols, rows).data; } catch (e) { return; }
+  const c = cv.getContext('2d'); c.fillStyle = '#16261a'; c.fillRect(0, 0, W, H); c.lineCap = 'round';
+  const k = cell * 0.17;
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    const i = (y * cols + x) * 4, col = 'rgb(' + px[i] + ',' + px[i + 1] + ',' + px[i + 2] + ')', x0 = x * cell, y0 = y * cell;
+    c.strokeStyle = col; c.lineWidth = cell * 0.36;
+    c.beginPath(); c.moveTo(x0 + k, y0 + k); c.lineTo(x0 + cell - k, y0 + cell - k); c.stroke();
+    c.beginPath(); c.moveTo(x0 + cell - k, y0 + k); c.lineTo(x0 + k, y0 + cell - k); c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = cell * 0.1;
+    c.beginPath(); c.moveTo(x0 + cell - k * 1.2, y0 + k * 1.2); c.lineTo(x0 + cell * 0.5, y0 + cell * 0.5); c.stroke();
+  }
+}
 let decoN = 0;
 function holoDefs(id) {
   const h = Math.floor(Math.random() * 360);
@@ -1211,10 +1283,10 @@ function decorate() {
     const face = document.createElement('div'); face.className = 'deco'; pc.append(face);
     const tStyles = shuf(['', 'clear', 'ink']);
     if (!back) {
-      tape(face, rnd(-3, 1), rnd(1, 3), rnd(-40, -28), tStyles[0]);
-      tape(face, rnd(89, 92), rnd(59, 62), rnd(-48, -36), tStyles[1]);
-      stk(face, kinds[0], rnd(89, 93), rnd(8, 12), rnd(-12, 14));
-      stk(face, kinds[1], rnd(60, 70), rnd(56, 60), rnd(-14, 10));
+      tape(face, rnd(1.5, 3.5), rnd(4.5, 6), rnd(-40, -30), tStyles[0]);
+      tape(face, rnd(84, 86), rnd(115, 117), rnd(-40, -30), tStyles[1]);
+      stk(face, kinds[0], rnd(88, 91), rnd(16, 20), rnd(-12, 14));
+      stk(face, kinds[1], rnd(10, 13), rnd(110, 114), rnd(-14, 10));
     } else {
       tape(face, rnd(81, 84), rnd(.5, 2), rnd(-8, 8), tStyles[0]);
       stk(face, kinds[2], rnd(88, 92), rnd(47, 51), rnd(-10, 10));
