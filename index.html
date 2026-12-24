@@ -364,9 +364,9 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
     <button type="button" class="ghost" id="ww-back" disabled>← Back</button>
     <div class="prog" id="ww-prog">
       <button type="button" data-i="0">1<span> · Place</span></button>
-      <button type="button" data-i="1" disabled>2<span> · The land</span></button>
-      <button type="button" data-i="2" disabled>3<span> · Memento</span></button>
-      <button type="button" data-i="3" disabled>4<span> · Explore</span></button>
+      <button type="button" data-i="1" disabled>2<span> · Your map</span></button>
+      <button type="button" data-i="2" disabled>3<span> · Vanitas</span></button>
+      <button type="button" data-i="3" disabled>4<span> · Thank you</span></button>
     </div>
     <button type="button" id="ww-next" disabled>Next →</button>
   </nav>
@@ -564,7 +564,7 @@ const CARE = /ceremon|sacred|funer|burial|grave|human remains|ritual|medicine bu
 const SITE = 'studioamelia.com/holds-the-sky';
 const MUSEUMS = { met: 'The Metropolitan Museum of Art', cma: 'The Cleveland Museum of Art', loc: 'The Library of Congress', wel: 'Wellcome Collection', si: 'Smithsonian Institution', rijks: 'Rijksmuseum', snd: 'The Library of Congress', harv: 'Harvard Art Museums', bhl: 'Biodiversity Heritage Library', nasa: 'NASA Image and Video Library', ia: 'Internet Archive', eur: 'Europeana' };
 const COLL = { met: 'https://www.metmuseum.org/art/collection', cma: 'https://www.clevelandart.org/art/collection/search', loc: 'https://www.loc.gov/free-to-use/', snd: 'https://www.loc.gov/audio/', wel: 'https://wellcomecollection.org/collections', si: 'https://www.si.edu/openaccess', rijks: 'https://www.rijksmuseum.nl/en/collection', harv: 'https://harvardartmuseums.org/collections', bhl: 'https://www.biodiversitylibrary.org/', nasa: 'https://images.nasa.gov/', ia: 'https://archive.org/details/audio', eur: 'https://www.europeana.eu/en/collections' };
-const WAR = /\b(war|wars|warfare|wartime|battle|army|armies|soldier|military|navy|naval|marine corps|draft|drafted|conscript|fight|fighting|fighter|combat|weapon|gun|guns|rifle|musket|pistol|sword|saber|sabre|cannon|bomb|patriot|patriotic|patriotism|regiment|troop|troops|enlist|recruit|veteran|warship|battleship|artillery|infantry|cavalry|militia|bayonet|missile|propaganda|flag|flags|siege|invasion|massacre|uniform)\b/i;
+const WAR = /\b(war|wars|warfare|wartime|battle|army|armies|soldier|military|navy|naval|marine corps|draft|drafted|conscript|fight|fighting|fighter|combat|weapon|gun|guns|rifle|musket|pistol|sword|saber|sabre|cannon|bomb|patriot|patriotic|patriotism|regiment|troop|troops|enlist|recruit|veteran|warship|battleship|artillery|infantry|cavalry|militia|bayonet|missile|propaganda|flag|flags|siege|invasion|massacre|uniform|oorlog\w*|zeeslag\w*|slag bij|slag om|veldslag\w*|zeegevecht\w*|gevecht\w*|strijd\w*|soldaat|soldaten|leger|legers|kanon\w*|zwaard\w*|geweer\w*|belegering|guerre|bataille|soldat|soldats|krieg\w*|schlacht\w*|guerra|guerras|batalla|batalha|combate)\b/i;
 const SI_KEY = 'YOUR_API_DATA_GOV_KEY';
 function waveImg(key) {
   let h = 7; for (const c of String(key || 'sound')) h = (h * 31 + c.charCodeAt(0)) >>> 0;
@@ -724,7 +724,7 @@ async function landNow() {
   state.moved = {};
   placing = true; busy(false); $('ww-ovrip').hidden = false; $('ww-build').disabled = true; $('ww-auto').disabled = true; $('ww-see').hidden = true;
   const city = state.place.name.split(',')[0].trim();
-  $('ww-ov').hidden = false; $('ww-ovk').textContent = 'STEP 2 OF 4 \u00b7 READ THE LAND'; $('ww-ovt').textContent = 'Pinning your words to ' + city + '…';
+  $('ww-ov').hidden = false; $('ww-ovk').textContent = 'STEP 2 OF 4 \u00b7 READING YOUR PLACE'; $('ww-ovt').textContent = 'Pinning your words to ' + city + '…';
   reach(1); goTo(1);
   $('ww-buildstatus').textContent = '';
   await placeByLand();
