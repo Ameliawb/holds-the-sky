@@ -351,6 +351,17 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
 #ww .van-url{font-size:2.1cqw;letter-spacing:.24em;margin:0;text-align:center;color:#f3ead8}
 #ww .van-url b{font-weight:600}
 #ww .van-credit{font-size:1.45cqw;color:#b8a88c;margin:1.6cqw 0 0;text-align:center;line-height:1.45}
+@media (max-width:760px){
+#ww .home{display:none}
+#ww .ov{top:auto;bottom:10px;left:10px;right:10px;width:auto;padding:12px 14px}
+#ww .ov-k{font-size:9px;margin:0 0 6px}
+#ww .ov-t{font-size:16px;margin:0 0 4px}
+#ww .ov-s{font-size:13px;margin:0 0 10px;line-height:1.35}
+#ww .spot{top:10px;bottom:auto;left:10px;width:calc(100% - 20px);padding:10px;gap:12px}
+#ww .spot img{width:72px;height:72px}
+#ww .spot-m{font-size:17px;margin:2px 0 4px}
+#ww .spot-t{-webkit-line-clamp:2}
+}
 #ww footer{color:var(--quiet);font-size:13px;border-top:1px solid var(--line)}
 </style>
 
@@ -377,7 +388,7 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
       <p class="lede">A vanitas is a still life painted to make you pause: a skull, a candle, fading flowers. It is a <em>memento mori</em>, Latin for “remember you will die,” a reminder of how brief our time is.</p>
       <p class="lede">This work makes a new type: a <em>memento terrae</em>, “remember the land,” as a way to pause in your day. Instead of your own death, it asks you to remember the place where you are.</p>
       <p class="lede">Words like Water, Rock and Dawn are pinned to the land of a place you choose. Move them to where they live in your life, and the world’s museums and libraries answer each one with a painting, photograph or recording.</p>
-      <p class="flow">Choose a place <span>→</span> Move the pins <span>→</span> Receive the collections <span>→</span> Keep your memento</p>
+      <p class="flow">Choose a place <span>→</span> Move the pins <span>→</span> Receive the collections <span>→</span> Keep your vanitas</p>
     <div class="step" id="ww-s1">
       <h2>1. Choose a place</h2>
       <form class="row" id="ww-placeform">
@@ -416,8 +427,8 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
       <p class="ov-t" id="ww-ovt"></p>
       <p class="ov-s" id="ww-buildstatus"></p>
       <div class="row">
-        <button type="button" id="ww-build" disabled>Make my memento →</button>
-        <button type="button" class="ghost" id="ww-see" hidden>See my memento →</button>
+        <button type="button" id="ww-build" disabled>Make my vanitas →</button>
+        <button type="button" class="ghost" id="ww-see" hidden>See my vanitas →</button>
         <button type="button" class="ghost" id="ww-auto" hidden>Place the words again</button>
       </div>
     </div>
@@ -463,7 +474,7 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
     <div class="step">
       <p class="closing">Look again at the place where you are.</p>
       <h2>4. Thank you</h2>
-      <p class="sub">Your memento terrae is yours to keep. Thank you to these open collections and their APIs, free for the public to explore and create with.</p>
+      <p class="sub">Your vanitas is yours to keep. Thank you to these open collections and their APIs, free for the public to explore and create with.</p>
       <ul class="thanks" id="ww-thanks"></ul>
       <div class="row">
         <button type="button" id="ww-restart">Start a new map ↺</button>
@@ -564,7 +575,7 @@ const CARE = /ceremon|sacred|funer|burial|grave|human remains|ritual|medicine bu
 const SITE = 'studioamelia.com/holds-the-sky';
 const MUSEUMS = { met: 'The Metropolitan Museum of Art', cma: 'The Cleveland Museum of Art', loc: 'The Library of Congress', wel: 'Wellcome Collection', si: 'Smithsonian Institution', rijks: 'Rijksmuseum', snd: 'The Library of Congress', harv: 'Harvard Art Museums', bhl: 'Biodiversity Heritage Library', nasa: 'NASA Image and Video Library', ia: 'Internet Archive', eur: 'Europeana' };
 const COLL = { met: 'https://www.metmuseum.org/art/collection', cma: 'https://www.clevelandart.org/art/collection/search', loc: 'https://www.loc.gov/free-to-use/', snd: 'https://www.loc.gov/audio/', wel: 'https://wellcomecollection.org/collections', si: 'https://www.si.edu/openaccess', rijks: 'https://www.rijksmuseum.nl/en/collection', harv: 'https://harvardartmuseums.org/collections', bhl: 'https://www.biodiversitylibrary.org/', nasa: 'https://images.nasa.gov/', ia: 'https://archive.org/details/audio', eur: 'https://www.europeana.eu/en/collections' };
-const WAR = /\b(war|wars|warfare|wartime|battle|army|armies|soldier|military|navy|naval|marine corps|draft|drafted|conscript|fight|fighting|fighter|combat|weapon|gun|guns|rifle|musket|pistol|sword|saber|sabre|cannon|bomb|patriot|patriotic|patriotism|regiment|troop|troops|enlist|recruit|veteran|warship|battleship|artillery|infantry|cavalry|militia|bayonet|missile|propaganda|flag|flags|siege|invasion|massacre|uniform|oorlog\w*|zeeslag\w*|slag bij|slag om|veldslag\w*|zeegevecht\w*|gevecht\w*|strijd\w*|soldaat|soldaten|leger|legers|kanon\w*|zwaard\w*|geweer\w*|belegering|guerre|bataille|soldat|soldats|krieg\w*|schlacht\w*|guerra|guerras|batalla|batalha|combate)\b/i;
+const WAR = /\b(war|wars|warfare|wartime|battle|army|armies|soldier|military|navy|naval|marine corps|draft|drafted|conscript|fight|fighting|fighter|combat|weapon|gun|guns|rifle|musket|pistol|sword|saber|sabre|cannon|bomb|patriot|patriotic|patriotism|regiment|troop|troops|enlist|recruit|veteran|warship|battleship|artillery|infantry|cavalry|militia|bayonet|missile|propaganda|flag|flags|siege|invasion|massacre|uniform|helmet|helmets|armor|armour|armors|armours|cuirass|chain mail|samurai|victory|oorlog\w*|zeeslag\w*|slag bij|slag om|veldslag\w*|zeegevecht\w*|gevecht\w*|strijd\w*|soldaat|soldaten|leger|legers|kanon\w*|zwaard\w*|geweer\w*|belegering|guerre|bataille|soldat|soldats|krieg\w*|schlacht\w*|guerra|guerras|batalla|batalha|combate)\b/i;
 const SI_KEY = 'YOUR_API_DATA_GOV_KEY';
 function waveImg(key) {
   let h = 7; for (const c of String(key || 'sound')) h = (h * 31 + c.charCodeAt(0)) >>> 0;
@@ -614,7 +625,7 @@ function showMap(lat, lon, name) {
     for (const k of Object.keys(state.spots)) delete state.spots[k]; state.pick = null;
     for (const k of Object.keys(wordMarkers)) { map.removeLayer(wordMarkers[k]); delete wordMarkers[k]; }
     objLayer.clearLayers(); for (const k of Object.keys(objMarkers)) delete objMarkers[k]; state.objs = []; soundTaken = 0;
-    $('ww-s4').hidden = true; $('ww-build').textContent = 'Make my memento →'; $('ww-build').className = ''; $('ww-build').disabled = true; $('ww-see').hidden = true;
+    $('ww-s4').hidden = true; $('ww-build').textContent = 'Make my vanitas →'; $('ww-build').className = ''; $('ww-build').disabled = true; $('ww-see').hidden = true;
     if (state.feeling) setTimeout(landNow, 400);
   }
   setTimeout(() => map.invalidateSize(), 100);
@@ -735,7 +746,7 @@ async function landNow() {
   placing = false; $('ww-ovrip').hidden = true; $('ww-build').disabled = false; $('ww-auto').disabled = false;
   $('ww-ovt').textContent = state.pick.length + ' words are pinned to the land of ' + city + '.';
   setTimeout(() => { const k = state.pick && state.pick[0], m = k && wordMarkers[k], el = m && m.getElement(); if (el && !state.moved[k]) { const w = el.querySelector('.wlabel'); w.dataset.tip = 'Drag me to where ' + REGIONS.find(r => r[0] === k)[1] + ' lives for you'; w.classList.add('nudge'); setTimeout(unNudge, 9000); } }, 900);
-  $('ww-buildstatus').textContent = 'Each word holds a thought, like the objects in a vanitas. Drag any pin to where that word lives in your life, then make your memento.';
+  $('ww-buildstatus').textContent = 'Each word holds a thought, like the objects in a vanitas. Drag any pin to where that word lives in your life, then make your vanitas.';
 }
 async function placeByLand() {
   const { lat, lon } = state.place, R = 6000;
@@ -792,7 +803,7 @@ $('ww-auto').onclick = async () => {
   for (const k of Object.keys(wordMarkers)) { map.removeLayer(wordMarkers[k]); delete wordMarkers[k]; }
   objLayer.clearLayers(); for (const k of Object.keys(objMarkers)) delete objMarkers[k];
   [...$('ww-words').children].forEach(c => c.classList.remove('placed'));
-  $('ww-s4').hidden = true; $('ww-build').textContent = 'Make my memento →'; $('ww-build').className = '';
+  $('ww-s4').hidden = true; $('ww-build').textContent = 'Make my vanitas →'; $('ww-build').className = '';
   await landNow();
 };
 
@@ -998,11 +1009,11 @@ async function build() {
   objLayer.clearLayers(); for (const k of Object.keys(objMarkers)) delete objMarkers[k]; state.objs = []; soundTaken = 0;
   for (const k of Object.keys(wordMarkers)) { if (!map.hasLayer(wordMarkers[k])) wordMarkers[k].addTo(map); const w = wordMarkers[k].getElement(); if (w) w.querySelector('.wlabel').classList.add('wait'); }
   const order = shuffle(keys.slice()); let done = 0;
-  const worker = async () => { while (order.length) { const r = order.shift(); const o = await find(r); done++; if (o) { o.region = r[1]; o.key = r[0]; state.objs.push(o); reveal(r[0], o); } else if (wordMarkers[r[0]]) { const w = wordMarkers[r[0]].getElement(); if (w) w.querySelector('.wlabel').classList.remove('wait'); } $('ww-buildstatus').textContent = done + ' of ' + keys.length + ' words have found their object.'; } };
+  const worker = async () => { while (order.length) { const r = order.shift(); const o = await find(r); done++; if (o) { o.title = String(o.title || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(); o.region = r[1]; o.key = r[0]; state.objs.push(o); reveal(r[0], o); } else if (wordMarkers[r[0]]) { const w = wordMarkers[r[0]].getElement(); if (w) w.querySelector('.wlabel').classList.remove('wait'); } $('ww-buildstatus').textContent = done + ' of ' + keys.length + ' words have found their object.'; } };
   await Promise.all([worker(), worker(), worker(), resolveNames()]);
   while (revealing) await revealing;
-  $('ww-ovt').textContent = 'Your memento is ready.'; $('ww-ovrip').hidden = true;
-  $('ww-buildstatus').textContent = state.objs.length + ' objects from ' + new Set(state.objs.map(o => o.museum)).size + ' collections now live on your map. Tap any one to see it up close, then write your message on your memento.';
+  $('ww-ovt').textContent = 'Your vanitas is ready.'; $('ww-ovrip').hidden = true;
+  $('ww-buildstatus').textContent = state.objs.length + ' objects from ' + new Set(state.objs.map(o => o.museum)).size + ' collections now live on your map. Tap any one to see it up close, then make your vanitas.';
   $('ww-build').disabled = false; $('ww-auto').disabled = false;
   $('ww-build').textContent = 'Try other objects'; $('ww-build').className = 'ghost'; $('ww-see').className = ''; $('ww-see').hidden = false;
   $('ww-see').parentNode.prepend($('ww-see'));
