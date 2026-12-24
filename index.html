@@ -362,6 +362,16 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
 #ww .spot-m{font-size:17px;margin:2px 0 4px}
 #ww .spot-t{-webkit-line-clamp:2}
 }
+@media (max-width:760px){
+#ww .panel.txt.p4{padding:10px 10px 8px}
+#ww #ww-s4:not([hidden]){display:flex!important;flex-direction:column;align-items:center;gap:8px}
+#ww #ww-s4 > h2,#ww #ww-s4 > .sub{display:none}
+#ww #ww-s4 > .pcflip{width:min(100%,calc((var(--fh,640px) - 130px) * .5625))!important;margin:0!important}
+#ww #ww-s4 > .row{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin:0!important}
+#ww #ww-s4 > .row button{min-height:36px;padding:6px 4px;font-size:10.5px;letter-spacing:.08em}
+#ww #ww-s4 > .row .pen-btn svg{width:15px;height:15px}
+#ww #ww-pcstatus{font-size:12px;margin:0;text-align:center}
+}
 #ww footer{color:var(--quiet);font-size:13px;border-top:1px solid var(--line)}
 </style>
 
