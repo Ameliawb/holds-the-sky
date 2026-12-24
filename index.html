@@ -150,7 +150,7 @@
 @media (max-width:760px){#ww .intro{grid-template-columns:1fr}#ww .intro-f{display:none}#ww .lede{font-size:14px}}
 #ww #ww-s4:not([hidden]){display:grid;grid-template-columns:auto minmax(200px,280px);column-gap:28px;align-content:start;justify-content:start}
 #ww #ww-s4 > *{grid-column:2}
-#ww #ww-s4 > .pcflip{grid-column:1;grid-row:1 / span 6;width:min(calc(100vw - 470px),calc((var(--fh,640px) - 72px) * .5625));margin:0}
+#ww #ww-s4 > .pcflip{grid-column:1;grid-row:1 / span 6;width:min(calc(100vw - 470px),calc((var(--fh,640px) - 72px) * 1.5));margin:0}
 #ww #ww-s4 > h2{margin-top:4px}
 #ww #ww-s4 .row{flex-direction:column;align-items:stretch;margin-top:14px}
 @media (max-width:760px){#ww #ww-s4:not([hidden]){display:block}#ww #ww-s4 > .pcflip{width:100%;margin:0 0 12px}#ww #ww-s4 .row{flex-direction:row;margin-top:0}}
@@ -366,12 +366,34 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
 #ww .panel.txt.p4{padding:10px 10px 8px}
 #ww #ww-s4:not([hidden]){display:flex!important;flex-direction:column;align-items:center;gap:8px}
 #ww #ww-s4 > h2,#ww #ww-s4 > .sub{display:none}
-#ww #ww-s4 > .pcflip{width:min(100%,calc((var(--fh,640px) - 130px) * .5625))!important;margin:0!important}
+#ww #ww-s4 > .pcflip{width:100%!important;margin:0!important}
 #ww #ww-s4 > .row{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin:0!important}
 #ww #ww-s4 > .row button{min-height:36px;padding:6px 4px;font-size:10.5px;letter-spacing:.08em}
 #ww #ww-s4 > .row .pen-btn svg{width:15px;height:15px}
 #ww #ww-pcstatus{font-size:12px;margin:0;text-align:center}
 }
+#ww .mem.tab{aspect-ratio:3/2;color:#f3ead8;background:radial-gradient(ellipse at 18% 0%,#a0703a40,transparent 55%),radial-gradient(ellipse at 50% 120%,#00000099,transparent 60%),repeating-linear-gradient(91deg,#2c1b0f 0 .35cqw,#331f11 .35cqw .8cqw,#28180d .8cqw 1.3cqw,#2f1c10 1.3cqw 2.1cqw),#2c1b0f}
+#ww .mem.tab::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,#0000008c 100%)}
+#ww .tab-map{position:absolute;left:22cqw;top:11cqw;width:56cqw;height:37.3cqw;container-type:inline-size;transform:rotate(-1.2deg);box-shadow:0 1.4cqw 3cqw #000b,0 0 0 .6cqw #f1ebdf;background:#f1ebdf}
+#ww .tab-map .pc-pin img{display:none}
+#ww .tab-map .pc-pin b{font-size:1.5cqw;padding:.5cqw 1.9cqw .5cqw .9cqw;left:1.2cqw;top:-2.6cqw}
+#ww .tab-thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#ww .tab-objs{position:absolute;inset:0;z-index:3;pointer-events:none}
+#ww .tab-objs button{all:unset;position:absolute;width:10.6cqw;cursor:pointer;pointer-events:auto;box-sizing:border-box;background:#f4efe4;padding:.6cqw .6cqw 0;box-shadow:.4cqw .8cqw 1.4cqw #000c}
+#ww .tab-objs img{display:block;width:100%;height:9.4cqw;object-fit:cover;max-width:none!important;background:#ddd}
+#ww .tab-objs span{display:block;font:600 .95cqw/2.4cqw "Pontano Sans",sans-serif;letter-spacing:.18em;color:#2a1c10;text-align:center;text-transform:uppercase}
+#ww .tab-label{position:absolute;left:31cqw;width:38cqw;top:51.5cqw;z-index:3;background:#f4efe4;color:#1c140c;padding:1.4cqw 2cqw 1cqw;text-align:center;transform:rotate(.8deg);box-shadow:.4cqw .9cqw 1.6cqw #000c}
+#ww .tab-k{font:600 .95cqw "Pontano Sans",sans-serif;letter-spacing:.32em;color:#8a6526;margin:0;text-transform:uppercase}
+#ww .tab-k span{letter-spacing:.32em}
+#ww .tab-title{font:400 3.6cqw/1.05 "Tenor Sans",serif;margin:.5cqw 0 .4cqw;color:#1c140c;text-transform:none;letter-spacing:0}
+#ww .tab-rare{font:600 .9cqw "Pontano Sans",sans-serif;letter-spacing:.22em;color:#8a6526;margin:0 0 .4cqw}
+#ww .mem.tab .tab-sig{margin:0;border-bottom-color:#8a6526;gap:.8cqw}
+#ww .mem.tab .tab-sig .van-x{font-size:2cqw;color:#8a6526;padding-bottom:.4cqw}
+#ww .mem.tab .tab-sig .van-pen{width:3cqw;height:3cqw}
+#ww .mem.tab textarea.pc-note{color:#1c140c;font-size:2.6cqw;padding:.4cqw 0 0;text-align:center}
+#ww .mem.tab textarea.pc-note::placeholder{color:#8a6526;font-size:2.2cqw}
+#ww .tab-url{position:absolute;right:2.4cqw;bottom:1.6cqw;z-index:3;margin:0;font-size:.95cqw;letter-spacing:.22em;color:#d9c39a}
+#ww .tab-url b{font-weight:600}
 #ww footer{color:var(--quiet);font-size:13px;border-top:1px solid var(--line)}
 </style>
 
@@ -447,26 +469,21 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
   </section>
   <section class="panel txt p4" aria-label="Step 3, your memento">
     <div class="step" id="ww-s4" hidden>
-      <h2>3. Your Vanitas</h2>
-      <p class="sub">Your map has been read. This still life was made for you. Pick up the pen to sign it, then share it.</p>
+      <h2>3. Your Memento</h2>
+      <p class="sub">Your map, laid on the table with the seven objects that answered it. Pick up the pen to sign it, then share it.</p>
       <div class="pcflip" id="ww-pcflip">
-      <div class="mem van" id="ww-pc" aria-label="Your vanitas">
-        <img class="van-img" id="ww-vimg" alt="">
-        <div class="van-top">
-          <p class="van-k">MEMENTO TERRAE · <span id="ww-pcfrom"></span></p>
-          <h3 class="van-title" id="ww-vtitle"></h3>
-          <p class="van-rare" id="ww-vrare"></p>
+      <div class="mem tab" id="ww-pc" aria-label="Your memento terrae">
+        <div class="pc-l tab-map" id="ww-pcmapbox"></div>
+        <svg class="tab-thread" id="ww-thread" viewBox="0 0 1000 667" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="tab-objs" id="ww-vthumbs"></div>
+        <div class="tab-label">
+          <p class="tab-k">MEMENTO TERRAE · <span id="ww-pcfrom"></span></p>
+          <h3 class="tab-title" id="ww-vtitle"></h3>
+          <p class="tab-rare" id="ww-vrare"></p>
+          <label class="van-msg tab-sig" id="ww-sig"><span class="van-x" aria-hidden="true">×</span><textarea class="pc-note" id="ww-note" maxlength="80" rows="1" aria-label="Sign your vanitas or add a line" placeholder="sign here, or write a line…"></textarea><button type="button" class="van-pen" id="ww-pen2" aria-label="Pick up the pen"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M23.6 2.6a3 3 0 0 1 4.2 0l1.6 1.6a3 3 0 0 1 0 4.2L13 24.8l-7.4 1.6 1.6-7.4z" fill="#c9a55a"/><path d="M7.2 19l5.8 5.8" stroke="#120d08" stroke-width="1.4"/><path d="M5.6 26.4l1.6-7.4 5.8 5.8z" fill="#f3ead8"/><circle cx="8.6" cy="23.4" r=".9" fill="#120d08"/></svg></button><p class="pc-note" id="ww-pcnote" hidden></p></label>
         </div>
-        <div class="van-wall" id="ww-vthumbs"></div>
-        <div class="van-bot">
-          <p class="van-read" id="ww-vread"></p>
-          <p class="van-h">OBJECTS IN THIS STILL LIFE</p>
-          <ul class="van-sym" id="ww-vsym"></ul>
-          <label class="van-msg" id="ww-sig"><span class="van-x" aria-hidden="true">×</span><textarea class="pc-note" id="ww-note" maxlength="80" rows="1" aria-label="Sign your vanitas or add a line" placeholder="sign here, or write a line…"></textarea><button type="button" class="van-pen" id="ww-pen2" aria-label="Pick up the pen"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M23.6 2.6a3 3 0 0 1 4.2 0l1.6 1.6a3 3 0 0 1 0 4.2L13 24.8l-7.4 1.6 1.6-7.4z" fill="#c9a55a"/><path d="M7.2 19l5.8 5.8" stroke="#120d08" stroke-width="1.4"/><path d="M5.6 26.4l1.6-7.4 5.8 5.8z" fill="#f3ead8"/><circle cx="8.6" cy="23.4" r=".9" fill="#120d08"/></svg></button><p class="pc-note" id="ww-pcnote" hidden></p></label>
-          <p class="van-url"><b>WHO HOLDS THE SKY</b> · <span id="ww-pcurl"></span></p>
-          <p class="van-credit"><span id="ww-vcredit"></span></p>
-        </div>
-        <div hidden><p id="ww-pcfeel"></p><div class="pc-l" id="ww-pcmapbox"></div><div id="ww-pcgrid"></div><p id="ww-pccredit"></p></div>
+        <p class="tab-url"><b>WHO HOLDS THE SKY</b> · <span id="ww-pcurl"></span></p>
+        <div hidden><img id="ww-vimg" alt=""><p id="ww-vread"></p><ul id="ww-vsym"></ul><span id="ww-vcredit"></span><p id="ww-pcfeel"></p><div id="ww-pcgrid"></div><p id="ww-pccredit"></p></div>
         <span id="ww-pccap" hidden></span><span id="ww-pccapd" hidden></span>
       </div>
       </div>
@@ -1126,7 +1143,7 @@ function renderPostcard() {
     pin.style.left = (head[i].x / W * 100) + '%'; pin.style.top = (head[i].y / H * 100) + '%';
     const im = document.createElement('img'); im.src = it.o.img; im.alt = it.o.title;
     const b = document.createElement('b'); b.textContent = it.label.toUpperCase();
-    pin.append(im, b); box.append(pin);
+    pin.append(im, b); box.append(pin); it.mx = base[i].x / W; it.my = base[i].y / H;
   });
   $('ww-s4').hidden = false; reach(3); renderExplore(); renderYours(list);
 }
@@ -1135,7 +1152,7 @@ const loadJS = u => new Promise((ok, no) => { if (document.querySelector('script
 const viaRelay = u => !u || /^data:|openstreetmap\.org|nasa\.gov|wellcomecollection\.org|europeana\.eu|harvard\.edu|wsrv\.nl/.test(u) ? u : 'https://wsrv.nl/?url=' + encodeURIComponent(u);
 const escH = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const H2I = 'https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js';
-const memName = ext => 'My Vanitas ' + state.place.name.split(',')[0].trim().replace(/[^\p{L}\p{N} ]/gu, '').trim() + '.' + ext;
+const memName = ext => 'Memento Terrae ' + state.place.name.split(',')[0].trim().replace(/[^\p{L}\p{N} ]/gu, '').trim() + '.' + ext;
 async function memImage(type) {
   const pc = $('ww-pc'), note = $('ww-note'), ph = note.placeholder, swapped = [];
   await loadJS(H2I);
@@ -1144,7 +1161,7 @@ async function memImage(type) {
     note.placeholder = ''; pc.classList.add('exporting');
     await Promise.all([...pc.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
     try { await document.fonts.ready; } catch (e) {}
-    const opt = { pixelRatio: 1080 / pc.offsetWidth, quality: .93, backgroundColor: '#120d08', includeQueryParams: true, imagePlaceholder: 'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==' };
+    const opt = { pixelRatio: 1620 / pc.offsetWidth, quality: .93, backgroundColor: '#2c1b0f', includeQueryParams: true, imagePlaceholder: 'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==' };
     return type === 'png' ? await htmlToImage.toBlob(pc, opt) : await htmlToImage.toJpeg(pc, opt);
   } finally {
     note.placeholder = ph; pc.classList.remove('exporting'); swapped.forEach(([im, u]) => { im.removeAttribute('crossorigin'); im.src = u; });
@@ -1164,17 +1181,17 @@ $('ww-note').addEventListener('blur', () => { $('ww').classList.remove('penmode'
 let memFile = null;
 $('ww-share').onclick = async () => {
   const st = $('ww-pcstatus'), btn = $('ww-share');
-  const city = state.place.name.split(',')[0].trim(), text = 'My vanitas from ' + city + ': ' + $('ww-vtitle').textContent + '. Find yours: https://' + SITE;
-  if (memFile) { try { await navigator.share({ files: [memFile], title: 'My Vanitas', text }); st.textContent = ''; } catch (e) {} memFile = null; btn.textContent = 'Share it'; return; }
+  const city = state.place.name.split(',')[0].trim(), text = 'My memento terrae from ' + city + ': ' + $('ww-vtitle').textContent + '. Find yours: https://' + SITE;
+  if (memFile) { try { await navigator.share({ files: [memFile], title: 'Memento Terrae', text }); st.textContent = ''; } catch (e) {} memFile = null; btn.textContent = 'Share it'; return; }
   if (btn.disabled) return; btn.disabled = true; st.textContent = 'Making your vanitas…';
   try {
     const blob = await memImage('png'), file = new File([blob], memName('png'), { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: 'My Vanitas', text }); st.textContent = ''; }
+      try { await navigator.share({ files: [file], title: 'Memento Terrae', text }); st.textContent = ''; }
       catch (e) { if (e && e.name === 'NotAllowedError') { memFile = file; btn.textContent = 'Tap to share ↗'; st.textContent = 'Your vanitas is ready. Tap the button again to share it.'; } else st.textContent = ''; }
     } else {
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = memName('png'); document.body.append(a); a.click(); a.remove();
-      st.textContent = 'Your vanitas is saved as a tall picture, ready for your story or a text.';
+      st.textContent = 'Your memento is saved as a picture, ready to post, text or print.';
     }
   } catch (e) { st.textContent = 'Sorry, your vanitas could not be made this time. Please try again.'; }
   finally { btn.disabled = false; }
@@ -1185,7 +1202,7 @@ $('ww-print').onclick = async () => {
   try {
     const blob = await memImage('png'), a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = memName('png'); document.body.append(a); a.click(); a.remove();
-    st.textContent = 'Your vanitas is saved as a tall picture, ready for your story or a text.';
+    st.textContent = 'Your memento is saved as a picture, ready to post, text or print.';
   } catch (e) { st.textContent = 'Sorry, your vanitas could not be made this time. Please try again.'; }
   finally { btn.disabled = false; }
 };
@@ -1329,22 +1346,40 @@ function readVanitas() {
   const v = VAN[hearth] || VAN.calm;
   return { hearth, v, spread, habitat: top[0], title: 'The ' + v.fig };
 }
+function layTable() {
+  const box = $('ww-vthumbs'), svg = $('ww-thread'); box.innerHTML = ''; svg.innerHTML = '';
+  const MX = 220, MY = 110, MW = 560, MH = 373.3, CX = MX + MW / 2, CY = MY + MH / 2, A = -1.2 * Math.PI / 180;
+  const dot = it => { const x = MX + (it.mx || .5) * MW - CX, y = MY + (it.my || .5) * MH - CY; return [CX + x * Math.cos(A) - y * Math.sin(A), CY + x * Math.sin(A) + y * Math.cos(A)]; };
+  const SLOTS = [[108, 150], [100, 335], [112, 520], [892, 150], [900, 335], [888, 520], [500, 56]];
+  const items = yours.map((it, i) => ({ it, i, d: dot(it) })), free = SLOTS.slice();
+  const placed = [];
+  items.slice().sort((p, q) => Math.min(...free.map(s => Math.hypot(s[0] - q.d[0], s[1] - q.d[1]))) - Math.min(...free.map(s => Math.hypot(s[0] - p.d[0], s[1] - p.d[1])))).forEach(p => {
+    let bi = 0; free.forEach((s, j) => { if (Math.hypot(s[0] - p.d[0], s[1] - p.d[1]) < Math.hypot(free[bi][0] - p.d[0], free[bi][1] - p.d[1])) bi = j; });
+    placed.push([p, free.splice(bi, 1)[0]]);
+  });
+  let lines = '';
+  placed.forEach(([p, [x, y]]) => {
+    const [dx, dy] = p.d, mx = (x + dx) / 2, my = (y + dy) / 2 + 28;
+    lines += '<path d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + dx.toFixed(1) + ' ' + dy.toFixed(1) + '" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2.6" transform="translate(1.5 3)"/>';
+    lines += '<path d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + dx.toFixed(1) + ' ' + dy.toFixed(1) + '" fill="none" stroke="#b3121a" stroke-width="1.7"/>';
+    lines += '<circle cx="' + dx.toFixed(1) + '" cy="' + dy.toFixed(1) + '" r="4.2" fill="#b3121a" stroke="#fff" stroke-width="1.2"/>';
+    const b = document.createElement('button'), im = document.createElement('img'), sp = document.createElement('span');
+    b.type = 'button'; b.dataset.i = p.i; im.alt = ''; im.src = p.it.o.img; sp.textContent = p.it.label;
+    b.style.cssText = 'left:' + ((x - 53) / 10) + 'cqw;top:' + ((y - 60) / 10) + 'cqw;transform:rotate(' + (Math.random() * 10 - 5).toFixed(1) + 'deg)';
+    b.title = (p.it.o.title || '') + ' \u00b7 ' + String(p.it.o.home || MUSEUMS[p.it.o.museum] || '');
+    b.append(im, sp); b.onclick = () => openCard(p.it.o); box.append(b);
+  });
+  svg.innerHTML = lines;
+}
 async function renderVanitas() {
   const r = readVanitas(), city = state.place.name.split(',')[0].trim();
   $('ww-pcfrom').textContent = city; $('ww-pcurl').textContent = SITE;
   $('ww-vtitle').textContent = r.title;
-  $('ww-vrare').textContent = 'HABITAT: ' + r.habitat + ' \u00b7 ' + SPREAD[r.spread][0] + ' \u00b7 1 OF 57 TYPES';
+  $('ww-vrare').textContent = r.habitat + ' \u00b7 ' + SPREAD[r.spread][0] + ' \u00b7 1 OF 57';
   $('ww-vread').textContent = r.v.read.join(' ') + ' ' + SPREAD[r.spread][1];
   const ul = $('ww-vsym'); ul.innerHTML = '';
   r.v.sym.forEach(([o, m]) => { const li = document.createElement('li'), b = document.createElement('b'); b.textContent = o; li.append(b, document.createTextNode(m)); ul.append(li); });
-  const th = $('ww-vthumbs'); th.innerHTML = '';
-  const HANG = [[2, 9, 18, 22], [24, 2, 14, 12], [24, 19, 14, 15], [42, 6, 16, 20], [62, 1, 13, 13], [62, 18, 13, 16], [80, 7, 10, 14]];
-  const order = yours.map((_, i) => i).sort(() => Math.random() - .5);
-  order.forEach((i, n) => { const it = yours[i], [x, y, w, h] = HANG[n % 7], b = document.createElement('button'), im = document.createElement('img'), sp = document.createElement('span'); b.type = 'button'; b.dataset.i = i; im.alt = ''; im.src = it.o.img; sp.textContent = it.label; b.style.cssText = 'left:' + x + 'cqw;top:' + y + 'cqw;width:' + w + 'cqw;height:' + h + 'cqw;transform:rotate(' + (Math.random() * 3 - 1.5).toFixed(1) + 'deg)'; b.append(im, sp); b.onclick = () => openCard(it.o); th.append(b); });
-  $('ww-vcredit').textContent = 'Your seven objects live at ' + [...new Set(yours.map(it => String(it.o.home || MUSEUMS[it.o.museum]).replace(/ \(sound recording\)$/, '')))].join(' \u00b7 ') + '.';
-  const img = $('ww-vimg'), own = VAN_IMG[r.hearth + '-' + r.spread] || VAN_IMG[r.hearth];
-  if (own) { img.src = own; return; }
-  img.src = await standInPainting();
+  layTable();
 }
 async function stitchBg() {
   const cv = $('ww-membg'), mem = $('ww-pc'); if (!cv || !mem) return;
