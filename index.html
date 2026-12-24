@@ -374,23 +374,23 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
 }
 #ww .mem.tab{aspect-ratio:3/2;color:#f3ead8;background:radial-gradient(ellipse at 18% 0%,#a0703a40,transparent 55%),radial-gradient(ellipse at 50% 120%,#00000099,transparent 60%),repeating-linear-gradient(91deg,#2c1b0f 0 .35cqw,#331f11 .35cqw .8cqw,#28180d .8cqw 1.3cqw,#2f1c10 1.3cqw 2.1cqw),#2c1b0f}
 #ww .mem.tab::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,#0000008c 100%)}
-#ww .tab-map{position:absolute;left:22cqw;top:11cqw;width:56cqw;height:37.3cqw;container-type:inline-size;transform:rotate(-1.2deg);box-shadow:0 1.4cqw 3cqw #000b,0 0 0 .6cqw #f1ebdf;background:#f1ebdf}
-#ww .tab-map .pc-pin img{display:none}
+#ww .tab-map{position:absolute;left:24cqw;top:11.5cqw;width:52cqw;height:34.67cqw;container-type:inline-size;transform:rotate(-1.2deg);box-shadow:0 1.4cqw 3cqw #000b,0 0 0 .6cqw #f1ebdf;background:#f1ebdf}
+#ww .tab-map .pc-pin img,#ww .tab-map .pc-wash{display:none}
 #ww .tab-map .pc-pin b{font-size:1.5cqw;padding:.5cqw 1.9cqw .5cqw .9cqw;left:1.2cqw;top:-2.6cqw}
 #ww .tab-thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 #ww .tab-objs{position:absolute;inset:0;z-index:3;pointer-events:none}
 #ww .tab-objs button{all:unset;position:absolute;width:10.6cqw;cursor:pointer;pointer-events:auto;box-sizing:border-box;background:#f4efe4;padding:.6cqw .6cqw 0;box-shadow:.4cqw .8cqw 1.4cqw #000c}
 #ww .tab-objs img{display:block;width:100%;height:9.4cqw;object-fit:cover;max-width:none!important;background:#ddd}
 #ww .tab-objs span{display:block;font:600 .95cqw/2.4cqw "Pontano Sans",sans-serif;letter-spacing:.18em;color:#2a1c10;text-align:center;text-transform:uppercase}
-#ww .tab-label{position:absolute;left:31cqw;width:38cqw;top:51.5cqw;z-index:3;background:#f4efe4;color:#1c140c;padding:1.4cqw 2cqw 1cqw;text-align:center;transform:rotate(.8deg);box-shadow:.4cqw .9cqw 1.6cqw #000c}
+#ww .tab-label{position:absolute;left:32cqw;width:36cqw;top:49cqw;z-index:3;background:#f4efe4;color:#1c140c;padding:1.4cqw 2cqw 1cqw;text-align:center;transform:rotate(.8deg);box-shadow:.4cqw .9cqw 1.6cqw #000c}
 #ww .tab-k{font:600 .95cqw "Pontano Sans",sans-serif;letter-spacing:.32em;color:#8a6526;margin:0;text-transform:uppercase}
 #ww .tab-k span{letter-spacing:.32em}
-#ww .tab-title{font:400 3.6cqw/1.05 "Tenor Sans",serif;margin:.5cqw 0 .4cqw;color:#1c140c;text-transform:none;letter-spacing:0}
+#ww .tab-title{font:400 3.2cqw/1.05 "Tenor Sans",serif;margin:.5cqw 0 .4cqw;color:#1c140c;text-transform:none;letter-spacing:0}
 #ww .tab-rare{font:600 .9cqw "Pontano Sans",sans-serif;letter-spacing:.22em;color:#8a6526;margin:0 0 .4cqw}
 #ww .mem.tab .tab-sig{margin:0;border-bottom-color:#8a6526;gap:.8cqw}
 #ww .mem.tab .tab-sig .van-x{font-size:2cqw;color:#8a6526;padding-bottom:.4cqw}
 #ww .mem.tab .tab-sig .van-pen{width:3cqw;height:3cqw}
-#ww .mem.tab textarea.pc-note{color:#1c140c;font-size:2.6cqw;padding:.4cqw 0 0;text-align:center}
+#ww .mem.tab textarea.pc-note{border:0;background:transparent;width:100%;min-height:0;height:4cqw;resize:none;outline:none;box-shadow:none;font-family:"Pinyon Script","Tenor Sans",cursive;color:#1c140c;font-size:2.6cqw;padding:.4cqw 0 0;text-align:center}
 #ww .mem.tab textarea.pc-note::placeholder{color:#8a6526;font-size:2.2cqw}
 #ww .tab-url{position:absolute;right:2.4cqw;bottom:1.6cqw;z-index:3;margin:0;font-size:.95cqw;letter-spacing:.22em;color:#d9c39a}
 #ww .tab-url b{font-weight:600}
@@ -1348,15 +1348,15 @@ function readVanitas() {
 }
 function layTable() {
   const box = $('ww-vthumbs'), svg = $('ww-thread'); box.innerHTML = ''; svg.innerHTML = '';
-  const MX = 220, MY = 110, MW = 560, MH = 373.3, CX = MX + MW / 2, CY = MY + MH / 2, A = -1.2 * Math.PI / 180;
+  const MX = 240, MY = 115, MW = 520, MH = 346.7, CX = MX + MW / 2, CY = MY + MH / 2, A = -1.2 * Math.PI / 180;
   const dot = it => { const x = MX + (it.mx || .5) * MW - CX, y = MY + (it.my || .5) * MH - CY; return [CX + x * Math.cos(A) - y * Math.sin(A), CY + x * Math.sin(A) + y * Math.cos(A)]; };
-  const SLOTS = [[108, 150], [100, 335], [112, 520], [892, 150], [900, 335], [888, 520], [500, 56]];
-  const items = yours.map((it, i) => ({ it, i, d: dot(it) })), free = SLOTS.slice();
-  const placed = [];
-  items.slice().sort((p, q) => Math.min(...free.map(s => Math.hypot(s[0] - q.d[0], s[1] - q.d[1]))) - Math.min(...free.map(s => Math.hypot(s[0] - p.d[0], s[1] - p.d[1])))).forEach(p => {
-    let bi = 0; free.forEach((s, j) => { if (Math.hypot(s[0] - p.d[0], s[1] - p.d[1]) < Math.hypot(free[bi][0] - p.d[0], free[bi][1] - p.d[1])) bi = j; });
-    placed.push([p, free.splice(bi, 1)[0]]);
-  });
+  const SLOTS = [[110, 150], [100, 340], [112, 530], [890, 150], [900, 340], [888, 530], [500, 72]];
+  const ang = (x, y) => Math.atan2(y - CY, x - CX);
+  const items = yours.map((it, i) => ({ it, i, d: dot(it) })).sort((p, q) => ang(p.d[0], p.d[1]) - ang(q.d[0], q.d[1]));
+  const sl = SLOTS.slice(0, items.length).sort((p, q) => ang(p[0], p[1]) - ang(q[0], q[1]));
+  let best = 0, bestC = Infinity;
+  for (let k = 0; k < sl.length; k++) { let c = 0; items.forEach((p, j) => { const s2 = sl[(j + k) % sl.length]; c += Math.hypot(s2[0] - p.d[0], s2[1] - p.d[1]); }); if (c < bestC) { bestC = c; best = k; } }
+  const placed = items.map((p, j) => [p, sl[(j + best) % sl.length]]);
   let lines = '';
   placed.forEach(([p, [x, y]]) => {
     const [dx, dy] = p.d, mx = (x + dx) / 2, my = (y + dy) / 2 + 28;
