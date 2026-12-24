@@ -24,8 +24,10 @@ and shocking images of death (death as depicted in art, like a vanitas skull, is
 and ethnographic material, ceremonial and burial objects and human remains. Indigenous
 collections would join only through partnership (TK Labels, Mukurtu).
 
-## Running it
-`index.html` is a single self-contained page. Some collections need a free API key;
+## How it runs
+The live page on studioamelia.com loads `app/loader.js`, which loads `app/app.js` from GitHub Pages. Updates pushed here go live within about a minute. The API keys stay in the Squarespace page (`window.WW_KEYS`), not in this repo.
+
+`index.html` is the same artwork as a single self-contained page. Some collections need a free API key;
 replace the `YOUR_…_KEY` placeholders with your own (api.data.gov, Harvard Art Museums,
 Biodiversity Heritage Library, Europeana).
 
