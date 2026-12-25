@@ -223,9 +223,10 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
 #ww .wlabel.nudge .pin{animation:wwnudge 1s ease-in-out 4;transform-origin:50% 100%}
 #ww .wlabel.nudge::after{content:attr(data-tip);position:absolute;left:14px;top:-86px;white-space:nowrap;background:#f4f1ea;color:#000;font:400 13px "Pontano Sans",sans-serif;padding:6px 10px;box-shadow:0 4px 14px #0008}
 @keyframes wwnudge{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
-#ww .spot{position:absolute;left:20px;bottom:20px;z-index:1001;display:flex;gap:16px;align-items:center;width:min(440px,calc(100% - 40px));background:#000000ee;border:1px solid #fff;padding:14px;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
-#ww .spot.on{opacity:1;transform:none}
-#ww .spot img{width:120px;height:120px;object-fit:cover;flex:none;background:#111}
+#ww .spot{position:absolute;left:50%;top:50%;z-index:1001;display:flex;flex-direction:column;gap:10px;width:min(460px,calc(100% - 40px));background:#000000ee;border:1px solid #fff;padding:14px;opacity:0;transform:translate(-50%,-46%) scale(.94);transition:opacity .6s,transform .6s;pointer-events:none;box-shadow:0 20px 60px #000c}
+#ww .spot.on{opacity:1;transform:translate(-50%,-50%)}
+#ww .spot.fly{opacity:0;transform:translate(calc(-50% + var(--tx,0px)),calc(-50% + var(--ty,0px))) scale(.06);transition:transform .85s cubic-bezier(.55,0,.8,.2),opacity .85s ease-in}
+#ww .spot img{width:100%;height:min(46vh,400px);object-fit:contain;flex:none;background:#111}
 #ww .spot-w{font:600 12px "Pontano Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin:0}
 #ww .spot-m{font:italic 400 22px/1.2 "Tenor Sans",serif;color:#f4f1ea;margin:4px 0 8px}
 #ww .spot-t{font-size:12px;line-height:1.35;color:#aaa;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -357,8 +358,8 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
 #ww .ov-k{font-size:9px;margin:0 0 6px}
 #ww .ov-t{font-size:16px;margin:0 0 4px}
 #ww .ov-s{font-size:13px;margin:0 0 10px;line-height:1.35}
-#ww .spot{top:10px;bottom:auto;left:10px;width:calc(100% - 20px);padding:10px;gap:12px}
-#ww .spot img{width:72px;height:72px}
+#ww .spot{width:calc(100% - 20px);padding:10px;gap:8px}
+#ww .spot img{height:min(38vh,320px)}
 #ww .spot-m{font-size:17px;margin:2px 0 4px}
 #ww .spot-t{-webkit-line-clamp:2}
 }
@@ -1088,10 +1089,15 @@ function showSpot(key, o) {
   const r = REGIONS.find(x => x[0] === key);
   $('ww-spotimg').src = o.img; $('ww-spotw').textContent = r ? r[1] : '';
   $('ww-spotm').textContent = MEANING[key] || ''; $('ww-spott').textContent = shortTitle(o) + ' · lives at ' + (o.home || MUSEUMS[o.museum]);
-  const sp = $('ww-spot'); sp.hidden = false; requestAnimationFrame(() => sp.classList.add('on'));
+  const sp = $('ww-spot'); sp.classList.remove('fly'); sp.hidden = false; void sp.offsetWidth; requestAnimationFrame(() => sp.classList.add('on'));
 }
 function hideSpot() { const sp = $('ww-spot'); sp.classList.remove('on'); }
-function reveal(key, o) { revealQ.push([key, o]); if (!revealing) revealing = (async () => { while (revealQ.length) { const [k, ob] = revealQ.shift(); showSpot(k, ob); await sleep(2600); hideSpot(); showObj(k, ob); await sleep(600); } $('ww-spot').hidden = true; revealing = null; })(); return revealing; }
+function flySpot(ll) {
+  const sp = $('ww-spot');
+  if (map && ll && sp.offsetParent) { const p = map.latLngToContainerPoint(ll), m = $('ww-map').getBoundingClientRect(), w = sp.offsetParent.getBoundingClientRect(); sp.style.setProperty('--tx', (p.x + m.left - w.left - w.width / 2).toFixed(0) + 'px'); sp.style.setProperty('--ty', (p.y + m.top - w.top - w.height / 2 - 60).toFixed(0) + 'px'); }
+  sp.classList.remove('on'); sp.classList.add('fly');
+}
+function reveal(key, o) { revealQ.push([key, o]); if (!revealing) revealing = (async () => { while (revealQ.length) { const [k, ob] = revealQ.shift(); showSpot(k, ob); await sleep(3400); flySpot(state.spots[k]); await sleep(700); showObj(k, ob); await sleep(500); } $('ww-spot').hidden = true; revealing = null; })(); return revealing; }
 const BONE_SVG = v => '<svg viewBox="0 0 64 44" aria-hidden="true"><defs><radialGradient id="bg' + v + '" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fbf4e2"/><stop offset=".55" stop-color="#d8c9a4"/><stop offset="1" stop-color="#8f7c56"/></radialGradient></defs><path d="M5 22C3 12 12 6 20 9C24 5 31 7 32 10C34 6 41 5 44 9C52 6 61 12 59 22C61 31 53 38 45 35C41 39 34 38 32 34C29 38 23 39 20 35C12 38 3 32 5 22Z" fill="url(#bg' + v + ')" stroke="#6e5d3c" stroke-width="1.1"/><path d="M20 13C24 18 24 27 20 32M44 13C40 18 40 27 44 32M28 12C30 15 34 15 36 12"  fill="none" stroke="#8a7650" stroke-width="1" stroke-opacity=".7"/><text x="32" y="27" text-anchor="middle" font-family="Special Elite, Courier New, monospace" font-size="13" fill="#4a3a1e">' + v + '</text></svg>';
 function throwBone() { const r = Math.random(); return r < .1 ? 1 : r < .5 ? 3 : r < .9 ? 4 : 6; }
 let vibeMarker = null;
@@ -1140,7 +1146,7 @@ async function build() {
     if (o) {
       o.title = String(o.title || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(); o.region = 'Vibrating'; o.key = 'vibe'; state.vibeObj = o; state.names.vibe = state.vibe.name || '';
       $('ww-spotimg').src = o.img; $('ww-spotw').textContent = 'Vibrating'; $('ww-spotm').textContent = ''; $('ww-spott').textContent = shortTitle(o) + ' \u00b7 lives at ' + (o.home || MUSEUMS[o.museum]);
-      const sp = $('ww-spot'); sp.hidden = false; requestAnimationFrame(() => sp.classList.add('on')); await sleep(2600); sp.classList.remove('on'); await sleep(500); sp.hidden = true;
+      const sp = $('ww-spot'); sp.classList.remove('fly'); sp.hidden = false; void sp.offsetWidth; requestAnimationFrame(() => sp.classList.add('on')); await sleep(3400); flySpot(state.vibe.ll); await sleep(900); sp.hidden = true; sp.classList.remove('fly');
     }
   }
   $('ww-ovt').textContent = 'Your memento is ready.'; $('ww-ovrip').hidden = true;
