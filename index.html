@@ -1466,6 +1466,7 @@ function layTable() {
     const [x, y] = sl[(j + best) % sl.length], [dx, dy] = p.d;
     const sx = x < 500 ? x + 55 : x - 55, sy = y - 20, mx = (sx + dx) / 2, my = (sy + dy) / 2 + 18 + Math.min(40, Math.hypot(dx - sx, dy - sy) * .07);
     twine.push({ sx, sy, dx, dy, mx, my, ph: Math.random() * 6.28, sp: .55 + Math.random() * .35 }); lines += '<g class="tw">';
+    const d = 'M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + dx.toFixed(1) + ' ' + dy.toFixed(1);
     lines += '<path d="' + d + '" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="3.4" transform="translate(2 4)" filter="url(#tw-sh)"/>';
     lines += '<path d="' + d + '" fill="none" stroke="#5a3d10" stroke-width="3.6" stroke-dasharray="4.6 1.4" stroke-linecap="round"/>';
     lines += '<path d="' + d + '" fill="none" stroke="#d6b052" stroke-width="2.6" stroke-dasharray="4.6 1.4" stroke-linecap="round"/>';
