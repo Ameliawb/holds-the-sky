@@ -1040,7 +1040,7 @@ async function find(region) {
     if ((m === 'snd' || m === 'ia') && soundTaken >= 2) continue;
     if ((takenBy[m] || 0) >= CAP(m)) continue;
     try {
-      const list = (await ({ met: fromMet, cma: fromCMA, loc: fromLOC, wel: fromWEL, si: fromSI, rijks: fromRIJKS, snd: fromSND, harv: fromHARV, bhl: fromBHL, nasa: fromNASA, ia: fromIA, eur: fromEUR })[m](w)).filter(o => !CARE.test(o.text) && !medBlock(o) && !WAR.test(o.text) && !BORING.test(o.title || '') && !((o.museum === 'nasa' || o.museum === 'loc') && PEOPLEPHOTO.test(o.title || '')) && !(o.museum === 'nasa' && (!NASAKEEP.test(o.title + ' ' + (o.text || '')) || /briefing|press conference|news conference|portrait|administrator/i.test(o.text || ''))) && !state.objs.some(p => p.museum === o.museum && p.id === o.id) && (!test || test(o)));
+      const list = (await ({ met: fromMet, cma: fromCMA, loc: fromLOC, wel: fromWEL, si: fromSI, rijks: fromRIJKS, snd: fromSND, harv: fromHARV, bhl: fromBHL, nasa: fromNASA, ia: fromIA, eur: fromEUR })[m](w)).filter(o => !CARE.test(o.text) && !medBlock(o) && !WAR.test(o.text) && !BORING.test(o.title || '') && !(o.museum === 'nasa' && /briefing|press conference|news conference|administrator|program update|mission update/i.test(o.text || '')) && !state.objs.some(p => p.museum === o.museum && p.id === o.id) && (!test || test(o)));
       if (list.length) { const o = pick(list); if (o.audio) { if (soundTaken >= 2) continue; soundTaken++; } if ((takenBy[m] || 0) >= CAP(m)) continue; takenBy[m] = (takenBy[m] || 0) + 1; return o; }
     } catch (e) {}
   }
