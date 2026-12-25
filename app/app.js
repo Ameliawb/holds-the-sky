@@ -973,8 +973,16 @@ function renderExplore() {
 renderExplore();
 $('ww-toexplore').onclick = () => goTo(3);
 $('ww-morebtn').onclick = () => { const m = $('ww-more'), open = m.hidden; m.hidden = !open; $('ww-morebtn').setAttribute('aria-expanded', open); $('ww-morebtn').hidden = open; };
-$('ww-zoom').onclick = e => { e.stopPropagation(); $('ww-pcflip').classList.toggle('big'); $('ww-zoom').textContent = $('ww-pcflip').classList.contains('big') ? '\u2715' : '\u2922'; };
-$('ww-pcflip').addEventListener('click', e => { if (e.target === $('ww-pcflip') && $('ww-pcflip').classList.contains('big')) { $('ww-pcflip').classList.remove('big'); $('ww-zoom').textContent = '\u2922'; } });
+let zoomHome = null;
+function setZoom(on) {
+  const f = $('ww-pcflip');
+  if (on && !zoomHome) { zoomHome = document.createComment('pc'); f.before(zoomHome); $('ww').append(f); f.classList.add('big'); }
+  else if (!on && zoomHome) { f.classList.remove('big'); zoomHome.replaceWith(f); zoomHome = null; }
+  $('ww-zoom').textContent = on ? '\u2715' : '\u2922'; $('ww-zoom').setAttribute('aria-label', on ? 'Close the larger view' : 'View larger');
+}
+$('ww-zoom').onclick = e => { e.stopPropagation(); setZoom(!zoomHome); };
+$('ww-pcflip').addEventListener('click', e => { if (e.target === $('ww-pcflip') && zoomHome) setZoom(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && zoomHome) setZoom(false); });
 $('ww-restart').onclick = () => { location.href = location.pathname + '?new=' + Date.now(); };
 const closeCard = () => { const pa = document.querySelector('#ww-caudio audio'); if (pa) pa.pause(); $('ww-card').classList.remove('on'); $('ww-about').classList.remove('on'); $('ww-shade').classList.remove('on'); };
 $('ww-aboutbtn').onclick = () => { $('ww-about').classList.add('on'); $('ww-shade').classList.add('on'); $('ww-aboutx').focus(); };
