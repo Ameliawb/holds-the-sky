@@ -416,7 +416,7 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
 #ww .more[hidden]{display:none!important}
 #ww .tab-no{font:400 .85cqw "Special Elite","Courier New",monospace;letter-spacing:.12em;color:#666;margin:.15cqw 0 0}
 #ww .tab-snd{display:inline-block;margin-top:.25cqw;font:400 .78cqw "Special Elite","Courier New",monospace;color:#7a1f1f}
-#ww .tab-zoom{position:absolute;right:1.2cqw;top:1.2cqw;z-index:5;min-height:0!important;width:3.2cqw;height:3.2cqw;padding:0!important;font-size:1.8cqw!important;line-height:1;background:#ffffffd9!important;color:#111!important;border:1px solid #0003!important}
+#ww .tab-zoom{position:absolute;right:31cqw;bottom:.9cqw;z-index:5;min-height:0!important;width:3.2cqw;height:3.2cqw;padding:0!important;font-size:1.8cqw!important;line-height:1;background:#ffffffd9!important;color:#111!important;border:1px solid #0003!important}
 #ww .mem.exporting .tab-zoom{display:none}
 #ww .pcflip.big{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;margin:0!important;z-index:100000;background:#000e;display:flex;align-items:center;justify-content:center}
 #ww .pcflip.big #ww-pc{width:min(96vw,calc(96vh * 1.5))}
@@ -653,7 +653,7 @@ const WAVE = waveImg('sound');
 const DEATHW = /death|dead|dying|skull|skelet|memento mori|vanitas|mourning/i;
 const ARTM = /paint|print|drawing|etching|engraving|woodcut|lithograph|watercolou?r|oil|canvas|panel|sculpt|still life|ink|gouache|tempera|fresco|manuscript|pastel|charcoal|mezzotint|aquatint/i;
 const medBlock = o => MEDCARE.test(o.text) || (DEATHW.test(o.text) && !ARTM.test(String(o.medium || '')));
-const MEDCARE = /anatom|tachycard|cardio|cardiac|ventric|electrocardio|\becg\b|\bekg\b|pulse|heart ?beat|arrhythm|fibrillat|x-ray|radiograph|tuberc|fever|cholera|diagnos|symptom|clinic|surg|disease|patholog|corpse|cadaver|dissect|wound|operation|tumou?r|syphilis|plague|lepros|leper|insan|asylum|lunatic|deform|monster|execution|torture|abortion|foetus|fetus|embryo|birth|obstetric|genital|venereal|naked|nude|patient|hospital|medicine|medical|pharmac|drug|poison|skin|blood|amputat|bone|teeth|tooth|racial|phrenolog|ethnolog|anthropometr|native|indian|tribe|tribal/i;
+const MEDCARE = /anatom|micrograph|microscop|bacill|bacteri|virus|parasit|infect|germs\b|pathogen|specimen slide|tachycard|cardio|cardiac|ventric|electrocardio|\becg\b|\bekg\b|pulse|heart ?beat|arrhythm|fibrillat|x-ray|radiograph|tuberc|fever|cholera|diagnos|symptom|clinic|surg|disease|patholog|corpse|cadaver|dissect|wound|operation|tumou?r|syphilis|plague|lepros|leper|insan|asylum|lunatic|deform|monster|execution|torture|abortion|foetus|fetus|embryo|birth|obstetric|genital|venereal|naked|nude|patient|hospital|medicine|medical|pharmac|drug|poison|skin|blood|amputat|bone|teeth|tooth|racial|phrenolog|ethnolog|anthropometr|native|indian|tribe|tribal/i;
 const $ = id => document.getElementById(id);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
