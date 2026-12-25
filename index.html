@@ -386,6 +386,7 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
 #ww .tab-fr::before,#ww .tab-fr::after{content:"";position:absolute;top:.35cqw;width:3.4cqw;height:1.2cqw;background:linear-gradient(#ffffffa6,#f4f1e6b0);box-shadow:0 0 0 .05cqw #0000001a;z-index:2}
 #ww .tab-fr::before{left:.2cqw;transform:rotate(-32deg)}
 #ww .tab-fr::after{right:.2cqw;transform:rotate(32deg)}
+#ww .tab-num{position:absolute;right:-.7cqw;top:-.7cqw;z-index:3;width:2.4cqw;height:2.4cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 1.3cqw/1 "Special Elite","Courier New",monospace;color:#4a3006;text-shadow:.06cqw .06cqw 0 #fbe9b0;background:radial-gradient(circle at 35% 30%,#f6dc8e,#b88a2e 55%,#6b4a12);box-shadow:.1cqw .25cqw .4cqw #0006,inset 0 0 0 .08cqw #5a3f14}
 #ww .tab-cap{display:block;padding:.2cqw .8cqw .7cqw;text-align:left}
 #ww .tab-cap b{display:block;font:400 1.05cqw/1.3 "Special Elite","Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;color:#111}
 #ww .tab-cap em{display:block;font:400 .78cqw/1.3 "Special Elite","Courier New",monospace;font-style:normal;color:#5a4a30;margin-top:.25cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1465,29 +1466,21 @@ function layTable() {
   items.forEach((p, j) => {
     const [x, y] = sl[(j + best) % sl.length], [dx, dy] = p.d;
     const sx = x < 500 ? x + 55 : x - 55, sy = y - 20, mx = (sx + dx) / 2, my = (sy + dy) / 2 + 18 + Math.min(40, Math.hypot(dx - sx, dy - sy) * .07);
-    twine.push({ sx, sy, dx, dy, mx, my, ph: Math.random() * 6.28, sp: .55 + Math.random() * .35 }); lines += '<g class="tw">';
-    const d = 'M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + dx.toFixed(1) + ' ' + dy.toFixed(1);
-    lines += '<path d="' + d + '" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="3.4" transform="translate(2 4)" filter="url(#tw-sh)"/>';
-    lines += '<path d="' + d + '" fill="none" stroke="#5a3d10" stroke-width="3.6" stroke-dasharray="4.6 1.4" stroke-linecap="round"/>';
-    lines += '<path d="' + d + '" fill="none" stroke="#d6b052" stroke-width="2.6" stroke-dasharray="4.6 1.4" stroke-linecap="round"/>';
-    lines += '<path d="' + d + '" fill="none" stroke="#6b4a12" stroke-width=".9" stroke-dasharray="2.4 3.6" stroke-dashoffset="-1.1"/>';
-    lines += '<path d="' + d + '" fill="none" stroke="#f6e3a4" stroke-width="1.1" stroke-dasharray="1.6 4.4" stroke-dashoffset="-4.3" stroke-linecap="round"/>';
-    lines += '<path d="' + d + '" fill="none" stroke="#fff8dc" stroke-opacity=".55" stroke-width=".5" stroke-dasharray="3 3" transform="translate(-.5 -.7)"/>';
-    lines += '</g>';
-    const hx = dx - 6, hy = dy - 11;
-    lines += '<ellipse cx="' + (dx + 4).toFixed(1) + '" cy="' + (dy - 3).toFixed(1) + '" rx="5.5" ry="3" fill="#000" fill-opacity=".28" filter="url(#tw-sh)"/>';
-    lines += '<ellipse cx="' + dx.toFixed(1) + '" cy="' + dy.toFixed(1) + '" rx="1.6" ry="1" fill="#222" fill-opacity=".7"/>';
-    lines += '<line x1="' + dx.toFixed(1) + '" y1="' + dy.toFixed(1) + '" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '" stroke="url(#tw-steel)" stroke-width="1.5" stroke-linecap="round"/>';
-    lines += '<circle cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="5.2" fill="url(#tw-pin)" stroke="#5a3f14" stroke-width=".6"/><ellipse cx="' + (hx - 1.7).toFixed(1) + '" cy="' + (hy - 1.9).toFixed(1) + '" rx="1.8" ry="1.2" fill="#fff" fill-opacity=".8"/>';
+    twine.push({ sx, sy, dx, dy, mx, my, ph: Math.random() * 6.28, sp: .55 + Math.random() * .35 }); 
+    const hx = dx - 7, hy = dy - 14, num = String(j + 1);
+    lines += '<ellipse cx="' + (dx + 5).toFixed(1) + '" cy="' + (dy - 4).toFixed(1) + '" rx="9" ry="4.5" fill="#000" fill-opacity=".28" filter="url(#tw-sh)"/>';
+    lines += '<ellipse cx="' + dx.toFixed(1) + '" cy="' + dy.toFixed(1) + '" rx="1.8" ry="1.1" fill="#222" fill-opacity=".7"/>';
+    lines += '<line x1="' + dx.toFixed(1) + '" y1="' + dy.toFixed(1) + '" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '" stroke="url(#tw-steel)" stroke-width="1.8" stroke-linecap="round"/>';
+    lines += '<circle cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="11" fill="url(#tw-pin)" stroke="#5a3f14" stroke-width=".7"/><circle cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="8.6" fill="none" stroke="#7a5a1c" stroke-opacity=".55" stroke-width=".6"/>';
+    lines += '<text x="' + (hx + .5).toFixed(1) + '" y="' + (hy + 4.9).toFixed(1) + '" text-anchor="middle" font-family="Special Elite, Courier New, monospace" font-size="13" fill="#fbe9b0" fill-opacity=".8">' + num + '</text><text x="' + hx.toFixed(1) + '" y="' + (hy + 4.4).toFixed(1) + '" text-anchor="middle" font-family="Special Elite, Courier New, monospace" font-size="13" fill="#4a3006">' + num + '</text>';
     const b = document.createElement('button'), fr = document.createElement('span'), im = document.createElement('img'), cap = document.createElement('span'), w = document.createElement('b'), t = document.createElement('i');
     b.type = 'button'; fr.className = 'tab-fr'; cap.className = 'tab-cap'; im.alt = ''; im.src = p.it.o.img;
     w.textContent = p.it.label; t.textContent = shortTitle(p.it.o);
     const loc = document.createElement('em'); const nm = (state.names && state.names[p.it.key]) || ''; loc.textContent = nm ? 'at ' + String(nm).split(',')[0] : '';
     b.style.cssText = 'left:' + ((x - 55) / 10) + 'cqw;top:' + ((y - 62) / 10) + 'cqw';
     b.setAttribute('aria-label', p.it.label + ': ' + t.textContent + '. Tap to see it larger and where it lives.');
-    fr.append(im); cap.append(w, t); if (loc.textContent) cap.append(loc); if (p.it.o.audio) { const sn = document.createElement('span'); sn.className = 'tab-snd'; sn.textContent = '\u266a listen'; cap.append(sn); } b.append(fr, cap); b.onclick = () => openCard(p.it.o); box.append(b);
+    const nb = document.createElement('span'); nb.className = 'tab-num'; nb.textContent = String(j + 1); b.append(nb); fr.append(im); cap.append(w, t); if (loc.textContent) cap.append(loc); if (p.it.o.audio) { const sn = document.createElement('span'); sn.className = 'tab-snd'; sn.textContent = '\u266a listen'; cap.append(sn); } b.append(fr, cap); b.onclick = () => openCard(p.it.o); box.append(b);
   });
-  setTimeout(swayTwine, 0);
   svg.innerHTML = '<defs><filter id="tw-sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter><linearGradient id="tw-steel" x1="0" x2="1"><stop offset="0" stop-color="#888"/><stop offset=".5" stop-color="#f2f2f2"/><stop offset="1" stop-color="#777"/></linearGradient><radialGradient id="tw-pin" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#f6dc8e"/><stop offset=".55" stop-color="#b88a2e"/><stop offset="1" stop-color="#6b4a12"/></radialGradient></defs>' + lines;
 }
 async function renderVanitas() {
