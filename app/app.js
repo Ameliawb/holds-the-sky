@@ -69,7 +69,7 @@ const WAVE = waveImg('sound');
 const DEATHW = /death|dead|dying|skull|skelet|memento mori|vanitas|mourning/i;
 const ARTM = /paint|print|drawing|etching|engraving|woodcut|lithograph|watercolou?r|oil|canvas|panel|sculpt|still life|ink|gouache|tempera|fresco|manuscript|pastel|charcoal|mezzotint|aquatint/i;
 const medBlock = o => MEDCARE.test(o.text) || (DEATHW.test(o.text) && !ARTM.test(String(o.medium || '')));
-const MEDCARE = /anatom|tachycard|cardi|ventric|electrocardio|\becg\b|\bekg\b|pulse|heart ?beat|arrhythm|fibrillat|x-ray|radiograph|tuberc|fever|cholera|diagnos|symptom|clinic|surg|disease|patholog|corpse|cadaver|dissect|wound|operation|tumou?r|syphilis|plague|lepros|leper|insan|asylum|lunatic|deform|monster|execution|torture|abortion|foetus|fetus|embryo|birth|obstetric|genital|venereal|naked|nude|patient|hospital|medicine|medical|pharmac|drug|poison|skin|blood|amputat|bone|teeth|tooth|racial|phrenolog|ethnolog|anthropometr|native|indian|tribe|tribal/i;
+const MEDCARE = /anatom|tachycard|cardio|cardiac|ventric|electrocardio|\becg\b|\bekg\b|pulse|heart ?beat|arrhythm|fibrillat|x-ray|radiograph|tuberc|fever|cholera|diagnos|symptom|clinic|surg|disease|patholog|corpse|cadaver|dissect|wound|operation|tumou?r|syphilis|plague|lepros|leper|insan|asylum|lunatic|deform|monster|execution|torture|abortion|foetus|fetus|embryo|birth|obstetric|genital|venereal|naked|nude|patient|hospital|medicine|medical|pharmac|drug|poison|skin|blood|amputat|bone|teeth|tooth|racial|phrenolog|ethnolog|anthropometr|native|indian|tribe|tribal/i;
 const $ = id => document.getElementById(id);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
