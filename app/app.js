@@ -882,14 +882,18 @@ function layTable() {
     const [x, y] = sl[(j + best) % sl.length], [dx, dy] = p.d;
     const sx = x < 500 ? x + 55 : x - 55, sy = y - 20, mx = (sx + dx) / 2, my = (sy + dy) / 2 + 18 + Math.min(40, Math.hypot(dx - sx, dy - sy) * .07);
     twine.push({ sx, sy, dx, dy, mx, my, ph: Math.random() * 6.28, sp: .55 + Math.random() * .35 }); lines += '<g class="tw">';
-    const d = 'M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + dx.toFixed(1) + ' ' + dy.toFixed(1);
-    lines += '<path d="' + d + '" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="4.2" stroke-linecap="round" transform="translate(2 4)" filter="url(#tw-sh)"/>';
-    lines += '<path d="' + d + '" fill="none" stroke="#9c7440" stroke-width="3.6" stroke-linecap="round"/>';
-    lines += '<path d="' + d + '" fill="none" stroke="#e3c690" stroke-width="3.6" stroke-dasharray="2.2 2.6" stroke-linecap="butt"/>';
-    lines += '<path d="' + d + '" fill="none" stroke="#5e4020" stroke-opacity=".7" stroke-width="1" stroke-dasharray="1.2 3.6" stroke-dashoffset="1.6"/>';
-    lines += '<path d="' + d + '" fill="none" stroke="#fff6e0" stroke-opacity=".45" stroke-width=".7" transform="translate(-.6 -.8)"/>';
+    lines += '<path d="' + d + '" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="3.4" transform="translate(2 4)" filter="url(#tw-sh)"/>';
+    lines += '<path d="' + d + '" fill="none" stroke="#5a3d10" stroke-width="3.6" stroke-dasharray="4.6 1.4" stroke-linecap="round"/>';
+    lines += '<path d="' + d + '" fill="none" stroke="#d6b052" stroke-width="2.6" stroke-dasharray="4.6 1.4" stroke-linecap="round"/>';
+    lines += '<path d="' + d + '" fill="none" stroke="#6b4a12" stroke-width=".9" stroke-dasharray="2.4 3.6" stroke-dashoffset="-1.1"/>';
+    lines += '<path d="' + d + '" fill="none" stroke="#f6e3a4" stroke-width="1.1" stroke-dasharray="1.6 4.4" stroke-dashoffset="-4.3" stroke-linecap="round"/>';
+    lines += '<path d="' + d + '" fill="none" stroke="#fff8dc" stroke-opacity=".55" stroke-width=".5" stroke-dasharray="3 3" transform="translate(-.5 -.7)"/>';
     lines += '</g>';
-    lines += '<circle cx="' + (dx + 1.5).toFixed(1) + '" cy="' + (dy + 3).toFixed(1) + '" r="6" fill="#000" fill-opacity=".3" filter="url(#tw-sh)"/><circle cx="' + dx.toFixed(1) + '" cy="' + dy.toFixed(1) + '" r="5.6" fill="url(#tw-pin)" stroke="#5a3f14" stroke-width=".6"/><circle cx="' + (dx - 1.6).toFixed(1) + '" cy="' + (dy - 1.8).toFixed(1) + '" r="1.5" fill="#fff" fill-opacity=".75"/>';
+    const hx = dx - 6, hy = dy - 11;
+    lines += '<ellipse cx="' + (dx + 4).toFixed(1) + '" cy="' + (dy - 3).toFixed(1) + '" rx="5.5" ry="3" fill="#000" fill-opacity=".28" filter="url(#tw-sh)"/>';
+    lines += '<ellipse cx="' + dx.toFixed(1) + '" cy="' + dy.toFixed(1) + '" rx="1.6" ry="1" fill="#222" fill-opacity=".7"/>';
+    lines += '<line x1="' + dx.toFixed(1) + '" y1="' + dy.toFixed(1) + '" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '" stroke="url(#tw-steel)" stroke-width="1.5" stroke-linecap="round"/>';
+    lines += '<circle cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="5.2" fill="url(#tw-pin)" stroke="#5a3f14" stroke-width=".6"/><ellipse cx="' + (hx - 1.7).toFixed(1) + '" cy="' + (hy - 1.9).toFixed(1) + '" rx="1.8" ry="1.2" fill="#fff" fill-opacity=".8"/>';
     const b = document.createElement('button'), fr = document.createElement('span'), im = document.createElement('img'), cap = document.createElement('span'), w = document.createElement('b'), t = document.createElement('i');
     b.type = 'button'; fr.className = 'tab-fr'; cap.className = 'tab-cap'; im.alt = ''; im.src = p.it.o.img;
     w.textContent = p.it.label; t.textContent = shortTitle(p.it.o);
@@ -899,7 +903,7 @@ function layTable() {
     fr.append(im); cap.append(w, t); if (loc.textContent) cap.append(loc); if (p.it.o.audio) { const sn = document.createElement('span'); sn.className = 'tab-snd'; sn.textContent = '\u266a listen'; cap.append(sn); } b.append(fr, cap); b.onclick = () => openCard(p.it.o); box.append(b);
   });
   setTimeout(swayTwine, 0);
-  svg.innerHTML = '<defs><filter id="tw-sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter><radialGradient id="tw-pin" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#f6dc8e"/><stop offset=".55" stop-color="#b88a2e"/><stop offset="1" stop-color="#6b4a12"/></radialGradient></defs>' + lines;
+  svg.innerHTML = '<defs><filter id="tw-sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter><linearGradient id="tw-steel" x1="0" x2="1"><stop offset="0" stop-color="#888"/><stop offset=".5" stop-color="#f2f2f2"/><stop offset="1" stop-color="#777"/></linearGradient><radialGradient id="tw-pin" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#f6dc8e"/><stop offset=".55" stop-color="#b88a2e"/><stop offset="1" stop-color="#6b4a12"/></radialGradient></defs>' + lines;
 }
 async function renderVanitas() {
   const r = readVanitas(), city = state.place.name.split(',')[0].trim();
