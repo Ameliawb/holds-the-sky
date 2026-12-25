@@ -423,6 +423,22 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
 #ww .pcflip.big #ww-pc{width:min(96vw,calc(96vh * 1.5))}
 @media (orientation:portrait){#ww .pcflip.big #ww-pc{width:min(96vh,calc(96vw * 1.5));transform:rotate(90deg);flex:none}}
 @media (max-width:760px){#ww .wlabel b{font-size:12px;padding:6px 16px 6px 9px}#ww .tab-grip{font-size:2.6cqw;padding:.6cqw .4cqw}}
+#ww .bones{margin:6px 0 12px}
+#ww .bones-cloth{position:relative;height:92px;display:flex;align-items:flex-end;justify-content:center;gap:6px;background:radial-gradient(ellipse at 50% 70%,#2a2118,#120d08 75%);border:1px solid #ffffff22;padding:0 10px 10px;overflow:hidden}
+#ww .bone{display:block;width:62px;height:44px;animation:bonefall 1.5s cubic-bezier(.2,.7,.25,1) both;transform:translate(var(--x),0) rotate(var(--r1))}
+#ww .bone svg{display:block;width:100%;height:100%;filter:drop-shadow(2px 4px 3px #000a)}
+@keyframes bonefall{0%{transform:translate(calc(var(--x) * 3),-140px) rotate(var(--r0));opacity:0}15%{opacity:1}55%{transform:translate(var(--x),0) rotate(calc(var(--r1) + 40deg))}72%{transform:translate(var(--x),-14px) rotate(calc(var(--r1) - 10deg))}100%{transform:translate(var(--x),0) rotate(var(--r1))}}
+#ww .bones-r{font:400 15px "Special Elite","Courier New",monospace;color:#f1e6c8;margin:8px 0 0;min-height:1.4em}
+#ww .vibe{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+#ww .vibe i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border:1.5px solid #d6b052;border-radius:50%;opacity:0;animation:wwrip 2.4s ease-out infinite}
+#ww .vibe i:nth-child(2){animation-delay:.8s}
+#ww .vibe i:nth-child(3){animation-delay:1.6s}
+#ww .vibe b{position:absolute;left:-60px;top:36px;width:120px;text-align:center;font:400 11px "Special Elite","Courier New",monospace;color:#000;background:#fffc;padding:2px 4px}
+#ww .tab-bones{font:400 .85cqw "Special Elite","Courier New",monospace;letter-spacing:.06em;color:#6a5020;margin:.15cqw 0 0}
+#ww .tab-bones:empty{display:none}
+#ww .vibe-g circle{transform-box:fill-box;transform-origin:center;animation:vibepulse 3.2s ease-in-out infinite}
+#ww .mem.exporting .vibe-g circle{animation:none}
+@keyframes vibepulse{50%{transform:scale(1.08)}}
 #ww footer{color:var(--quiet);font-size:13px;border-top:1px solid var(--line)}
 </style>
 
@@ -485,9 +501,10 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
       <span class="rip sm" id="ww-ovrip" hidden aria-hidden="true"><i></i><i></i><i></i><b></b></span>
       <p class="ov-k" id="ww-ovk"></p>
       <p class="ov-t" id="ww-ovt"></p>
+      <div class="bones" id="ww-bones" hidden aria-live="polite"><div class="bones-cloth" id="ww-bonecloth"></div><p class="bones-r" id="ww-boner"></p></div>
       <p class="ov-s" id="ww-buildstatus"></p>
       <div class="row">
-        <button type="button" id="ww-build" disabled>Make my memento →</button>
+        <button type="button" id="ww-build" disabled>Cast the bones →</button>
         <button type="button" class="ghost" id="ww-see" hidden>See my memento →</button>
         <button type="button" class="ghost" id="ww-auto" hidden>Place the words again</button>
       </div>
@@ -510,6 +527,7 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
           <h3 class="tab-place" id="ww-pcfrom"></h3>
           <p class="tab-date" id="ww-tdate"></p>
           <p class="tab-no" id="ww-tno"></p>
+          <p class="tab-bones" id="ww-tbones"></p>
 
         </div>
         <div class="tab-tag empty" id="ww-tag"><span class="tab-grip" id="ww-grip" aria-label="Drag the label" title="Drag the label">⠿</span><label class="van-msg tab-sig" id="ww-sig"><textarea class="pc-note" id="ww-note" maxlength="180" rows="1" aria-label="Type a label" placeholder="type a label…"></textarea><button type="button" class="van-pen" id="ww-pen2" aria-label="Type a label"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="9" fill="#fff" stroke="#111" stroke-width="1.2"/><path d="M11.5 6.5h9M11.5 9h6" stroke="#111" stroke-width=".8"/><rect x="3" y="11" width="26" height="9" rx="1.5" fill="#222"/><rect x="5" y="20" width="22" height="8" rx="1" fill="#3a3a3a"/><g fill="#eee"><circle cx="8.5" cy="23" r="1"/><circle cx="12" cy="23" r="1"/><circle cx="15.5" cy="23" r="1"/><circle cx="19" cy="23" r="1"/><circle cx="22.5" cy="23" r="1"/><rect x="10" y="25.4" width="12" height="1.4" rx=".7"/></g></svg></button><p class="pc-note" id="ww-pcnote" hidden></p></label></div>
@@ -680,14 +698,14 @@ function showMap(lat, lon, name) {
   if (!map) {
     map = L.map('ww-map', { zoomControl: true, scrollWheelZoom: false }).setView([lat, lon], 12);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap contributors' }).addTo(map);
-    map.on('click', e => { if (armed) { const k = armed; placeWord(k, e.latlng); markMoved(k); $('ww-buildstatus').textContent = label4(k) + ' has moved. Move another, or make your memento.'; } });
+    map.on('click', e => { if (armed) { const k = armed; placeWord(k, e.latlng); markMoved(k); $('ww-buildstatus').textContent = label4(k) + ' has moved. Move another, or cast the bones.'; } });
     objLayer = L.layerGroup().addTo(map);
   } else {
     map.setView([lat, lon], 12);
     for (const k of Object.keys(state.spots)) delete state.spots[k]; state.pick = null;
     for (const k of Object.keys(wordMarkers)) { map.removeLayer(wordMarkers[k]); delete wordMarkers[k]; }
     objLayer.clearLayers(); for (const k of Object.keys(objMarkers)) delete objMarkers[k]; state.objs = []; soundTaken = 0; takenBy = {};
-    $('ww-s4').hidden = true; $('ww-build').textContent = 'Make my memento →'; $('ww-build').className = ''; $('ww-build').disabled = true; $('ww-see').hidden = true;
+    $('ww-s4').hidden = true; $('ww-build').textContent = 'Cast the bones →'; $('ww-build').className = ''; $('ww-build').disabled = true; $('ww-see').hidden = true;
     if (state.feeling) setTimeout(landNow, 400);
   }
   setTimeout(() => map.invalidateSize(), 100);
@@ -802,7 +820,7 @@ function demoWord() {
 }
 function unNudge() { document.querySelectorAll('#ww .nudge').forEach(e => e.classList.remove('nudge')); }
 async function landNow() {
-  state.moved = {};
+  state.moved = {}; state.bones = null; state.vibe = null; if (vibeMarker && map) { map.removeLayer(vibeMarker); vibeMarker = null; }
   placing = true; busy(false); $('ww-ovrip').hidden = false; $('ww-build').disabled = true; $('ww-auto').disabled = true; $('ww-see').hidden = true;
   const city = state.place.name.split(',')[0].trim();
   $('ww-ov').hidden = false; $('ww-ovk').textContent = 'STEP 2 OF 4 \u00b7 READING YOUR PLACE'; $('ww-ovt').textContent = 'Pinning your words to ' + city + '…';
@@ -816,7 +834,7 @@ async function landNow() {
   placing = false; $('ww-ovrip').hidden = true; $('ww-build').disabled = false; $('ww-auto').disabled = false;
   $('ww-ovt').textContent = state.pick.length + ' words are pinned to ' + city + '.';
   setTimeout(() => { const k = state.pick && state.pick[0], m = k && wordMarkers[k], el = m && m.getElement(); if (el && !state.moved[k]) { const w = el.querySelector('.wlabel'); w.dataset.tip = 'Drag me to where ' + REGIONS.find(r => r[0] === k)[1] + ' lives for you'; w.classList.add('nudge'); setTimeout(unNudge, 9000); demoWord(); } }, 900);
-  $('ww-buildstatus').textContent = 'Drag each word to where it lives in your life: a park, a street, a window. Or tap a word, then tap the map. Move at least one, then make your memento.';
+  $('ww-buildstatus').textContent = 'Drag each word to where it lives in your life: a park, a street, a window. Or tap a word, then tap the map. Move at least one, then cast the bones.';
 }
 async function placeByLand() {
   const { lat, lon } = state.place, R = 6000;
@@ -873,7 +891,7 @@ $('ww-auto').onclick = async () => {
   for (const k of Object.keys(wordMarkers)) { map.removeLayer(wordMarkers[k]); delete wordMarkers[k]; }
   objLayer.clearLayers(); for (const k of Object.keys(objMarkers)) delete objMarkers[k];
   [...$('ww-words').children].forEach(c => c.classList.remove('placed'));
-  $('ww-s4').hidden = true; $('ww-build').textContent = 'Make my memento →'; $('ww-build').className = '';
+  $('ww-s4').hidden = true; $('ww-build').textContent = 'Cast the bones →'; $('ww-build').className = '';
   await landNow();
 };
 
@@ -1070,11 +1088,37 @@ function showSpot(key, o) {
 }
 function hideSpot() { const sp = $('ww-spot'); sp.classList.remove('on'); }
 function reveal(key, o) { revealQ.push([key, o]); if (!revealing) revealing = (async () => { while (revealQ.length) { const [k, ob] = revealQ.shift(); showSpot(k, ob); await sleep(2600); hideSpot(); showObj(k, ob); await sleep(600); } $('ww-spot').hidden = true; revealing = null; })(); return revealing; }
+const BONE_SVG = v => '<svg viewBox="0 0 64 44" aria-hidden="true"><defs><radialGradient id="bg' + v + '" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fbf4e2"/><stop offset=".55" stop-color="#d8c9a4"/><stop offset="1" stop-color="#8f7c56"/></radialGradient></defs><path d="M9 19C6 9 18 4 26 9C32 3 45 4 49 12C57 12 60 24 53 28C55 36 45 41 37 35C30 41 18 41 14 33C6 33 4 25 9 19Z" fill="url(#bg' + v + ')" stroke="#6e5d3c" stroke-width="1.1"/><path d="M20 14C24 18 24 26 20 30M44 14C40 18 40 26 44 30" fill="none" stroke="#8a7650" stroke-width="1" stroke-opacity=".7"/><text x="32" y="27" text-anchor="middle" font-family="Special Elite, Courier New, monospace" font-size="13" fill="#4a3a1e">' + v + '</text></svg>';
+function throwBone() { const r = Math.random(); return r < .1 ? 1 : r < .5 ? 3 : r < .9 ? 4 : 6; }
+let vibeMarker = null;
+async function castBones() {
+  const vals = [throwBone(), throwBone(), throwBone(), throwBone()], cloth = $('ww-bonecloth');
+  $('ww-ovk').textContent = 'STEP 2 OF 4 \u00b7 CASTING THE BONES'; $('ww-ovt').textContent = 'The bones are cast\u2026'; $('ww-buildstatus').textContent = '';
+  cloth.innerHTML = vals.map((v, i) => '<span class="bone" style="--r0:' + (Math.random() * 720 - 360).toFixed(0) + 'deg;--r1:' + (Math.random() * 60 - 30).toFixed(0) + 'deg;--x:' + (Math.random() * 30 - 15).toFixed(0) + 'px;animation-delay:' + (i * 0.12).toFixed(2) + 's">' + BONE_SVG(v) + '</span>').join('');
+  $('ww-boner').textContent = ''; $('ww-bones').hidden = false;
+  await sleep(1900);
+  const all = new Set(vals).size === 4, dogs = vals.every(v => v === 1);
+  const sum = vals.reduce((a, b) => a + b, 0);
+  $('ww-boner').textContent = 'The bones fell ' + vals.join(' \u00b7 ') + (all ? '. The Venus throw.' : dogs ? '. The Dog throw.' : '.');
+  state.bones = vals;
+  // where the bones point: inside the area the words cover
+  const pts = Object.values(state.spots), b = L.latLngBounds(pts), c = b.getCenter();
+  const ang = (vals[0] * 60 + vals[1] * 30 + vals[2] * 15 + vals[3] * 7.5) * Math.PI / 180, rad = .15 + (sum - 4) / 20 * .55;
+  const ll = L.latLng(c.lat + Math.sin(ang) * rad * (b.getNorth() - b.getSouth()) / 2, c.lng + Math.cos(ang) * rad * (b.getEast() - b.getWest()) / 2);
+  state.vibe = { ll, name: '' };
+  if (vibeMarker) map.removeLayer(vibeMarker);
+  vibeMarker = L.marker(ll, { interactive: false, keyboard: false, icon: L.divIcon({ className: '', html: '<span class="vibe"><i></i><i></i><i></i><b>something vibrates here</b></span>', iconSize: null }) }).addTo(map);
+  $('ww-ovt').textContent = 'The bones point to a place where something vibrates.';
+  getJSON('https://photon.komoot.io/reverse?lat=' + ll.lat + '&lon=' + ll.lng, null, 8000).then(pr => { const q = (pr && pr.features && pr.features[0] && pr.features[0].properties) || {}; state.vibe.name = q.name || q.street || q.district || ''; }).catch(() => {});
+  await sleep(2600);
+  $('ww-bones').hidden = true;
+}
 async function build() {
   if (!state.place) return;
   if (!state.objs.length && !needWords() && !Object.keys(state.moved || {}).length) { $('ww-buildstatus').textContent = 'Move at least one word to where it lives in your life first. Drag it, or tap it and then tap the map.'; demoWord(); return; }
   $('ww-build').disabled = true; $('ww-auto').disabled = true;
   if (needWords()) await landNow();
+  if (!state.bones) await castBones();
   $('ww-build').disabled = true; $('ww-auto').disabled = true;
   const keys = REGIONS.filter(r => state.spots[r[0]]);
   map.fitBounds(L.latLngBounds(keys.map(r => state.spots[r[0]])).pad(0.2));
@@ -1151,6 +1195,7 @@ function renderPostcard() {
   const xs = px.map(p => p.x), ys = px.map(p => p.y);
   const ox = (Math.min(...xs) + Math.max(...xs)) / 2 - W / 2;
   const oy = (Math.min(...ys) + Math.max(...ys)) / 2 - (padT + (H - padT - padB) / 2);
+  state.pcProj = { z, ox, oy, W, H };
   const tl = document.createElement('div'); tl.className = 'pc-tiles';
   const n = 2 ** z;
   for (let tx = Math.floor(ox / 256); tx <= Math.floor((ox + W) / 256); tx++) for (let ty = Math.floor(oy / 256); ty <= Math.floor((oy + H) / 256); ty++) {
@@ -1453,6 +1498,9 @@ function layTable() {
   const pad = n => String(n).padStart(2, '0');
   $('ww-tno').textContent = 'No. ' + now.getFullYear() + '\u00b7' + pad(now.getMonth() + 1) + pad(now.getDate()) + '\u00b7' + String(h % 10000).padStart(4, '0');
   $('ww-gift').textContent = 'This is your memento terrae: ' + yours.length + ' objects from the world\u2019s collections, placed by you in ' + city + ' on ' + dstr + '. No one else has this one.';
+  $('ww-tbones').textContent = state.bones ? 'the bones fell ' + state.bones.join(' \u00b7 ') : '';
+  let vibeSvg = '';
+  if (state.vibe && state.pcProj && map) { const P = state.pcProj, q = map.project(state.vibe.ll, P.z), vx = (q.x - P.ox) / P.W * 1000, vy = (q.y - P.oy) / P.H * 666.7; if (vx > 130 && vx < 870 && vy > 20 && vy < 650) { const nm = state.vibe.name ? 'near ' + String(state.vibe.name).split(',')[0] : 'here'; vibeSvg = '<g class="vibe-g"><circle cx="' + vx.toFixed(1) + '" cy="' + vy.toFixed(1) + '" r="30" fill="none" stroke="#7a5a1c" stroke-opacity=".25" stroke-width="1"/><circle cx="' + vx.toFixed(1) + '" cy="' + vy.toFixed(1) + '" r="20" fill="none" stroke="#7a5a1c" stroke-opacity=".45" stroke-width="1.1" stroke-dasharray="3 3"/><circle cx="' + vx.toFixed(1) + '" cy="' + vy.toFixed(1) + '" r="10" fill="#d6b052" fill-opacity=".18" stroke="#7a5a1c" stroke-opacity=".7" stroke-width="1.2"/><circle cx="' + vx.toFixed(1) + '" cy="' + vy.toFixed(1) + '" r="2.4" fill="#4a3006"/><text x="' + vx.toFixed(1) + '" y="' + (vy + 44).toFixed(1) + '" text-anchor="middle" font-family="Special Elite, Courier New, monospace" font-size="11" fill="#3a2a10" stroke="#fff" stroke-width="3" paint-order="stroke">something vibrates ' + esc(nm) + '</text></g>'; } }
   setTimeout(() => { $('ww-pcstatus').textContent = 'Type a label for your memento: a name, a date, a person.'; $('ww-sig').classList.add('glow'); }, 600);
   const CX = 500, CY = 360;
   const dot = it => [(it.mx || .5) * 1000, (it.my || .5) * 666.7];
@@ -1482,6 +1530,7 @@ function layTable() {
     b.setAttribute('aria-label', p.it.label + ': ' + t.textContent + '. Tap to see it larger and where it lives.');
     const nb = document.createElement('span'); nb.className = 'tab-num'; nb.textContent = String(N); b.append(nb); fr.append(im); cap.append(w, t); if (loc.textContent) cap.append(loc); if (p.it.o.audio) { const sn = document.createElement('span'); sn.className = 'tab-snd'; sn.textContent = '\u266a listen'; cap.append(sn); } b.append(fr, cap); b.onclick = () => openCard(p.it.o); box.append(b);
   });
+  lines = vibeSvg + lines;
   svg.innerHTML = '<defs><filter id="tw-sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter><linearGradient id="tw-steel" x1="0" x2="1"><stop offset="0" stop-color="#888"/><stop offset=".5" stop-color="#f2f2f2"/><stop offset="1" stop-color="#777"/></linearGradient><radialGradient id="tw-pin" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#f6dc8e"/><stop offset=".55" stop-color="#b88a2e"/><stop offset="1" stop-color="#6b4a12"/></radialGradient></defs>' + lines;
 }
 async function renderVanitas() {
