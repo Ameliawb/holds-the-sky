@@ -421,13 +421,16 @@ async function fromIA(word) {
 }
 let soundTaken = 0, takenBy = {};
 const CAP = m => m === 'nasa' ? 1 : 2;
+const BORING = /briefing|press conference|news conference|general sessions?|\bsession\b|conference|webinar|meeting|ceremony|award|headshot|interview|lecture|panel discussion|program update|\bupdate\b|officials?\b|administrator|press release/i;
+const PEOPLEPHOTO = /portrait|group of|\b(men|women|man|woman|boys?|girls?|children|family|crowd|people|members|delegat\w*|workers?|students?|soldiers?|team|crew|astronauts?)\b|\bmr\.|\bmrs\.|\bmiss\b|posed|\bwith (his|her) \w+|smiling/i;
+const NASAKEEP = /earth|moon|lunar|planet|nebula|galax|\bstars?\b|aurora|\bsun\b|solar|cloud|storm|hurricane|\bsky\b|horizon|ocean|comet|mars|saturn|jupiter|venus|eclipse|lightning|volcano|glacier|\bice\b|desert|river|coast|city lights|milky way|sunrise|sunset|cosmic/i;
 async function find(region) {
   const [, , words, test] = region;
   for (const w of shuffle(words)) for (const m of shuffle(['met', 'cma', 'loc', 'wel', 'si', 'rijks', 'snd', 'harv', 'bhl', 'ia', 'eur'].concat(/^(sky|stars|moon)$/.test(region[0]) ? ['nasa'] : []))) {
     if ((m === 'snd' || m === 'ia') && soundTaken >= 2) continue;
     if ((takenBy[m] || 0) >= CAP(m)) continue;
     try {
-      const list = (await ({ met: fromMet, cma: fromCMA, loc: fromLOC, wel: fromWEL, si: fromSI, rijks: fromRIJKS, snd: fromSND, harv: fromHARV, bhl: fromBHL, nasa: fromNASA, ia: fromIA, eur: fromEUR })[m](w)).filter(o => !CARE.test(o.text) && !medBlock(o) && !WAR.test(o.text) && !state.objs.some(p => p.museum === o.museum && p.id === o.id) && (!test || test(o)));
+      const list = (await ({ met: fromMet, cma: fromCMA, loc: fromLOC, wel: fromWEL, si: fromSI, rijks: fromRIJKS, snd: fromSND, harv: fromHARV, bhl: fromBHL, nasa: fromNASA, ia: fromIA, eur: fromEUR })[m](w)).filter(o => !CARE.test(o.text) && !medBlock(o) && !WAR.test(o.text) && !BORING.test(o.title || '') && !((o.museum === 'nasa' || o.museum === 'loc') && PEOPLEPHOTO.test(o.title || '')) && !(o.museum === 'nasa' && (!NASAKEEP.test(o.title + ' ' + (o.text || '')) || /briefing|press conference|news conference|portrait|administrator/i.test(o.text || ''))) && !state.objs.some(p => p.museum === o.museum && p.id === o.id) && (!test || test(o)));
       if (list.length) { const o = pick(list); if (o.audio) { if (soundTaken >= 2) continue; soundTaken++; } if ((takenBy[m] || 0) >= CAP(m)) continue; takenBy[m] = (takenBy[m] || 0) + 1; return o; }
     } catch (e) {}
   }
