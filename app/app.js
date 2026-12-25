@@ -355,7 +355,7 @@ async function fromWEL(word) {
     const text = [w.title, (w.subjects || []).map(x => x.label).join(' '), (w.genres || []).map(x => x.label).join(' '), w.description || ''].join(' ');
     const date = (w.production && w.production[0] && w.production[0].dates && w.production[0].dates[0] && w.production[0].dates[0].label) || '';
     const m = String(date).match(/\d{4}/);
-    return { ok: lic.some(l => /^(pdm|cc-0|cc-by)$/.test(l)) && !MEDCARE.test(text) && !DEATHW.test(text), museum: 'wel', id: w.id, title: w.title || 'Untitled', maker: (w.contributors && w.contributors[0] && w.contributors[0].agent && w.contributors[0].agent.label) || '', date, medium: (w.genres || []).map(x => x.label).slice(0, 2).join(', '), img: w.thumbnail.url.replace(/\/full\/[^/]+\//, '/full/!600,600/'), url: 'https://wellcomecollection.org/works/' + w.id, year: m ? +m[0] : undefined, text };
+    return { ok: lic.some(l => /^(pdm|cc-0|cc-by)$/.test(l)) && !!m && +m[0] < 1950 && !/health|hospital|nurs|physician|doctor|surgeon|clinic|pharmac|medic|patient|organ|cell|biolog/i.test(text) && !MEDCARE.test(text) && !DEATHW.test(text), museum: 'wel', id: w.id, title: w.title || 'Untitled', maker: (w.contributors && w.contributors[0] && w.contributors[0].agent && w.contributors[0].agent.label) || '', date, medium: (w.genres || []).map(x => x.label).slice(0, 2).join(', '), img: w.thumbnail.url.replace(/\/full\/[^/]+\//, '/full/!600,600/'), url: 'https://wellcomecollection.org/works/' + w.id, year: m ? +m[0] : undefined, text };
   }).filter(o => o.ok);
 }
 async function fromLOC(word) {
