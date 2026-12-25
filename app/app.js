@@ -831,8 +831,12 @@ function layTable() {
     const [x, y] = sl[(j + best) % sl.length], [dx, dy] = p.d;
     const sx = x < 500 ? x + 55 : x - 55, sy = y - 20, mx = (sx + dx) / 2, my = (sy + dy) / 2 + 18;
     const d = 'M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + dx.toFixed(1) + ' ' + dy.toFixed(1);
-    lines += '<path d="' + d + '" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2.2"/><path d="' + d + '" fill="none" stroke="#8a6526" stroke-opacity=".85" stroke-width=".9"/>';
-    lines += '<circle cx="' + dx.toFixed(1) + '" cy="' + dy.toFixed(1) + '" r="4.5" fill="#fff" fill-opacity=".85"/><circle cx="' + dx.toFixed(1) + '" cy="' + dy.toFixed(1) + '" r="2.6" fill="#8a6526"/>';
+    lines += '<path d="' + d + '" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="4.2" stroke-linecap="round" transform="translate(2 4)" filter="url(#tw-sh)"/>';
+    lines += '<path d="' + d + '" fill="none" stroke="#9c7440" stroke-width="3.6" stroke-linecap="round"/>';
+    lines += '<path d="' + d + '" fill="none" stroke="#e3c690" stroke-width="3.6" stroke-dasharray="2.2 2.6" stroke-linecap="butt"/>';
+    lines += '<path d="' + d + '" fill="none" stroke="#5e4020" stroke-opacity=".7" stroke-width="1" stroke-dasharray="1.2 3.6" stroke-dashoffset="1.6"/>';
+    lines += '<path d="' + d + '" fill="none" stroke="#fff6e0" stroke-opacity=".45" stroke-width=".7" transform="translate(-.6 -.8)"/>';
+    lines += '<circle cx="' + (dx + 1.5).toFixed(1) + '" cy="' + (dy + 3).toFixed(1) + '" r="6" fill="#000" fill-opacity=".3" filter="url(#tw-sh)"/><circle cx="' + dx.toFixed(1) + '" cy="' + dy.toFixed(1) + '" r="5.6" fill="url(#tw-pin)" stroke="#5a3f14" stroke-width=".6"/><circle cx="' + (dx - 1.6).toFixed(1) + '" cy="' + (dy - 1.8).toFixed(1) + '" r="1.5" fill="#fff" fill-opacity=".75"/>';
     const b = document.createElement('button'), fr = document.createElement('span'), im = document.createElement('img'), cap = document.createElement('span'), w = document.createElement('b'), t = document.createElement('i');
     b.type = 'button'; fr.className = 'tab-fr'; cap.className = 'tab-cap'; im.alt = ''; im.src = p.it.o.img;
     w.textContent = p.it.label; t.textContent = String(p.it.o.title || '').replace(/\s+/g, ' ').trim();
@@ -840,7 +844,7 @@ function layTable() {
     b.setAttribute('aria-label', p.it.label + ': ' + t.textContent + '. Tap to see it larger and where it lives.');
     fr.append(im); cap.append(w, t); b.append(fr, cap); b.onclick = () => openCard(p.it.o); box.append(b);
   });
-  svg.innerHTML = lines;
+  svg.innerHTML = '<defs><filter id="tw-sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter><radialGradient id="tw-pin" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#f6dc8e"/><stop offset=".55" stop-color="#b88a2e"/><stop offset="1" stop-color="#6b4a12"/></radialGradient></defs>' + lines;
 }
 async function renderVanitas() {
   const r = readVanitas(), city = state.place.name.split(',')[0].trim();
