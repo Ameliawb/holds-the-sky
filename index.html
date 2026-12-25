@@ -344,9 +344,9 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
 @keyframes penbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-.8cqw) rotate(-8deg)}}
 @keyframes sigglow{0%,100%{box-shadow:0 0 0 0 #c9a55a00;background:#c9a55a00}50%{box-shadow:0 0 3cqw .6cqw #c9a55a66;background:#c9a55a1f}}
 #ww .van-msg.glow{animation:sigglow 1.3s ease-in-out infinite}
-#ww.penmode,#ww.penmode *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M29 2.5C20 4 12 10 8.6 19.5l3.9 3.9C22 20 28 12 29.5 3z' fill='%23fff' stroke='%23000' stroke-width='1'/%3E%3Cpath d='M28.6 3.4L4 28' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E") 4 28,auto!important}
+#ww.penmode .tab-tag{cursor:text}
 #ww .mem.exporting .van-pen{display:none}
-#ww .mem.van textarea.pc-note{display:block;flex:1;width:auto;background:transparent;border:0;color:#f6eedd;font:400 5.4cqw/1.25 "Dancing Script","Tenor Sans",cursive;text-align:left;padding:1cqw 0 .2cqw;overflow:hidden;resize:none;height:auto;min-height:0;box-shadow:none;outline:none;background-image:none}
+#ww .mem.van textarea.pc-note{display:block;flex:1;width:auto;background:transparent;border:0;color:#f6eedd;font:400 5.4cqw/1.25 "Special Elite","Tenor Sans",cursive;text-align:left;padding:1cqw 0 .2cqw;overflow:hidden;resize:none;height:auto;min-height:0;box-shadow:none;outline:none;background-image:none}
 #ww .mem.van textarea.pc-note::placeholder{color:#c9a55a;opacity:.9;font-size:4.6cqw}
 #ww .van-url{font-size:2.1cqw;letter-spacing:.24em;margin:0;text-align:center;color:#f3ead8}
 #ww .van-url b{font-weight:600}
@@ -379,21 +379,28 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
 #ww .tab-map::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 62%,#00000026 100%)}
 #ww .tab-thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 #ww .tab-objs{position:absolute;inset:0;z-index:3;pointer-events:none}
-#ww .tab-objs button{all:unset;position:absolute;width:11cqw;cursor:pointer;pointer-events:auto;box-sizing:border-box}
-#ww .tab-fr{display:block;padding:.35cqw;background:#fff;box-shadow:.25cqw .5cqw 1cqw #0005,inset 0 0 0 .12cqw #d8d8d8}
-#ww .tab-objs img{display:block;width:100%;height:7cqw;object-fit:contain;max-width:none!important;background:#fff;border:.55cqw solid #fff;outline:.1cqw solid #e3e3e3;box-sizing:border-box;box-shadow:inset 0 .1cqw .3cqw #0002}
-#ww .tab-cap{display:block;margin-top:.5cqw;background:#ffffffe8;padding:.45cqw .6cqw .5cqw;box-shadow:0 .15cqw .4cqw #0002;text-align:left}
-#ww .tab-cap b{display:block;font:600 .95cqw/1.2 "Pontano Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#111}
-#ww .tab-cap i{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:400 .85cqw/1.3 "Pontano Sans",sans-serif;font-style:normal;color:#444;margin-top:.15cqw}
+#ww .tab-objs button{all:unset;position:absolute;width:11.4cqw;cursor:pointer;pointer-events:auto;box-sizing:border-box;background:#f8f3e4;background-image:linear-gradient(transparent 1.55cqw,#d9534f88 1.55cqw,#d9534f88 1.65cqw,transparent 1.65cqw),repeating-linear-gradient(transparent 0 1.25cqw,#8fb0d266 1.25cqw 1.33cqw);box-shadow:.2cqw .45cqw .9cqw #0005}
+#ww .tab-fr{display:block;position:relative;padding:.9cqw .9cqw .3cqw}
+#ww .tab-objs img{display:block;width:100%;height:6.4cqw;object-fit:contain;max-width:none!important;background:transparent;box-shadow:0 .1cqw .3cqw #0003}
+#ww .tab-fr::before,#ww .tab-fr::after{content:"";position:absolute;top:.35cqw;width:3.4cqw;height:1.2cqw;background:linear-gradient(#ffffffa6,#f4f1e6b0);box-shadow:0 0 0 .05cqw #0000001a;z-index:2}
+#ww .tab-fr::before{left:.2cqw;transform:rotate(-32deg)}
+#ww .tab-fr::after{right:.2cqw;transform:rotate(32deg)}
+#ww .tab-cap{display:block;padding:.2cqw .8cqw .7cqw;text-align:left}
+#ww .tab-cap b{display:block;font:400 1.05cqw/1.3 "Special Elite","Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;color:#111}
+#ww .tab-cap i{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:400 .82cqw/1.33cqw "Special Elite","Courier New",monospace;font-style:normal;color:#333}
 #ww .tab-label{position:absolute;left:34cqw;width:32cqw;top:1.6cqw;z-index:3;background:#ffffffeb;color:#111;padding:1.1cqw 2cqw .8cqw;text-align:center;box-shadow:0 .3cqw 1cqw #0003}
 #ww .tab-k{font:600 .85cqw "Pontano Sans",sans-serif;letter-spacing:.34em;color:#555;margin:0;text-transform:uppercase}
 #ww .tab-place{font:400 3.1cqw/1.05 "Tenor Sans",serif;margin:.35cqw 0 .2cqw;color:#111;text-transform:none;letter-spacing:0}
 #ww .tab-date{font:400 1.15cqw "Pontano Sans",sans-serif;letter-spacing:.12em;color:#444;margin:0 0 .3cqw}
-#ww .mem.tab .tab-sig{margin:0;border-bottom:.15cqw solid #8a6526;gap:.8cqw;padding:0}
-#ww .mem.tab .tab-sig .van-x{font-size:1.6cqw;color:#8a6526;padding-bottom:.3cqw}
-#ww .mem.tab .tab-sig .van-pen{width:2.6cqw;height:2.6cqw}
-#ww .mem.tab textarea.pc-note{border:0;background:transparent;width:100%;min-height:0;height:3.1cqw;overflow:hidden;resize:none;outline:none;box-shadow:none;font-family:"Dancing Script","Tenor Sans",cursive;font-weight:500;color:#111;font-size:2.2cqw;line-height:1.4;padding:.2cqw 0 0;text-align:center}
-#ww .mem.tab textarea.pc-note::placeholder{color:#8a6526;font-size:1.7cqw}
+#ww .tab-tag{position:absolute;left:36cqw;top:13.6cqw;z-index:4;display:flex;align-items:flex-start;gap:.5cqw;background:#fbf8ef;padding:.6cqw 1cqw .6cqw .5cqw;box-shadow:.15cqw .35cqw .8cqw #0005;max-width:30cqw;touch-action:none}
+#ww .tab-tag::before{content:"";position:absolute;left:50%;top:-.7cqw;width:4cqw;height:1.3cqw;transform:translateX(-50%) rotate(-3deg);background:linear-gradient(#ffffffb0,#f1eee3b8);box-shadow:0 0 0 .05cqw #0000001a}
+#ww .tab-grip{cursor:grab;color:#999;font-size:1.4cqw;line-height:1;padding:.4cqw .2cqw;user-select:none}
+#ww .tab-tag.dragging .tab-grip{cursor:grabbing}
+#ww .mem.tab .tab-sig{margin:0;border:0;padding:0;gap:.6cqw;align-items:flex-start;display:flex}
+#ww .mem.tab .tab-sig .van-pen{width:2.2cqw;height:2.2cqw;animation:none;margin:0}
+#ww .mem.tab textarea.pc-note{border:0;background:transparent;width:24cqw;min-height:0;height:2.1cqw;max-height:6.3cqw;overflow:hidden;resize:none;outline:none;box-shadow:none;font:400 1.45cqw/2.1cqw "Special Elite","Courier New",monospace;color:#111;padding:0;text-align:left;white-space:pre-wrap}
+#ww .mem.tab textarea.pc-note::placeholder{color:#8a8a8a}
+#ww .mem.exporting .tab-grip,#ww .mem.exporting .tab-tag .van-pen,#ww .mem.exporting .tab-tag.empty{display:none}
 #ww .tab-read{position:absolute;left:14cqw;bottom:1.2cqw;z-index:3;width:30cqw;margin:0;font:italic 400 1.05cqw/1.45 "Tenor Sans",serif;color:#222;background:#ffffffd9;padding:.6cqw .9cqw}
 #ww .tab-url{position:absolute;right:1.6cqw;bottom:1.2cqw;z-index:3;margin:0;font-size:.85cqw;letter-spacing:.22em;color:#333;background:#ffffffcc;padding:.3cqw .7cqw}
 #ww .tab-url b{font-weight:600}
@@ -474,7 +481,7 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
   <section class="panel txt p4" aria-label="Step 3, your memento">
     <div class="step" id="ww-s4" hidden>
       <h2>3. Your Memento</h2>
-      <p class="sub">Your map, with the seven objects that answered it set down in white frames. Tap any object to see it larger. Pick up the pen to sign it, then share it.</p>
+      <p class="sub">Your map, with the seven objects that answered it set down in white frames. Tap any object to see it larger. Type a label, drag it anywhere, then save or share.</p>
       <div class="pcflip" id="ww-pcflip">
       <div class="mem tab" id="ww-pc" aria-label="Your memento terrae">
         <div class="pc-l tab-map" id="ww-pcmapbox"></div>
@@ -484,8 +491,9 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
           <p class="tab-k">MEMENTO TERRAE</p>
           <h3 class="tab-place" id="ww-pcfrom"></h3>
           <p class="tab-date" id="ww-tdate"></p>
-          <label class="van-msg tab-sig" id="ww-sig"><span class="van-x" aria-hidden="true">×</span><textarea class="pc-note" id="ww-note" maxlength="180" rows="1" aria-label="Sign your vanitas or add a line" placeholder="sign here, or write a line…"></textarea><button type="button" class="van-pen" id="ww-pen2" aria-label="Pick up the pen"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M29 2.5C20 4 12 10 8.6 19.5l3.9 3.9C22 20 28 12 29.5 3z" fill="#f3ead8" stroke="#8a6526" stroke-width=".9"/><path d="M28.6 3.4L5 27" stroke="#8a6526" stroke-width="1.1"/><path d="M14 15.5l3 1M17 12l3.2.8M20.4 8.6l3 .7M11.5 19l2.8 1.2" stroke="#8a6526" stroke-width=".7"/><path d="M5 27l-1.6 2.6" stroke="#111" stroke-width="1.4" stroke-linecap="round"/></svg></button><p class="pc-note" id="ww-pcnote" hidden></p></label>
+
         </div>
+        <div class="tab-tag empty" id="ww-tag"><span class="tab-grip" id="ww-grip" aria-label="Drag the label" title="Drag the label">⠿</span><label class="van-msg tab-sig" id="ww-sig"><textarea class="pc-note" id="ww-note" maxlength="180" rows="1" aria-label="Type a label" placeholder="type a label…"></textarea><button type="button" class="van-pen" id="ww-pen2" aria-label="Type a label"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="9" fill="#fff" stroke="#111" stroke-width="1.2"/><path d="M11.5 6.5h9M11.5 9h6" stroke="#111" stroke-width=".8"/><rect x="3" y="11" width="26" height="9" rx="1.5" fill="#222"/><rect x="5" y="20" width="22" height="8" rx="1" fill="#3a3a3a"/><g fill="#eee"><circle cx="8.5" cy="23" r="1"/><circle cx="12" cy="23" r="1"/><circle cx="15.5" cy="23" r="1"/><circle cx="19" cy="23" r="1"/><circle cx="22.5" cy="23" r="1"/><rect x="10" y="25.4" width="12" height="1.4" rx=".7"/></g></svg></button><p class="pc-note" id="ww-pcnote" hidden></p></label></div>
         <p class="tab-read">Each object travelled a long way to sit on your map. The reason it’s here is the one you give it. Chance makes the arrangement. Memory makes the meaning.</p>
         <p class="tab-url"><b>WHO HOLDS THE SKY</b> · <span id="ww-pcurl"></span></p>
         <div hidden><h3 id="ww-vtitle"></h3><p id="ww-vrare"></p><img id="ww-vimg" alt=""><p id="ww-vread"></p><ul id="ww-vsym"></ul><span id="ww-vcredit"></span><p id="ww-pcfeel"></p><div id="ww-pcgrid"></div><p id="ww-pccredit"></p></div>
@@ -493,7 +501,7 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
       </div>
       </div>
       <div class="row">
-        <button type="button" class="ghost pen-btn" id="ww-pen"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M29 2.5C20 4 12 10 8.6 19.5l3.9 3.9C22 20 28 12 29.5 3z" fill="#f3ead8" stroke="#8a6526" stroke-width=".9"/><path d="M28.6 3.4L5 27" stroke="#8a6526" stroke-width="1.1"/><path d="M14 15.5l3 1M17 12l3.2.8M20.4 8.6l3 .7M11.5 19l2.8 1.2" stroke="#8a6526" stroke-width=".7"/><path d="M5 27l-1.6 2.6" stroke="#111" stroke-width="1.4" stroke-linecap="round"/></svg> Pick up the pen</button>
+        <button type="button" class="ghost pen-btn" id="ww-pen"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="9" fill="#fff" stroke="#111" stroke-width="1.2"/><path d="M11.5 6.5h9M11.5 9h6" stroke="#111" stroke-width=".8"/><rect x="3" y="11" width="26" height="9" rx="1.5" fill="#222"/><rect x="5" y="20" width="22" height="8" rx="1" fill="#3a3a3a"/><g fill="#eee"><circle cx="8.5" cy="23" r="1"/><circle cx="12" cy="23" r="1"/><circle cx="15.5" cy="23" r="1"/><circle cx="19" cy="23" r="1"/><circle cx="22.5" cy="23" r="1"/><rect x="10" y="25.4" width="12" height="1.4" rx=".7"/></g></svg> Type a label</button>
         <button type="button" id="ww-share">Share it</button>
         <button type="button" class="ghost" id="ww-print">Save the picture</button>
         <button type="button" class="ghost" id="ww-email">Email it</button>
@@ -1152,9 +1160,23 @@ function renderPostcard() {
   });
   $('ww-s4').hidden = false; reach(3); renderExplore(); renderYours(list);
 }
-const fitNote = () => { const n = $('ww-note'); let v = n.value.split('\n'); if (v.length > 3) { n.value = v.slice(0, 3).join('\n'); } n.style.height = 'auto'; n.style.height = n.scrollHeight + 'px'; };
+const fitNote = () => {
+  const n = $('ww-note'); let v = n.value.split('\n'); if (v.length > 3) n.value = v.slice(0, 3).join('\n');
+  const lh = parseFloat(getComputedStyle(n).lineHeight) || 20, max = lh * 3 + 2;
+  n.style.height = 'auto';
+  while (n.scrollHeight > max && n.value.length) { n.value = n.value.slice(0, -1); }
+  n.style.height = Math.min(n.scrollHeight, max) + 'px';
+  $('ww-tag').classList.toggle('empty', !n.value.trim());
+};
 $('ww-note').oninput = () => { fitNote(); $('ww-pcnote').textContent = $('ww-note').value; };
-$('ww-note').addEventListener('keydown', e => { if (e.key === 'Enter' && $('ww-note').value.split('\n').length >= 3) e.preventDefault(); });
+$('ww-note').addEventListener('keydown', e => { const n = $('ww-note'); if (e.key === 'Enter') { const lh = parseFloat(getComputedStyle(n).lineHeight) || 20; if (n.value.split('\n').length >= 3 || n.scrollHeight > lh * 2.5) e.preventDefault(); } });
+(() => {
+  const tag = $('ww-tag'), grip = $('ww-grip'); let st = null;
+  const down = e => { if (e.target.closest('textarea') || e.target.closest('button')) return; const pc = $('ww-pc').getBoundingClientRect(), r = tag.getBoundingClientRect(); st = { x: e.clientX - r.left, y: e.clientY - r.top, pc }; tag.classList.add('dragging'); tag.setPointerCapture(e.pointerId); e.preventDefault(); };
+  const move = e => { if (!st) return; const pc = st.pc, w = tag.offsetWidth, h = tag.offsetHeight; let x = Math.max(0, Math.min(pc.width - w, e.clientX - pc.left - st.x)), y = Math.max(0, Math.min(pc.height - h, e.clientY - pc.top - st.y)); tag.style.left = (x / pc.width * 100) + 'cqw'; tag.style.top = (y / pc.width * 100) + 'cqw'; };
+  const up = () => { st = null; tag.classList.remove('dragging'); };
+  tag.addEventListener('pointerdown', down); tag.addEventListener('pointermove', move); tag.addEventListener('pointerup', up); tag.addEventListener('pointercancel', up);
+})();
 const loadJS = u => new Promise((ok, no) => { if (document.querySelector('script[src="' + u + '"]')) return ok(); const sc = document.createElement('script'); sc.src = u; sc.onload = ok; sc.onerror = no; document.head.append(sc); });
 const viaRelay = u => !u || /^data:|openstreetmap\.org|nasa\.gov|wellcomecollection\.org|europeana\.eu|harvard\.edu|wsrv\.nl/.test(u) ? u : 'https://wsrv.nl/?url=' + encodeURIComponent(u);
 const escH = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -1177,17 +1199,17 @@ async function memImage(type) {
     note.placeholder = ph; pc.classList.remove('exporting'); swapped.forEach(([im, u]) => { im.removeAttribute('crossorigin'); if (u) im.src = u; else im.removeAttribute('src'); });
   }
 }
-(() => { if (!document.querySelector('link[href*="Dancing+Script:wght@500"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&display=swap'; document.head.append(l); } })();
+(() => { if (!document.querySelector('link[href*="Special+Elite"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Special+Elite&display=swap'; document.head.append(l); } })();
 function pickUpPen(focusNow) {
   const ww = $('ww'), sig = $('ww-sig'), note = $('ww-note');
   ww.classList.add('penmode'); sig.classList.add('glow');
-  $('ww-pcstatus').textContent = 'You are holding the pen. Tap the line on your vanitas to sign it.';
+  $('ww-pcstatus').textContent = 'Type your label. Press Return for a new line, up to three lines. Drag ⠿ to move it anywhere.';
   if (focusNow) note.focus();
 }
 $('ww-pen').onclick = () => pickUpPen(false);
 $('ww-pen2').onclick = e => { e.preventDefault(); pickUpPen(true); };
-$('ww-note').addEventListener('focus', () => { $('ww-sig').classList.remove('glow'); $('ww').classList.add('penmode'); $('ww-pcstatus').textContent = 'Sign your name or write up to three lines. Press Return for a new line.'; });
-$('ww-note').addEventListener('blur', () => { $('ww').classList.remove('penmode'); $('ww-pcstatus').textContent = $('ww-note').value ? 'Signed. Share it when you are ready.' : ''; });
+$('ww-note').addEventListener('focus', () => { $('ww-sig').classList.remove('glow'); $('ww').classList.add('penmode'); $('ww-pcstatus').textContent = 'Type your label. Press Return for a new line, up to three lines. Drag ⠿ to move it anywhere.'; });
+$('ww-note').addEventListener('blur', () => { $('ww').classList.remove('penmode'); $('ww-pcstatus').textContent = $('ww-note').value ? 'Drag ⠿ to place your label anywhere, then save or share.' : ''; });
 let memFile = null;
 $('ww-share').onclick = async () => {
   const st = $('ww-pcstatus'), btn = $('ww-share');
