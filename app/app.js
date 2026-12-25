@@ -878,11 +878,12 @@ function layTable() {
   let best = 0, bestC = Infinity;
   for (let k = 0; k < sl.length; k++) { let c = 0; items.forEach((p, j) => { const s2 = sl[(j + k) % sl.length]; c += Math.hypot(s2[0] - p.d[0], s2[1] - p.d[1]); }); if (c < bestC) { bestC = c; best = k; } }
   let lines = '';
+  const asg = items.map((p, j) => [p, sl[(j + best) % sl.length]]), numOf = new Map(asg.slice().sort((A, B) => (A[1][0] > 500) - (B[1][0] > 500) || A[1][1] - B[1][1]).map((A, i) => [A[0], i + 1]));
   items.forEach((p, j) => {
-    const [x, y] = sl[(j + best) % sl.length], [dx, dy] = p.d;
+    const [x, y] = sl[(j + best) % sl.length], [dx, dy] = p.d, N = numOf.get(p);
     const sx = x < 500 ? x + 55 : x - 55, sy = y - 20, mx = (sx + dx) / 2, my = (sy + dy) / 2 + 18 + Math.min(40, Math.hypot(dx - sx, dy - sy) * .07);
     twine.push({ sx, sy, dx, dy, mx, my, ph: Math.random() * 6.28, sp: .55 + Math.random() * .35 }); 
-    const hx = dx - 7, hy = dy - 14, num = String(j + 1);
+    const hx = dx - 7, hy = dy - 14, num = String(N);
     lines += '<ellipse cx="' + (dx + 5).toFixed(1) + '" cy="' + (dy - 4).toFixed(1) + '" rx="9" ry="4.5" fill="#000" fill-opacity=".28" filter="url(#tw-sh)"/>';
     lines += '<ellipse cx="' + dx.toFixed(1) + '" cy="' + dy.toFixed(1) + '" rx="1.8" ry="1.1" fill="#222" fill-opacity=".7"/>';
     lines += '<line x1="' + dx.toFixed(1) + '" y1="' + dy.toFixed(1) + '" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '" stroke="url(#tw-steel)" stroke-width="1.8" stroke-linecap="round"/>';
@@ -894,7 +895,7 @@ function layTable() {
     const loc = document.createElement('em'); const nm = (state.names && state.names[p.it.key]) || ''; loc.textContent = nm ? 'at ' + String(nm).split(',')[0] : '';
     b.style.cssText = 'left:' + ((x - 55) / 10) + 'cqw;top:' + ((y - 62) / 10) + 'cqw';
     b.setAttribute('aria-label', p.it.label + ': ' + t.textContent + '. Tap to see it larger and where it lives.');
-    const nb = document.createElement('span'); nb.className = 'tab-num'; nb.textContent = String(j + 1); b.append(nb); fr.append(im); cap.append(w, t); if (loc.textContent) cap.append(loc); if (p.it.o.audio) { const sn = document.createElement('span'); sn.className = 'tab-snd'; sn.textContent = '\u266a listen'; cap.append(sn); } b.append(fr, cap); b.onclick = () => openCard(p.it.o); box.append(b);
+    const nb = document.createElement('span'); nb.className = 'tab-num'; nb.textContent = String(N); b.append(nb); fr.append(im); cap.append(w, t); if (loc.textContent) cap.append(loc); if (p.it.o.audio) { const sn = document.createElement('span'); sn.className = 'tab-snd'; sn.textContent = '\u266a listen'; cap.append(sn); } b.append(fr, cap); b.onclick = () => openCard(p.it.o); box.append(b);
   });
   svg.innerHTML = '<defs><filter id="tw-sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter><linearGradient id="tw-steel" x1="0" x2="1"><stop offset="0" stop-color="#888"/><stop offset=".5" stop-color="#f2f2f2"/><stop offset="1" stop-color="#777"/></linearGradient><radialGradient id="tw-pin" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#f6dc8e"/><stop offset=".55" stop-color="#b88a2e"/><stop offset="1" stop-color="#6b4a12"/></radialGradient></defs>' + lines;
 }
