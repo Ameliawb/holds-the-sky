@@ -379,7 +379,8 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
 #ww .tab-map::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 62%,#00000026 100%)}
 #ww .tab-thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 #ww .tab-objs{position:absolute;inset:0;z-index:3;pointer-events:none}
-#ww .tab-objs button{all:unset;position:absolute;width:11.4cqw;cursor:pointer;pointer-events:auto;box-sizing:border-box;background:#f8f3e4;background-image:linear-gradient(transparent 1.55cqw,#d9534f88 1.55cqw,#d9534f88 1.65cqw,transparent 1.65cqw),repeating-linear-gradient(transparent 0 1.25cqw,#8fb0d266 1.25cqw 1.33cqw);box-shadow:.2cqw .45cqw .9cqw #0005}
+#ww .tab-objs button{all:unset;position:absolute;width:11.4cqw;cursor:pointer;pointer-events:auto;box-sizing:border-box;background:#eee3c8;background-image:radial-gradient(ellipse at 80% 15%,#c9a86a33,transparent 45%),radial-gradient(ellipse at 15% 90%,#a07d4529,transparent 50%),radial-gradient(ellipse at 50% 50%,transparent 55%,#8a6a3a26 100%);box-shadow:.2cqw .45cqw .9cqw #0005,inset 0 0 0 .08cqw #b49a6a66;padding-bottom:1.3cqw}
+#ww .tab-objs button::after{content:"";position:absolute;left:50%;bottom:.45cqw;width:.75cqw;height:.75cqw;margin-left:-.375cqw;border-radius:50%;background:#2d2d2d;box-shadow:inset 0 .1cqw .15cqw #000}
 #ww .tab-fr{display:block;position:relative;padding:.9cqw .9cqw .3cqw}
 #ww .tab-objs img{display:block;width:100%;height:6.4cqw;object-fit:contain;max-width:none!important;background:transparent;box-shadow:0 .1cqw .3cqw #0003}
 #ww .tab-fr::before,#ww .tab-fr::after{content:"";position:absolute;top:.35cqw;width:3.4cqw;height:1.2cqw;background:linear-gradient(#ffffffa6,#f4f1e6b0);box-shadow:0 0 0 .05cqw #0000001a;z-index:2}
@@ -387,6 +388,7 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
 #ww .tab-fr::after{right:.2cqw;transform:rotate(32deg)}
 #ww .tab-cap{display:block;padding:.2cqw .8cqw .7cqw;text-align:left}
 #ww .tab-cap b{display:block;font:400 1.05cqw/1.3 "Special Elite","Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;color:#111}
+#ww .tab-cap em{display:block;font:400 .78cqw/1.3 "Special Elite","Courier New",monospace;font-style:normal;color:#5a4a30;margin-top:.25cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ww .tab-cap i{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:400 .82cqw/1.33cqw "Special Elite","Courier New",monospace;font-style:normal;color:#333}
 #ww .tab-label{position:absolute;left:34cqw;width:32cqw;top:1.6cqw;z-index:3;background:#ffffffeb;color:#111;padding:1.1cqw 2cqw .8cqw;text-align:center;box-shadow:0 .3cqw 1cqw #0003}
 #ww .tab-k{font:600 .85cqw "Pontano Sans",sans-serif;letter-spacing:.34em;color:#555;margin:0;text-transform:uppercase}
@@ -1418,9 +1420,10 @@ function layTable() {
     const b = document.createElement('button'), fr = document.createElement('span'), im = document.createElement('img'), cap = document.createElement('span'), w = document.createElement('b'), t = document.createElement('i');
     b.type = 'button'; fr.className = 'tab-fr'; cap.className = 'tab-cap'; im.alt = ''; im.src = p.it.o.img;
     w.textContent = p.it.label; t.textContent = String(p.it.o.title || '').replace(/\s+/g, ' ').trim();
+    const loc = document.createElement('em'); const nm = (state.names && state.names[p.it.key]) || ''; loc.textContent = nm ? 'at ' + String(nm).split(',')[0] : '';
     b.style.cssText = 'left:' + ((x - 55) / 10) + 'cqw;top:' + ((y - 62) / 10) + 'cqw';
     b.setAttribute('aria-label', p.it.label + ': ' + t.textContent + '. Tap to see it larger and where it lives.');
-    fr.append(im); cap.append(w, t); b.append(fr, cap); b.onclick = () => openCard(p.it.o); box.append(b);
+    fr.append(im); cap.append(w, t); if (loc.textContent) cap.append(loc); b.append(fr, cap); b.onclick = () => openCard(p.it.o); box.append(b);
   });
   svg.innerHTML = '<defs><filter id="tw-sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter><radialGradient id="tw-pin" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#f6dc8e"/><stop offset=".55" stop-color="#b88a2e"/><stop offset="1" stop-color="#6b4a12"/></radialGradient></defs>' + lines;
 }
