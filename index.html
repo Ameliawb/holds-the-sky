@@ -374,15 +374,19 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
 }
 #ww .mem.tab{aspect-ratio:3/2;color:#f3ead8;background:radial-gradient(ellipse at 18% 0%,#a0703a40,transparent 55%),radial-gradient(ellipse at 50% 120%,#00000099,transparent 60%),repeating-linear-gradient(91deg,#2c1b0f 0 .35cqw,#331f11 .35cqw .8cqw,#28180d .8cqw 1.3cqw,#2f1c10 1.3cqw 2.1cqw),#2c1b0f}
 #ww .mem.tab::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,#0000008c 100%)}
-#ww .tab-map{position:absolute;left:24cqw;top:11.5cqw;width:52cqw;height:34.67cqw;container-type:inline-size;transform:rotate(-1.2deg);box-shadow:0 1.4cqw 3cqw #000b,0 0 0 .6cqw #f1ebdf;background:#f1ebdf}
+#ww .tab-map{position:absolute;left:16cqw;top:3.5cqw;width:68cqw;height:45.33cqw;container-type:inline-size;transform:none;box-shadow:0 .6cqw 1.6cqw #0009,0 0 0 .5cqw #e9dfc9;background:#efe6d2}
+#ww .tab-map .pc-tiles{filter:grayscale(1) sepia(.35) contrast(1.6) brightness(1.05)}
+#ww .tab-map::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 30% 20%,#ffffff26,transparent 60%),radial-gradient(ellipse at 50% 50%,transparent 60%,#3a24104d 100%)}
+#ww .tab-map .pc-svg path,#ww .tab-map .pc-svg polyline{display:none}
 #ww .tab-map .pc-pin img,#ww .tab-map .pc-wash{display:none}
-#ww .tab-map .pc-pin b{font-size:1.5cqw;padding:.5cqw 1.9cqw .5cqw .9cqw;left:1.2cqw;top:-2.6cqw}
+#ww .tab-map .pc-pin b{font-size:1.25cqw;padding:.5cqw 1.9cqw .5cqw .9cqw;left:1.2cqw;top:-2.6cqw}
 #ww .tab-thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 #ww .tab-objs{position:absolute;inset:0;z-index:3;pointer-events:none}
-#ww .tab-objs button{all:unset;position:absolute;width:10.6cqw;cursor:pointer;pointer-events:auto;box-sizing:border-box;background:#f4efe4;padding:.6cqw .6cqw 0;box-shadow:.4cqw .8cqw 1.4cqw #000c}
-#ww .tab-objs img{display:block;width:100%;height:9.4cqw;object-fit:cover;max-width:none!important;background:#ddd}
-#ww .tab-objs span{display:block;font:600 .95cqw/2.4cqw "Pontano Sans",sans-serif;letter-spacing:.18em;color:#2a1c10;text-align:center;text-transform:uppercase}
-#ww .tab-label{position:absolute;left:32cqw;width:36cqw;top:49cqw;z-index:3;background:#f4efe4;color:#1c140c;padding:1.4cqw 2cqw 1cqw;text-align:center;transform:rotate(.8deg);box-shadow:.4cqw .9cqw 1.6cqw #000c}
+#ww .tab-objs button{all:unset;position:absolute;width:12cqw;cursor:pointer;pointer-events:auto;box-sizing:border-box;padding:.9cqw;background:linear-gradient(135deg,#6b4a1c,#e8c977 22%,#8a6526 45%,#f0d88e 62%,#7a5820 82%,#c9a24e);box-shadow:.5cqw 1cqw 1.6cqw #000d,inset 0 0 0 .2cqw #3a2709,inset 0 0 0 .45cqw #f3dc96aa}
+#ww .tab-objs img{display:block;width:100%;height:9cqw;object-fit:cover;max-width:none!important;background:#ddd;border:.35cqw solid #1a120a;box-sizing:border-box}
+#ww .tab-objs span{position:absolute;left:50%;bottom:-2.6cqw;transform:translateX(-50%);white-space:nowrap;font:600 .9cqw/1 "Pontano Sans",sans-serif;letter-spacing:.2em;color:#e8c977;text-transform:uppercase;text-shadow:0 .15cqw .4cqw #000}
+#ww .tab-pinnum{color:#e8c977;margin-right:.6em}
+#ww .tab-label{position:absolute;left:33cqw;width:34cqw;top:51cqw;z-index:3;background:#f4efe4;color:#1c140c;padding:1.4cqw 2cqw 1cqw;text-align:center;transform:rotate(.8deg);box-shadow:.4cqw .9cqw 1.6cqw #000c}
 #ww .tab-k{font:600 .95cqw "Pontano Sans",sans-serif;letter-spacing:.32em;color:#8a6526;margin:0;text-transform:uppercase}
 #ww .tab-k span{letter-spacing:.32em}
 #ww .tab-title{font:400 3.2cqw/1.05 "Tenor Sans",serif;margin:.5cqw 0 .4cqw;color:#1c140c;text-transform:none;letter-spacing:0}
@@ -470,7 +474,7 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
   <section class="panel txt p4" aria-label="Step 3, your memento">
     <div class="step" id="ww-s4" hidden>
       <h2>3. Your Memento</h2>
-      <p class="sub">Your map, laid on the table with the seven objects that answered it. Pick up the pen to sign it, then share it.</p>
+      <p class="sub">Your map, laid out on the table, with the seven objects that answered it set down around it in gold frames. Pick up the pen to sign it, then share it.</p>
       <div class="pcflip" id="ww-pcflip">
       <div class="mem tab" id="ww-pc" aria-label="Your memento terrae">
         <div class="pc-l tab-map" id="ww-pcmapbox"></div>
@@ -1348,24 +1352,25 @@ function readVanitas() {
 }
 function layTable() {
   const box = $('ww-vthumbs'), svg = $('ww-thread'); box.innerHTML = ''; svg.innerHTML = '';
-  const MX = 240, MY = 115, MW = 520, MH = 346.7, CX = MX + MW / 2, CY = MY + MH / 2, A = -1.2 * Math.PI / 180;
+  const MX = 160, MY = 35, MW = 680, MH = 453.3, CX = MX + MW / 2, CY = MY + MH / 2, A = 0;
   const dot = it => { const x = MX + (it.mx || .5) * MW - CX, y = MY + (it.my || .5) * MH - CY; return [CX + x * Math.cos(A) - y * Math.sin(A), CY + x * Math.sin(A) + y * Math.cos(A)]; };
-  const SLOTS = [[110, 150], [100, 340], [112, 530], [890, 150], [900, 340], [888, 530], [500, 72]];
+  const SLOTS = [[80, 95], [80, 250], [80, 405], [205, 575], [920, 95], [920, 250], [920, 405], [795, 575]];
   const ang = (x, y) => Math.atan2(y - CY, x - CX);
   const items = yours.map((it, i) => ({ it, i, d: dot(it) })).sort((p, q) => ang(p.d[0], p.d[1]) - ang(q.d[0], q.d[1]));
-  const sl = SLOTS.slice(0, items.length).sort((p, q) => ang(p[0], p[1]) - ang(q[0], q[1]));
+  const sl = SLOTS.slice().sort((p, q) => ang(p[0], p[1]) - ang(q[0], q[1]));
   let best = 0, bestC = Infinity;
   for (let k = 0; k < sl.length; k++) { let c = 0; items.forEach((p, j) => { const s2 = sl[(j + k) % sl.length]; c += Math.hypot(s2[0] - p.d[0], s2[1] - p.d[1]); }); if (c < bestC) { bestC = c; best = k; } }
   const placed = items.map((p, j) => [p, sl[(j + best) % sl.length]]);
   let lines = '';
   placed.forEach(([p, [x, y]]) => {
     const [dx, dy] = p.d, mx = (x + dx) / 2, my = (y + dy) / 2 + 28;
-    lines += '<path d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + dx.toFixed(1) + ' ' + dy.toFixed(1) + '" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2.6" transform="translate(1.5 3)"/>';
-    lines += '<path d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + dx.toFixed(1) + ' ' + dy.toFixed(1) + '" fill="none" stroke="#b3121a" stroke-width="1.7"/>';
-    lines += '<circle cx="' + dx.toFixed(1) + '" cy="' + dy.toFixed(1) + '" r="4.2" fill="#b3121a" stroke="#fff" stroke-width="1.2"/>';
     const b = document.createElement('button'), im = document.createElement('img'), sp = document.createElement('span');
     b.type = 'button'; b.dataset.i = p.i; im.alt = ''; im.src = p.it.o.img; sp.textContent = p.it.label;
-    b.style.cssText = 'left:' + ((x - 53) / 10) + 'cqw;top:' + ((y - 60) / 10) + 'cqw;transform:rotate(' + (Math.random() * 10 - 5).toFixed(1) + 'deg)';
+    const RN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][p.i] || String(p.i + 1);
+    sp.textContent = RN + '  ' + p.it.label;
+    const pb = $('ww-pcmapbox').querySelectorAll('.pc-pin b')[p.i];
+    if (pb && !pb.querySelector('.tab-pinnum')) { const n = document.createElement('span'); n.className = 'tab-pinnum'; n.textContent = RN; pb.prepend(n); }
+    b.style.cssText = 'left:' + ((x - 60) / 10) + 'cqw;top:' + ((y - 54) / 10) + 'cqw;transform:rotate(' + (Math.random() * 4 - 2).toFixed(1) + 'deg)';
     b.title = (p.it.o.title || '') + ' \u00b7 ' + String(p.it.o.home || MUSEUMS[p.it.o.museum] || '');
     b.append(im, sp); b.onclick = () => openCard(p.it.o); box.append(b);
   });
