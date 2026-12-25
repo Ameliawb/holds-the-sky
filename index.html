@@ -1160,23 +1160,39 @@ function renderPostcard() {
   });
   $('ww-s4').hidden = false; reach(3); renderExplore(); renderYours(list);
 }
-const fitNote = () => {
-  const n = $('ww-note'); let v = n.value.split('\n'); if (v.length > 3) n.value = v.slice(0, 3).join('\n');
+const STATUS_T = 'Type your label. Press Return for a new line, up to three lines. Drag ⠿ to move it anywhere.';
+const fitNote = (n = $('ww-note')) => {
+  let v = n.value.split('\n'); if (v.length > 3) n.value = v.slice(0, 3).join('\n');
   const lh = parseFloat(getComputedStyle(n).lineHeight) || 20, max = lh * 3 + 2;
   n.style.height = 'auto';
   while (n.scrollHeight > max && n.value.length) { n.value = n.value.slice(0, -1); }
   n.style.height = Math.min(n.scrollHeight, max) + 'px';
-  $('ww-tag').classList.toggle('empty', !n.value.trim());
+  n.closest('.tab-tag').classList.toggle('empty', !n.value.trim());
 };
-$('ww-note').oninput = () => { fitNote(); $('ww-pcnote').textContent = $('ww-note').value; };
-$('ww-note').addEventListener('keydown', e => { const n = $('ww-note'); if (e.key === 'Enter') { const lh = parseFloat(getComputedStyle(n).lineHeight) || 20; if (n.value.split('\n').length >= 3 || n.scrollHeight > lh * 2.5) e.preventDefault(); } });
-(() => {
-  const tag = $('ww-tag'), grip = $('ww-grip'); let st = null;
+function wireTag(tag) {
+  const n = tag.querySelector('textarea'); let st = null;
+  n.addEventListener('input', () => { fitNote(n); if (n.id === 'ww-note') $('ww-pcnote').textContent = n.value; });
+  n.addEventListener('keydown', e => { if (e.key === 'Enter') { const lh = parseFloat(getComputedStyle(n).lineHeight) || 20; if (n.value.split('\n').length >= 3 || n.scrollHeight > lh * 2.5) e.preventDefault(); } });
+  n.addEventListener('focus', () => { $('ww-sig').classList.remove('glow'); $('ww').classList.add('penmode'); $('ww-pcstatus').textContent = STATUS_T; });
+  n.addEventListener('blur', () => { $('ww').classList.remove('penmode'); const k = $('ww-pc').querySelectorAll('.tab-tag').length; $('ww-pcstatus').textContent = n.value ? 'Drag ⠿ to place your label anywhere' + (k < 3 ? ', or press Type a label again for another' : '') + '. Then save or share.' : ''; });
   const down = e => { if (e.target.closest('textarea') || e.target.closest('button')) return; const pc = $('ww-pc').getBoundingClientRect(), r = tag.getBoundingClientRect(); st = { x: e.clientX - r.left, y: e.clientY - r.top, pc }; tag.classList.add('dragging'); tag.setPointerCapture(e.pointerId); e.preventDefault(); };
-  const move = e => { if (!st) return; const pc = st.pc, w = tag.offsetWidth, h = tag.offsetHeight; let x = Math.max(0, Math.min(pc.width - w, e.clientX - pc.left - st.x)), y = Math.max(0, Math.min(pc.height - h, e.clientY - pc.top - st.y)); tag.style.left = (x / pc.width * 100) + 'cqw'; tag.style.top = (y / pc.width * 100) + 'cqw'; };
+  const move = e => { if (!st) return; const pc = st.pc, w = tag.offsetWidth, h = tag.offsetHeight; const x = Math.max(0, Math.min(pc.width - w, e.clientX - pc.left - st.x)), y = Math.max(0, Math.min(pc.height - h, e.clientY - pc.top - st.y)); tag.style.left = (x / pc.width * 100) + 'cqw'; tag.style.top = (y / pc.width * 100) + 'cqw'; };
   const up = () => { st = null; tag.classList.remove('dragging'); };
   tag.addEventListener('pointerdown', down); tag.addEventListener('pointermove', move); tag.addEventListener('pointerup', up); tag.addEventListener('pointercancel', up);
-})();
+}
+wireTag($('ww-tag'));
+function newLabel() {
+  const tags = [...$('ww-pc').querySelectorAll('.tab-tag')];
+  const empty = tags.find(t => !t.querySelector('textarea').value.trim());
+  if (empty) { empty.querySelector('textarea').focus(); return; }
+  if (tags.length >= 3) { $('ww-pcstatus').textContent = 'You have three labels, the most a memento can hold. Drag them where you like, then save or share.'; return; }
+  const t = $('ww-tag').cloneNode(true), k = tags.length;
+  t.removeAttribute('id'); t.classList.add('extra', 'empty'); t.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+  t.querySelectorAll('button').forEach(b => b.remove());
+  const n = t.querySelector('textarea'); n.value = ''; n.style.height = '';
+  const base = tags[tags.length - 1]; t.style.left = 'calc(' + (base.style.left || '36cqw') + ' + 2cqw)'; t.style.top = 'calc(' + (base.style.top || '13.6cqw') + ' + 7cqw)';
+  $('ww-pc').append(t); wireTag(t); n.focus();
+}
 const loadJS = u => new Promise((ok, no) => { if (document.querySelector('script[src="' + u + '"]')) return ok(); const sc = document.createElement('script'); sc.src = u; sc.onload = ok; sc.onerror = no; document.head.append(sc); });
 const viaRelay = u => !u || /^data:|openstreetmap\.org|nasa\.gov|wellcomecollection\.org|europeana\.eu|harvard\.edu|wsrv\.nl/.test(u) ? u : 'https://wsrv.nl/?url=' + encodeURIComponent(u);
 const escH = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -1206,10 +1222,8 @@ function pickUpPen(focusNow) {
   $('ww-pcstatus').textContent = 'Type your label. Press Return for a new line, up to three lines. Drag ⠿ to move it anywhere.';
   if (focusNow) note.focus();
 }
-$('ww-pen').onclick = () => pickUpPen(false);
+$('ww-pen').onclick = () => { pickUpPen(false); newLabel(); };
 $('ww-pen2').onclick = e => { e.preventDefault(); pickUpPen(true); };
-$('ww-note').addEventListener('focus', () => { $('ww-sig').classList.remove('glow'); $('ww').classList.add('penmode'); $('ww-pcstatus').textContent = 'Type your label. Press Return for a new line, up to three lines. Drag ⠿ to move it anywhere.'; });
-$('ww-note').addEventListener('blur', () => { $('ww').classList.remove('penmode'); $('ww-pcstatus').textContent = $('ww-note').value ? 'Drag ⠿ to place your label anywhere, then save or share.' : ''; });
 let memFile = null;
 $('ww-share').onclick = async () => {
   const st = $('ww-pcstatus'), btn = $('ww-share');
@@ -1240,7 +1254,7 @@ $('ww-print').onclick = async () => {
 };
 $('ww-email').onclick = () => {
   const city = state.place.name.split(',')[0].trim();
-  const body = ($('ww-note').value ? $('ww-note').value + '\n\n' : '') + 'I built a world in ' + city + ' from the world\'s museums and libraries. Make your own at https://' + SITE + '\n\nWhat answered me:\n' + yours.map(it => it.label + ': ' + (it.o.title || 'Untitled') + ', lives at ' + String(it.o.home || MUSEUMS[it.o.museum] || '').replace(/ \(sound recording\)$/, '') + (it.o.url ? '\n' + it.o.url : '')).join('\n\n') + '\n\n(Attach your memento picture or PDF here.)';
+  const lbl = [...$('ww-pc').querySelectorAll('.tab-tag textarea')].map(t => t.value.trim()).filter(Boolean).join('\n\n'); const body = (lbl ? lbl + '\n\n' : '') + 'I built a world in ' + city + ' from the world\'s museums and libraries. Make your own at https://' + SITE + '\n\nWhat answered me:\n' + yours.map(it => it.label + ': ' + (it.o.title || 'Untitled') + ', lives at ' + String(it.o.home || MUSEUMS[it.o.museum] || '').replace(/ \(sound recording\)$/, '') + (it.o.url ? '\n' + it.o.url : '')).join('\n\n') + '\n\n(Attach your memento picture or PDF here.)';
   location.href = 'mailto:?subject=' + encodeURIComponent('A memento terrae from ' + city) + '&body=' + encodeURIComponent(body);
   $('ww-pcstatus').textContent = 'Your email opened with your note, your objects and their links. To include the picture, use Share it or Download first, then attach it.';
 };
@@ -1379,6 +1393,7 @@ function readVanitas() {
   return { hearth, v, spread, habitat: top[0], title: 'The ' + v.fig };
 }
 function layTable() {
+  $('ww-pc').querySelectorAll('.tab-tag.extra').forEach(t => t.remove());
   const box = $('ww-vthumbs'), svg = $('ww-thread'); box.innerHTML = ''; svg.innerHTML = '';
   try { $('ww-tdate').textContent = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); } catch (e) {}
   const CX = 500, CY = 360;
