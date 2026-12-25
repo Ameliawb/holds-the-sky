@@ -101,7 +101,7 @@ function showMap(lat, lon, name) {
     map.setView([lat, lon], 12);
     for (const k of Object.keys(state.spots)) delete state.spots[k]; state.pick = null;
     for (const k of Object.keys(wordMarkers)) { map.removeLayer(wordMarkers[k]); delete wordMarkers[k]; }
-    objLayer.clearLayers(); for (const k of Object.keys(objMarkers)) delete objMarkers[k]; state.objs = []; soundTaken = 0;
+    objLayer.clearLayers(); for (const k of Object.keys(objMarkers)) delete objMarkers[k]; state.objs = []; soundTaken = 0; takenBy = {};
     $('ww-s4').hidden = true; $('ww-build').textContent = 'Make my vanitas →'; $('ww-build').className = ''; $('ww-build').disabled = true; $('ww-see').hidden = true;
     if (state.feeling) setTimeout(landNow, 400);
   }
@@ -411,14 +411,16 @@ async function fromIA(word) {
   }
   return [];
 }
-let soundTaken = 0;
+let soundTaken = 0, takenBy = {};
+const CAP = m => m === 'nasa' ? 1 : 2;
 async function find(region) {
   const [, , words, test] = region;
-  for (const w of shuffle(words)) for (const m of shuffle(['met', 'cma', 'loc', 'wel', 'si', 'rijks', 'snd', 'harv', 'bhl', 'ia', 'eur'].concat(/^(sky|stars|moon|dawn|air|wind|view)$/.test(region[0]) ? ['nasa', 'nasa'] : []))) {
+  for (const w of shuffle(words)) for (const m of shuffle(['met', 'cma', 'loc', 'wel', 'si', 'rijks', 'snd', 'harv', 'bhl', 'ia', 'eur'].concat(/^(sky|stars|moon)$/.test(region[0]) ? ['nasa'] : []))) {
     if ((m === 'snd' || m === 'ia') && soundTaken >= 2) continue;
+    if ((takenBy[m] || 0) >= CAP(m)) continue;
     try {
       const list = (await ({ met: fromMet, cma: fromCMA, loc: fromLOC, wel: fromWEL, si: fromSI, rijks: fromRIJKS, snd: fromSND, harv: fromHARV, bhl: fromBHL, nasa: fromNASA, ia: fromIA, eur: fromEUR })[m](w)).filter(o => !CARE.test(o.text) && !medBlock(o) && !WAR.test(o.text) && !state.objs.some(p => p.museum === o.museum && p.id === o.id) && (!test || test(o)));
-      if (list.length) { const o = pick(list); if (o.audio) { if (soundTaken >= 2) continue; soundTaken++; } return o; }
+      if (list.length) { const o = pick(list); if (o.audio) { if (soundTaken >= 2) continue; soundTaken++; } if ((takenBy[m] || 0) >= CAP(m)) continue; takenBy[m] = (takenBy[m] || 0) + 1; return o; }
     } catch (e) {}
   }
   return null;
@@ -483,7 +485,7 @@ async function build() {
   const keys = REGIONS.filter(r => state.spots[r[0]]);
   map.fitBounds(L.latLngBounds(keys.map(r => state.spots[r[0]])).pad(0.2));
   $('ww-see').hidden = true; $('ww-ovk').textContent = 'STEP 2 OF 4 \u00b7 THE COLLECTIONS ANSWER'; $('ww-ovt').textContent = 'Finding an object for each word in museums and libraries…'; $('ww-ovrip').hidden = false; $('ww-buildstatus').textContent = '';
-  objLayer.clearLayers(); for (const k of Object.keys(objMarkers)) delete objMarkers[k]; state.objs = []; soundTaken = 0;
+  objLayer.clearLayers(); for (const k of Object.keys(objMarkers)) delete objMarkers[k]; state.objs = []; soundTaken = 0; takenBy = {};
   for (const k of Object.keys(wordMarkers)) { if (!map.hasLayer(wordMarkers[k])) wordMarkers[k].addTo(map); const w = wordMarkers[k].getElement(); if (w) w.querySelector('.wlabel').classList.add('wait'); }
   const order = shuffle(keys.slice()); let done = 0;
   const worker = async () => { while (order.length) { const r = order.shift(); const o = await find(r); done++; if (o) { o.title = String(o.title || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(); o.region = r[1]; o.key = r[0]; state.objs.push(o); reveal(r[0], o); } else if (wordMarkers[r[0]]) { const w = wordMarkers[r[0]].getElement(); if (w) w.querySelector('.wlabel').classList.remove('wait'); } $('ww-buildstatus').textContent = done + ' of ' + keys.length + ' words have found their object.'; } };
