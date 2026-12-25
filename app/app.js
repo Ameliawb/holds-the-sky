@@ -529,12 +529,13 @@ async function build() {
   for (const k of Object.keys(wordMarkers)) { if (!map.hasLayer(wordMarkers[k])) wordMarkers[k].addTo(map); const w = wordMarkers[k].getElement(); if (w) w.querySelector('.wlabel').classList.add('wait'); }
   const order = shuffle(keys.slice()); let done = 0;
   const worker = async () => { while (order.length) { const r = order.shift(); const o = await find(r); done++; if (o) { o.title = String(o.title || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(); o.region = r[1]; o.key = r[0]; state.objs.push(o); reveal(r[0], o); } else if (wordMarkers[r[0]]) { const w = wordMarkers[r[0]].getElement(); if (w) w.querySelector('.wlabel').classList.remove('wait'); } $('ww-buildstatus').textContent = done + ' of ' + keys.length + ' words have found their object. Tap any object on the map to see it closer.'; } };
-  await Promise.all([worker(), worker(), worker(), resolveNames()]);
+  const vibeP = state.vibe ? find(['vibe', 'Vibrating', shuffle(['bell', 'drum', 'dance', 'music', 'lightning', 'echo', 'wave', 'song', 'harp', 'thunder', 'resonance', 'firefly']).slice(0, 5), null]).catch(() => null) : null;
+  await Promise.all([worker(), worker(), worker(), worker(), worker(), resolveNames()]);
   while (revealing) await revealing;
   state.vibeObj = null;
   if (state.vibe) {
     $('ww-buildstatus').textContent = 'And the vibrating place\u2026';
-    const o = await find(['vibe', 'Vibrating', shuffle(['bell', 'drum', 'dance', 'music', 'lightning', 'echo', 'wave', 'song', 'harp', 'thunder', 'resonance', 'firefly']).slice(0, 5), null]);
+    const o = await vibeP;
     if (o) {
       o.title = String(o.title || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(); o.region = 'Vibrating'; o.key = 'vibe'; state.vibeObj = o; state.names.vibe = state.vibe.name || '';
       $('ww-spotimg').src = o.img; $('ww-spotw').textContent = 'Vibrating'; $('ww-spotm').textContent = ''; $('ww-spott').textContent = shortTitle(o) + ' \u00b7 lives at ' + (o.home || MUSEUMS[o.museum]);
