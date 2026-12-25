@@ -372,6 +372,7 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
 #ww #ww-s4 > .row button{min-height:36px;padding:6px 4px;font-size:10.5px;letter-spacing:.08em}
 #ww #ww-s4 > .row .pen-btn svg{width:15px;height:15px}
 #ww #ww-pcstatus{font-size:12px;margin:0;text-align:center}
+#ww .keephint{font-size:12px;margin:0;text-align:center;max-width:none}
 }
 #ww .mem.tab{aspect-ratio:3/2;background:#e9e6df;color:#1c1c1c}
 #ww .tab-map{position:absolute;inset:0;width:100%;height:100%;container-type:inline-size;background:#ecebe6}
@@ -442,6 +443,7 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
 #ww .vibe-g circle{transform-box:fill-box;transform-origin:center;animation:vibepulse 3.2s ease-in-out infinite}
 #ww .mem.exporting .vibe-g circle{animation:none}
 @keyframes vibepulse{50%{transform:scale(1.08)}}
+#ww .keephint{color:var(--quiet);font-size:13px;line-height:1.45;margin:10px 0 0;max-width:34ch}
 #ww footer{color:var(--quiet);font-size:13px;border-top:1px solid var(--line)}
 </style>
 
@@ -542,12 +544,12 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
       </div>
       </div>
       <div class="row">
-        <button type="button" id="ww-share">Share it</button>
         <button type="button" class="ghost pen-btn" id="ww-pen"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="9" fill="#fff" stroke="#111" stroke-width="1.2"/><path d="M11.5 6.5h9M11.5 9h6" stroke="#111" stroke-width=".8"/><rect x="3" y="11" width="26" height="9" rx="1.5" fill="#222"/><rect x="5" y="20" width="22" height="8" rx="1" fill="#3a3a3a"/><g fill="#eee"><circle cx="8.5" cy="23" r="1"/><circle cx="12" cy="23" r="1"/><circle cx="15.5" cy="23" r="1"/><circle cx="19" cy="23" r="1"/><circle cx="22.5" cy="23" r="1"/><rect x="10" y="25.4" width="12" height="1.4" rx=".7"/></g></svg> Type a label</button>
-        <button type="button" class="ghost" id="ww-morebtn" aria-expanded="false">More ways to keep it</button>
-        <span class="more" id="ww-more" hidden><button type="button" class="ghost" id="ww-print">Save the picture</button><button type="button" class="ghost" id="ww-email">Email it</button></span>
+        <button type="button" id="ww-share">Keep your memento</button>
+        <span hidden><button type="button" id="ww-morebtn"></button><span id="ww-more"><button type="button" id="ww-print"></button><button type="button" id="ww-email"></button></span></span>
         <button type="button" class="ghost" id="ww-toexplore">Finish →</button>
       </div>
+      <p class="keephint" id="ww-keephint"></p>
       <p class="status" id="ww-pcstatus"></p>
     </div>
   </section>
@@ -1097,7 +1099,7 @@ function flySpot(ll) {
   if (map && ll && sp.offsetParent) { const p = map.latLngToContainerPoint(ll), m = $('ww-map').getBoundingClientRect(), w = sp.offsetParent.getBoundingClientRect(); sp.style.setProperty('--tx', (p.x + m.left - w.left - w.width / 2).toFixed(0) + 'px'); sp.style.setProperty('--ty', (p.y + m.top - w.top - w.height / 2 - 60).toFixed(0) + 'px'); }
   sp.classList.remove('on'); sp.classList.add('fly');
 }
-function reveal(key, o) { revealQ.push([key, o]); if (!revealing) revealing = (async () => { while (revealQ.length) { const [k, ob] = revealQ.shift(); showSpot(k, ob); await sleep(3400); flySpot(state.spots[k]); await sleep(700); showObj(k, ob); await sleep(500); } $('ww-spot').hidden = true; revealing = null; })(); return revealing; }
+function reveal(key, o) { revealQ.push([key, o]); if (!revealing) revealing = (async () => { while (revealQ.length) { const [k, ob] = revealQ.shift(); showSpot(k, ob); await sleep(1700); flySpot(state.spots[k]); await sleep(550); showObj(k, ob); await sleep(200); } $('ww-spot').hidden = true; revealing = null; })(); return revealing; }
 const BONE_SVG = v => '<svg viewBox="0 0 64 44" aria-hidden="true"><defs><radialGradient id="bg' + v + '" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fbf4e2"/><stop offset=".55" stop-color="#d8c9a4"/><stop offset="1" stop-color="#8f7c56"/></radialGradient></defs><path d="M5 22C3 12 12 6 20 9C24 5 31 7 32 10C34 6 41 5 44 9C52 6 61 12 59 22C61 31 53 38 45 35C41 39 34 38 32 34C29 38 23 39 20 35C12 38 3 32 5 22Z" fill="url(#bg' + v + ')" stroke="#6e5d3c" stroke-width="1.1"/><path d="M20 13C24 18 24 27 20 32M44 13C40 18 40 27 44 32M28 12C30 15 34 15 36 12"  fill="none" stroke="#8a7650" stroke-width="1" stroke-opacity=".7"/><text x="32" y="27" text-anchor="middle" font-family="Special Elite, Courier New, monospace" font-size="13" fill="#4a3a1e">' + v + '</text></svg>';
 function throwBone() { const r = Math.random(); return r < .1 ? 1 : r < .5 ? 3 : r < .9 ? 4 : 6; }
 let vibeMarker = null;
@@ -1146,7 +1148,7 @@ async function build() {
     if (o) {
       o.title = String(o.title || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(); o.region = 'Vibrating'; o.key = 'vibe'; state.vibeObj = o; state.names.vibe = state.vibe.name || '';
       $('ww-spotimg').src = o.img; $('ww-spotw').textContent = 'Vibrating'; $('ww-spotm').textContent = ''; $('ww-spott').textContent = shortTitle(o) + ' \u00b7 lives at ' + (o.home || MUSEUMS[o.museum]);
-      const sp = $('ww-spot'); sp.classList.remove('fly'); sp.hidden = false; void sp.offsetWidth; requestAnimationFrame(() => sp.classList.add('on')); await sleep(3400); flySpot(state.vibe.ll); await sleep(900); sp.hidden = true; sp.classList.remove('fly');
+      const sp = $('ww-spot'); sp.classList.remove('fly'); sp.hidden = false; void sp.offsetWidth; requestAnimationFrame(() => sp.classList.add('on')); await sleep(1700); flySpot(state.vibe.ll); await sleep(650); sp.hidden = true; sp.classList.remove('fly');
     }
   }
   $('ww-ovt').textContent = 'Your memento is ready.'; $('ww-ovrip').hidden = true;
@@ -1269,13 +1271,13 @@ const fitNote = (n = $('ww-note')) => {
 };
 function wireTag(tag) {
   const n = tag.querySelector('textarea'); let st = null;
-  n.addEventListener('input', () => { fitNote(n); if (n.id === 'ww-note') $('ww-pcnote').textContent = n.value; });
+  n.addEventListener('input', () => { prepMem(); fitNote(n); if (n.id === 'ww-note') $('ww-pcnote').textContent = n.value; });
   n.addEventListener('keydown', e => { if (e.key === 'Enter') { const lh = parseFloat(getComputedStyle(n).lineHeight) || 20; if (n.value.split('\n').length >= 3 || n.scrollHeight > lh * 2.5) e.preventDefault(); } });
   n.addEventListener('focus', () => { $('ww-sig').classList.remove('glow'); $('ww').classList.add('penmode'); $('ww-pcstatus').textContent = STATUS_T; });
   n.addEventListener('blur', () => { $('ww').classList.remove('penmode'); const k = $('ww-pc').querySelectorAll('.tab-tag').length; $('ww-pcstatus').textContent = n.value ? 'Drag ⠿ to place your label anywhere' + (k < 3 ? ', or press Type a label again for another' : '') + '. Then save or share.' : ''; });
   const down = e => { if (e.target.closest('textarea') || e.target.closest('button')) return; const pc = $('ww-pc').getBoundingClientRect(), r = tag.getBoundingClientRect(); st = { x: e.clientX - r.left, y: e.clientY - r.top, pc }; tag.classList.add('dragging'); tag.setPointerCapture(e.pointerId); e.preventDefault(); };
   const move = e => { if (!st) return; const pc = st.pc, w = tag.offsetWidth, h = tag.offsetHeight; const x = Math.max(0, Math.min(pc.width - w, e.clientX - pc.left - st.x)), y = Math.max(0, Math.min(pc.height - h, e.clientY - pc.top - st.y)); tag.style.left = (x / pc.width * 100) + 'cqw'; tag.style.top = (y / pc.width * 100) + 'cqw'; };
-  const up = () => { st = null; tag.classList.remove('dragging'); };
+  const up = () => { if (st) prepMem(); st = null; tag.classList.remove('dragging'); };
   tag.addEventListener('pointerdown', down); tag.addEventListener('pointermove', move); tag.addEventListener('pointerup', up); tag.addEventListener('pointercancel', up);
 }
 wireTag($('ww-tag'));
@@ -1322,22 +1324,32 @@ function pickUpPen(focusNow) {
 }
 $('ww-pen').onclick = () => { pickUpPen(false); newLabel(); };
 $('ww-pen2').onclick = e => { e.preventDefault(); pickUpPen(true); };
-let memFile = null;
+let memReady = null, memTimer = 0, memChain = Promise.resolve();
+const renderMem = () => (memChain = memChain.catch(() => {}).then(() => memImage('png')).then(blob => new File([blob], memName('png'), { type: 'image/png' })));
+const canShareFiles = (() => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.png', { type: 'image/png' })] })); } catch (e) { return false; } })();
+function prepMem(delay) {
+  clearTimeout(memTimer); memReady = null;
+  memTimer = setTimeout(() => { const r = renderMem(); memReady = r; r.catch(() => { if (memReady === r) memReady = null; }); }, delay == null ? 1500 : delay);
+}
+function setKeepHint() {
+  $('ww-keephint').textContent = canShareFiles ? 'Opens your share options: save it to your photos, or send it by text or email with the picture attached, or post it.' : 'Saves your memento as a picture in your downloads, ready to attach to an email, post or print.';
+}
 $('ww-share').onclick = async () => {
   const st = $('ww-pcstatus'), btn = $('ww-share');
+  if (btn.disabled) return;
   const city = state.place.name.split(',')[0].trim(), text = 'The world\u2019s museums answered my map of ' + city + '. Make your own memento terrae \u2192 https://' + SITE;
-  if (memFile) { try { await navigator.share({ files: [memFile], title: 'Memento Terrae', text }); st.textContent = ''; } catch (e) {} memFile = null; btn.textContent = 'Share it'; return; }
-  if (btn.disabled) return; btn.disabled = true; st.textContent = 'Making your memento…';
+  btn.disabled = true;
   try {
-    const blob = await memImage('png'), file = new File([blob], memName('png'), { type: 'image/png' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: 'Memento Terrae', text }); st.textContent = ''; }
-      catch (e) { if (e && e.name === 'NotAllowedError') { memFile = file; btn.textContent = 'Tap to share ↗'; st.textContent = 'Your memento is ready. Tap the button again to share it.'; } else st.textContent = ''; }
+    if (!memReady) { st.textContent = 'Making your memento\u2026'; clearTimeout(memTimer); memReady = renderMem(); }
+    const file = await memReady;
+    if (canShareFiles) {
+      try { await navigator.share({ files: [file], title: 'Memento Terrae', text }); st.textContent = 'Kept. Thank you for carrying it with you.'; }
+      catch (e) { if (e && e.name === 'NotAllowedError') { st.textContent = 'Your memento is ready. Tap \u201cKeep your memento\u201d once more.'; } else st.textContent = ''; }
     } else {
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = memName('png'); document.body.append(a); a.click(); a.remove();
-      st.textContent = 'Your memento is saved as a picture, ready to post, text or print.';
+      const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.append(a); a.click(); a.remove();
+      st.textContent = 'Saved to your downloads as \u201c' + file.name + '\u201d. Attach it to an email, post it, or print it.';
     }
-  } catch (e) { st.textContent = 'Sorry, your memento could not be made this time. Please try again.'; }
+  } catch (e) { memReady = null; st.textContent = 'Sorry, your memento could not be made this time. Please try again.'; }
   finally { btn.disabled = false; }
 };
 $('ww-print').onclick = async () => {
@@ -1492,6 +1504,7 @@ function readVanitas() {
 }
 function shortTitle(o) {
   let t = String(o.title || '').replace(/\s+/g, ' ').trim();
+  if (/@[a-z]{2,3}\b/.test(t)) t = t.split(',')[0].replace(/@[a-z]{2,3}\b/g, '').trim();
   if (!t || /^[A-Z0-9]{2,}[-_ .]?[A-Za-z0-9-]*\d{3,}[A-Za-z0-9-]*$/.test(t) || /^[A-Z]{2,5}-\d/.test(t)) t = o.medium || o.maker || 'Untitled';
   if (t.length > 60) { const s1 = t.split(/(?<=[.;:])\s/)[0]; t = s1.length >= 12 && s1.length <= 60 ? s1 : t.slice(0, 58).replace(/\s+\S*$/, '') + '\u2026'; }
   return t.replace(/[.,;:]$/, '');
@@ -1521,6 +1534,7 @@ function layTable() {
   $('ww-tbones').textContent = state.bones ? 'the bones fell ' + state.bones.join(' \u00b7 ') : '';
   let vibeSvg = '', vibePos = null;
   if (state.vibe && state.pcProj && map) { const P = state.pcProj, q = map.project(state.vibe.ll, P.z), vx = (q.x - P.ox) / P.W * 1000, vy = (q.y - P.oy) / P.H * 666.7; if (vx > 130 && vx < 870 && vy > 20 && vy < 650) { vibePos = [vx, vy]; const nm = state.vibe.name ? 'near ' + String(state.vibe.name).split(',')[0] : 'here'; vibeSvg = '<g class="vibe-g"><circle cx="' + vx.toFixed(1) + '" cy="' + vy.toFixed(1) + '" r="32" fill="none" stroke="#6b4510" stroke-opacity=".55" stroke-width="1.6"/><circle cx="' + vx.toFixed(1) + '" cy="' + vy.toFixed(1) + '" r="21" fill="none" stroke="#6b4510" stroke-opacity=".8" stroke-width="1.8" stroke-dasharray="3 3"/><circle cx="' + vx.toFixed(1) + '" cy="' + vy.toFixed(1) + '" r="10" fill="#d6b052" fill-opacity=".45" stroke="#4a3006" stroke-opacity=".95" stroke-width="1.8"/><circle cx="' + vx.toFixed(1) + '" cy="' + vy.toFixed(1) + '" r="2.4" fill="#4a3006"/><text x="' + vx.toFixed(1) + '" y="' + (vy + 44).toFixed(1) + '" text-anchor="middle" font-family="Special Elite, Courier New, monospace" font-size="11" fill="#3a2a10" stroke="#fff" stroke-width="3" paint-order="stroke">something vibrates ' + esc(nm) + '</text></g>'; } }
+  setKeepHint(); prepMem(2500);
   setTimeout(() => { $('ww-pcstatus').textContent = 'Type a label for your memento: a name, a date, a person.'; $('ww-sig').classList.add('glow'); }, 600);
   const CX = 500, CY = 360;
   const dot = it => [(it.mx || .5) * 1000, (it.my || .5) * 666.7];
