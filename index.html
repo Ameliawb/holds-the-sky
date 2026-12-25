@@ -407,6 +407,21 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
 #ww .tab-url{position:absolute;right:1.6cqw;bottom:1.2cqw;z-index:3;margin:0;font-size:.85cqw;letter-spacing:.22em;color:#333;background:#ffffffcc;padding:.3cqw .7cqw}
 #ww .tab-url b{font-weight:600}
 #ww .wlabel b em,#ww .obj .tag em,#ww .spot-m,#ww .pc-idx span i{display:none!important}
+#ww .locnote{color:var(--quiet);font-size:12px;margin:6px 0 0}
+#ww .sub.gift{color:#fff;font-size:15px;line-height:1.45}
+#ww .reflect{font:italic 400 19px/1.4 "Tenor Sans",serif;color:#ccc;margin:0 0 18px}
+#ww .thx{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+#ww .thx summary{cursor:pointer;color:var(--quiet);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+#ww .more{display:contents}
+#ww .more[hidden]{display:none!important}
+#ww .tab-no{font:400 .85cqw "Special Elite","Courier New",monospace;letter-spacing:.12em;color:#666;margin:.15cqw 0 0}
+#ww .tab-snd{display:inline-block;margin-top:.25cqw;font:400 .78cqw "Special Elite","Courier New",monospace;color:#7a1f1f}
+#ww .tab-zoom{position:absolute;right:1.2cqw;top:1.2cqw;z-index:5;min-height:0!important;width:3.2cqw;height:3.2cqw;padding:0!important;font-size:1.8cqw!important;line-height:1;background:#ffffffd9!important;color:#111!important;border:1px solid #0003!important}
+#ww .mem.exporting .tab-zoom{display:none}
+#ww .pcflip.big{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;margin:0!important;z-index:100000;background:#000e;display:flex;align-items:center;justify-content:center}
+#ww .pcflip.big #ww-pc{width:min(96vw,calc(96vh * 1.5))}
+@media (orientation:portrait){#ww .pcflip.big #ww-pc{width:min(96vh,calc(96vw * 1.5));transform:rotate(90deg);flex:none}}
+@media (max-width:760px){#ww .wlabel b{font-size:12px;padding:6px 16px 6px 9px}#ww .tab-grip{font-size:2.6cqw;padding:.6cqw .4cqw}}
 #ww footer{color:var(--quiet);font-size:13px;border-top:1px solid var(--line)}
 </style>
 
@@ -421,7 +436,7 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
     <div class="prog" id="ww-prog">
       <button type="button" data-i="0">1<span> · Place</span></button>
       <button type="button" data-i="1" disabled>2<span> · Your map</span></button>
-      <button type="button" data-i="2" disabled>3<span> · Vanitas</span></button>
+      <button type="button" data-i="2" disabled>3<span> · Memento</span></button>
       <button type="button" data-i="3" disabled>4<span> · Thank you</span></button>
     </div>
     <button type="button" id="ww-next" disabled>Next →</button>
@@ -430,10 +445,8 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
   <section class="panel txt" aria-label="Step 1, your place">
     <div class="intro">
     <div class="intro-t">
-      <p class="lede">A vanitas is a still life painted to make you pause: a skull, a candle, fading flowers. It is a <em>memento mori</em>, Latin for “remember you will die,” a reminder of how brief our time is.</p>
-      <p class="lede">This work makes a new type: a <em>memento terrae</em>, “remember the land,” as a way to pause in your day. Instead of your own death, it asks you to remember the place where you are.</p>
-      <p class="lede">Words like Water, Rock and Dawn are pinned to the land of a place you choose. Move them to where they live in your life, and the world’s museums and libraries answer each one with a painting, photograph or recording.</p>
-      <p class="flow">Choose a place <span>→</span> Move the pins <span>→</span> Receive the collections <span>→</span> Keep your vanitas</p>
+      <p class="lede">A vanitas is a still life that asks you to pause and remember you will die. This work makes a new kind: a <em>memento terrae</em>, “remember the land.”</p>
+      <p class="lede">Choose a place. Move seven words to where they live in your life, and the world’s museums and libraries answer each one with an object.</p>
     <div class="step" id="ww-s1">
       <h2>1. Choose a place</h2>
       <form class="row" id="ww-placeform">
@@ -443,6 +456,7 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
       </form>
       <div class="ww-load" id="ww-load" hidden role="status" aria-live="polite"><span class="rip"><i></i><i></i><i></i><b></b></span><span id="ww-loadtxt"></span></div>
       <p class="status" id="ww-placestatus"></p>
+      <p class="locnote">“Use where I am” only finds your city on the map. This site keeps nothing.</p>
     </div>
     </div>
     <div class="intro-f" id="ww-vanitas" aria-label="Three vanitas from The Metropolitan Museum of Art"></div>
@@ -472,8 +486,8 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
       <p class="ov-t" id="ww-ovt"></p>
       <p class="ov-s" id="ww-buildstatus"></p>
       <div class="row">
-        <button type="button" id="ww-build" disabled>Make my vanitas →</button>
-        <button type="button" class="ghost" id="ww-see" hidden>See my vanitas →</button>
+        <button type="button" id="ww-build" disabled>Make my memento →</button>
+        <button type="button" class="ghost" id="ww-see" hidden>See my memento →</button>
         <button type="button" class="ghost" id="ww-auto" hidden>Place the words again</button>
       </div>
     </div>
@@ -483,7 +497,8 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
   <section class="panel txt p4" aria-label="Step 3, your memento">
     <div class="step" id="ww-s4" hidden>
       <h2>3. Your Memento</h2>
-      <p class="sub">Your map, with the seven objects that answered it set down in white frames. Tap any object to see it larger. Type a label, drag it anywhere, then save or share.</p>
+      <p class="sub gift" id="ww-gift"></p>
+      <p class="sub">Tap any card to see the object larger and where it lives.</p>
       <div class="pcflip" id="ww-pcflip">
       <div class="mem tab" id="ww-pc" aria-label="Your memento terrae">
         <div class="pc-l tab-map" id="ww-pcmapbox"></div>
@@ -493,20 +508,22 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
           <p class="tab-k">MEMENTO TERRAE</p>
           <h3 class="tab-place" id="ww-pcfrom"></h3>
           <p class="tab-date" id="ww-tdate"></p>
+          <p class="tab-no" id="ww-tno"></p>
 
         </div>
         <div class="tab-tag empty" id="ww-tag"><span class="tab-grip" id="ww-grip" aria-label="Drag the label" title="Drag the label">⠿</span><label class="van-msg tab-sig" id="ww-sig"><textarea class="pc-note" id="ww-note" maxlength="180" rows="1" aria-label="Type a label" placeholder="type a label…"></textarea><button type="button" class="van-pen" id="ww-pen2" aria-label="Type a label"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="9" fill="#fff" stroke="#111" stroke-width="1.2"/><path d="M11.5 6.5h9M11.5 9h6" stroke="#111" stroke-width=".8"/><rect x="3" y="11" width="26" height="9" rx="1.5" fill="#222"/><rect x="5" y="20" width="22" height="8" rx="1" fill="#3a3a3a"/><g fill="#eee"><circle cx="8.5" cy="23" r="1"/><circle cx="12" cy="23" r="1"/><circle cx="15.5" cy="23" r="1"/><circle cx="19" cy="23" r="1"/><circle cx="22.5" cy="23" r="1"/><rect x="10" y="25.4" width="12" height="1.4" rx=".7"/></g></svg></button><p class="pc-note" id="ww-pcnote" hidden></p></label></div>
         <p class="tab-read">Every place calls something out of the archives. Contemplate the land, the sky, history, futures.</p>
+        <button type="button" class="tab-zoom" id="ww-zoom" aria-label="View larger" title="View larger">⤢</button>
         <p class="tab-url"><b>WHO HOLDS THE SKY</b> · <span id="ww-pcurl"></span></p>
         <div hidden><h3 id="ww-vtitle"></h3><p id="ww-vrare"></p><img id="ww-vimg" alt=""><p id="ww-vread"></p><ul id="ww-vsym"></ul><span id="ww-vcredit"></span><p id="ww-pcfeel"></p><div id="ww-pcgrid"></div><p id="ww-pccredit"></p></div>
         <span id="ww-pccap" hidden></span><span id="ww-pccapd" hidden></span>
       </div>
       </div>
       <div class="row">
-        <button type="button" class="ghost pen-btn" id="ww-pen"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="9" fill="#fff" stroke="#111" stroke-width="1.2"/><path d="M11.5 6.5h9M11.5 9h6" stroke="#111" stroke-width=".8"/><rect x="3" y="11" width="26" height="9" rx="1.5" fill="#222"/><rect x="5" y="20" width="22" height="8" rx="1" fill="#3a3a3a"/><g fill="#eee"><circle cx="8.5" cy="23" r="1"/><circle cx="12" cy="23" r="1"/><circle cx="15.5" cy="23" r="1"/><circle cx="19" cy="23" r="1"/><circle cx="22.5" cy="23" r="1"/><rect x="10" y="25.4" width="12" height="1.4" rx=".7"/></g></svg> Type a label</button>
         <button type="button" id="ww-share">Share it</button>
-        <button type="button" class="ghost" id="ww-print">Save the picture</button>
-        <button type="button" class="ghost" id="ww-email">Email it</button>
+        <button type="button" class="ghost pen-btn" id="ww-pen"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="9" fill="#fff" stroke="#111" stroke-width="1.2"/><path d="M11.5 6.5h9M11.5 9h6" stroke="#111" stroke-width=".8"/><rect x="3" y="11" width="26" height="9" rx="1.5" fill="#222"/><rect x="5" y="20" width="22" height="8" rx="1" fill="#3a3a3a"/><g fill="#eee"><circle cx="8.5" cy="23" r="1"/><circle cx="12" cy="23" r="1"/><circle cx="15.5" cy="23" r="1"/><circle cx="19" cy="23" r="1"/><circle cx="22.5" cy="23" r="1"/><rect x="10" y="25.4" width="12" height="1.4" rx=".7"/></g></svg> Type a label</button>
+        <button type="button" class="ghost" id="ww-morebtn" aria-expanded="false">More ways to keep it</button>
+        <span class="more" id="ww-more" hidden><button type="button" class="ghost" id="ww-print">Save the picture</button><button type="button" class="ghost" id="ww-email">Email it</button></span>
         <button type="button" class="ghost" id="ww-toexplore">Finish →</button>
       </div>
       <p class="status" id="ww-pcstatus"></p>
@@ -515,13 +532,15 @@ html.ww-lock,html.ww-lock body{overflow:hidden!important}
   <section class="panel txt p5" aria-label="Step 4, keep exploring">
     <div class="step">
       <p class="closing">Look again at the place where you are.</p>
-      <h2>4. Thank you</h2>
-      <p class="sub">Your vanitas is yours to keep. Thank you to these open collections and their APIs, free for the public to explore and create with.</p>
-      <ul class="thanks" id="ww-thanks"></ul>
+      <p class="reflect" id="ww-reflect">You placed seven words in your city. Which one surprised you?</p>
       <div class="row">
         <button type="button" id="ww-restart">Start a new map ↺</button>
-        <button type="button" class="ghost" id="ww-aboutbtn">About the collections and choices</button>
+        <button type="button" class="ghost" id="ww-aboutbtn">About the collections</button>
       </div>
+      <details class="thx"><summary>Thank you to the collections that answered</summary>
+        <p class="sub">Your memento is yours to keep. These open collections and their APIs are free for the public to explore and create with.</p>
+        <ul class="thanks" id="ww-thanks"></ul>
+      </details>
     </div>
   </section>
   </div></div>
@@ -660,14 +679,14 @@ function showMap(lat, lon, name) {
   if (!map) {
     map = L.map('ww-map', { zoomControl: true, scrollWheelZoom: false }).setView([lat, lon], 12);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap contributors' }).addTo(map);
-    map.on('click', e => { if (armed) placeWord(armed, e.latlng); });
+    map.on('click', e => { if (armed) { const k = armed; placeWord(k, e.latlng); markMoved(k); $('ww-buildstatus').textContent = label4(k) + ' has moved. Move another, or make your memento.'; } });
     objLayer = L.layerGroup().addTo(map);
   } else {
     map.setView([lat, lon], 12);
     for (const k of Object.keys(state.spots)) delete state.spots[k]; state.pick = null;
     for (const k of Object.keys(wordMarkers)) { map.removeLayer(wordMarkers[k]); delete wordMarkers[k]; }
     objLayer.clearLayers(); for (const k of Object.keys(objMarkers)) delete objMarkers[k]; state.objs = []; soundTaken = 0; takenBy = {};
-    $('ww-s4').hidden = true; $('ww-build').textContent = 'Make my vanitas →'; $('ww-build').className = ''; $('ww-build').disabled = true; $('ww-see').hidden = true;
+    $('ww-s4').hidden = true; $('ww-build').textContent = 'Make my memento →'; $('ww-build').className = ''; $('ww-build').disabled = true; $('ww-see').hidden = true;
     if (state.feeling) setTimeout(landNow, 400);
   }
   setTimeout(() => map.invalidateSize(), 100);
@@ -737,6 +756,7 @@ function placeWord(key, latlng) {
   else {
     const m = L.marker(latlng, { draggable: true, icon: L.divIcon({ className: '', html: '<span class="wlabel"><i class="pin"></i><b>' + label + (MEANING[key] ? '<em>' + MEANING[key] + '</em>' : '') + '</b></span>', iconSize: null }) }).addTo(map);
     m.on('dragstart', unNudge);
+    m.on('click', () => { if (placing) return; armed = key; unNudge(); $('ww-buildstatus').textContent = 'Now tap the map where ' + label + ' lives for you.'; });
     m.on('dragend', () => { state.spots[key] = m.getLatLng(); delete state.names[key]; markMoved(key); });
     wordMarkers[key] = m;
   }
@@ -772,6 +792,13 @@ function markMoved(key) {
   state.moved = state.moved || {}; state.moved[key] = true;
   [wordMarkers[key], objMarkers[key]].forEach(m => { const el = m && m.getElement && m.getElement(); if (el) el.classList.add('moved'); });
 }
+function label4(k) { const r = REGIONS.find(x => x[0] === k); return r ? r[1] : 'Your word'; }
+function demoWord() {
+  const k = state.pick && state.pick.find(x => !(state.moved || {})[x]) , m = k && wordMarkers[k]; if (!m || !map) return;
+  const a = m.getLatLng(), p = map.latLngToContainerPoint(a), t0 = performance.now();
+  const step = t => { const f = Math.min(1, (t - t0) / 1600), d = Math.sin(f * Math.PI) * 46; m.setLatLng(map.containerPointToLatLng(L.point(p.x + d, p.y - d * .4))); if (f < 1) requestAnimationFrame(step); else m.setLatLng(a); };
+  requestAnimationFrame(step);
+}
 function unNudge() { document.querySelectorAll('#ww .nudge').forEach(e => e.classList.remove('nudge')); }
 async function landNow() {
   state.moved = {};
@@ -786,9 +813,9 @@ async function landNow() {
   for (const k of Object.keys(wordMarkers)) { const w = wordMarkers[k].getElement(); if (w) w.querySelector('.wlabel').classList.remove('wait'); }
   map.fitBounds(L.latLngBounds(Object.values(state.spots)).pad(0.2));
   placing = false; $('ww-ovrip').hidden = true; $('ww-build').disabled = false; $('ww-auto').disabled = false;
-  $('ww-ovt').textContent = state.pick.length + ' words are pinned to the land of ' + city + '.';
-  setTimeout(() => { const k = state.pick && state.pick[0], m = k && wordMarkers[k], el = m && m.getElement(); if (el && !state.moved[k]) { const w = el.querySelector('.wlabel'); w.dataset.tip = 'Drag me to where ' + REGIONS.find(r => r[0] === k)[1] + ' lives for you'; w.classList.add('nudge'); setTimeout(unNudge, 9000); } }, 900);
-  $('ww-buildstatus').textContent = 'Each word holds a thought, like the objects in a vanitas. Drag any pin to where that word lives in your life, then make your vanitas.';
+  $('ww-ovt').textContent = state.pick.length + ' words are pinned to ' + city + '.';
+  setTimeout(() => { const k = state.pick && state.pick[0], m = k && wordMarkers[k], el = m && m.getElement(); if (el && !state.moved[k]) { const w = el.querySelector('.wlabel'); w.dataset.tip = 'Drag me to where ' + REGIONS.find(r => r[0] === k)[1] + ' lives for you'; w.classList.add('nudge'); setTimeout(unNudge, 9000); demoWord(); } }, 900);
+  $('ww-buildstatus').textContent = 'Drag each word to where it lives in your life: a park, a street, a window. Or tap a word, then tap the map. Move at least one, then make your memento.';
 }
 async function placeByLand() {
   const { lat, lon } = state.place, R = 6000;
@@ -845,7 +872,7 @@ $('ww-auto').onclick = async () => {
   for (const k of Object.keys(wordMarkers)) { map.removeLayer(wordMarkers[k]); delete wordMarkers[k]; }
   objLayer.clearLayers(); for (const k of Object.keys(objMarkers)) delete objMarkers[k];
   [...$('ww-words').children].forEach(c => c.classList.remove('placed'));
-  $('ww-s4').hidden = true; $('ww-build').textContent = 'Make my vanitas →'; $('ww-build').className = '';
+  $('ww-s4').hidden = true; $('ww-build').textContent = 'Make my memento →'; $('ww-build').className = '';
   await landNow();
 };
 
@@ -1037,27 +1064,28 @@ let revealQ = [], revealing = null;
 function showSpot(key, o) {
   const r = REGIONS.find(x => x[0] === key);
   $('ww-spotimg').src = o.img; $('ww-spotw').textContent = r ? r[1] : '';
-  $('ww-spotm').textContent = MEANING[key] || ''; $('ww-spott').textContent = o.title + ' · lives at ' + (o.home || MUSEUMS[o.museum]);
+  $('ww-spotm').textContent = MEANING[key] || ''; $('ww-spott').textContent = shortTitle(o) + ' · lives at ' + (o.home || MUSEUMS[o.museum]);
   const sp = $('ww-spot'); sp.hidden = false; requestAnimationFrame(() => sp.classList.add('on'));
 }
 function hideSpot() { const sp = $('ww-spot'); sp.classList.remove('on'); }
 function reveal(key, o) { revealQ.push([key, o]); if (!revealing) revealing = (async () => { while (revealQ.length) { const [k, ob] = revealQ.shift(); showSpot(k, ob); await sleep(2600); hideSpot(); showObj(k, ob); await sleep(600); } $('ww-spot').hidden = true; revealing = null; })(); return revealing; }
 async function build() {
   if (!state.place) return;
+  if (!state.objs.length && !needWords() && !Object.keys(state.moved || {}).length) { $('ww-buildstatus').textContent = 'Move at least one word to where it lives in your life first. Drag it, or tap it and then tap the map.'; demoWord(); return; }
   $('ww-build').disabled = true; $('ww-auto').disabled = true;
   if (needWords()) await landNow();
   $('ww-build').disabled = true; $('ww-auto').disabled = true;
   const keys = REGIONS.filter(r => state.spots[r[0]]);
   map.fitBounds(L.latLngBounds(keys.map(r => state.spots[r[0]])).pad(0.2));
-  $('ww-see').hidden = true; $('ww-ovk').textContent = 'STEP 2 OF 4 \u00b7 THE COLLECTIONS ANSWER'; $('ww-ovt').textContent = 'Finding an object for each word in museums and libraries…'; $('ww-ovrip').hidden = false; $('ww-buildstatus').textContent = '';
+  $('ww-see').hidden = true; $('ww-ovk').textContent = 'STEP 2 OF 4 \u00b7 THE COLLECTIONS ANSWER'; $('ww-ovt').textContent = 'The archives are being searched…'; $('ww-ovrip').hidden = false; $('ww-buildstatus').textContent = '';
   objLayer.clearLayers(); for (const k of Object.keys(objMarkers)) delete objMarkers[k]; state.objs = []; soundTaken = 0; takenBy = {};
   for (const k of Object.keys(wordMarkers)) { if (!map.hasLayer(wordMarkers[k])) wordMarkers[k].addTo(map); const w = wordMarkers[k].getElement(); if (w) w.querySelector('.wlabel').classList.add('wait'); }
   const order = shuffle(keys.slice()); let done = 0;
-  const worker = async () => { while (order.length) { const r = order.shift(); const o = await find(r); done++; if (o) { o.title = String(o.title || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(); o.region = r[1]; o.key = r[0]; state.objs.push(o); reveal(r[0], o); } else if (wordMarkers[r[0]]) { const w = wordMarkers[r[0]].getElement(); if (w) w.querySelector('.wlabel').classList.remove('wait'); } $('ww-buildstatus').textContent = done + ' of ' + keys.length + ' words have found their object.'; } };
+  const worker = async () => { while (order.length) { const r = order.shift(); const o = await find(r); done++; if (o) { o.title = String(o.title || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(); o.region = r[1]; o.key = r[0]; state.objs.push(o); reveal(r[0], o); } else if (wordMarkers[r[0]]) { const w = wordMarkers[r[0]].getElement(); if (w) w.querySelector('.wlabel').classList.remove('wait'); } $('ww-buildstatus').textContent = done + ' of ' + keys.length + ' words have found their object. Tap any object on the map to see it closer.'; } };
   await Promise.all([worker(), worker(), worker(), resolveNames()]);
   while (revealing) await revealing;
-  $('ww-ovt').textContent = 'Your vanitas is ready.'; $('ww-ovrip').hidden = true;
-  $('ww-buildstatus').textContent = state.objs.length + ' objects from ' + new Set(state.objs.map(o => o.museum)).size + ' collections now live on your map. Tap any one to see it up close, then make your vanitas.';
+  $('ww-ovt').textContent = 'Your memento is ready.'; $('ww-ovrip').hidden = true;
+  $('ww-buildstatus').textContent = state.objs.length + ' objects from ' + new Set(state.objs.map(o => o.museum)).size + ' collections now live on your map. Tap any one to see it up close, then see your memento.';
   $('ww-build').disabled = false; $('ww-auto').disabled = false;
   $('ww-build').textContent = 'Try other objects'; $('ww-build').className = 'ghost'; $('ww-see').className = ''; $('ww-see').hidden = false;
   $('ww-see').parentNode.prepend($('ww-see'));
@@ -1231,29 +1259,29 @@ $('ww-pen2').onclick = e => { e.preventDefault(); pickUpPen(true); };
 let memFile = null;
 $('ww-share').onclick = async () => {
   const st = $('ww-pcstatus'), btn = $('ww-share');
-  const city = state.place.name.split(',')[0].trim(), text = 'My memento terrae from ' + city + ': ' + $('ww-vtitle').textContent + '. Find yours: https://' + SITE;
+  const city = state.place.name.split(',')[0].trim(), text = 'The world\u2019s museums answered my map of ' + city + '. Make your own memento terrae \u2192 https://' + SITE;
   if (memFile) { try { await navigator.share({ files: [memFile], title: 'Memento Terrae', text }); st.textContent = ''; } catch (e) {} memFile = null; btn.textContent = 'Share it'; return; }
-  if (btn.disabled) return; btn.disabled = true; st.textContent = 'Making your vanitas…';
+  if (btn.disabled) return; btn.disabled = true; st.textContent = 'Making your memento…';
   try {
     const blob = await memImage('png'), file = new File([blob], memName('png'), { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try { await navigator.share({ files: [file], title: 'Memento Terrae', text }); st.textContent = ''; }
-      catch (e) { if (e && e.name === 'NotAllowedError') { memFile = file; btn.textContent = 'Tap to share ↗'; st.textContent = 'Your vanitas is ready. Tap the button again to share it.'; } else st.textContent = ''; }
+      catch (e) { if (e && e.name === 'NotAllowedError') { memFile = file; btn.textContent = 'Tap to share ↗'; st.textContent = 'Your memento is ready. Tap the button again to share it.'; } else st.textContent = ''; }
     } else {
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = memName('png'); document.body.append(a); a.click(); a.remove();
       st.textContent = 'Your memento is saved as a picture, ready to post, text or print.';
     }
-  } catch (e) { st.textContent = 'Sorry, your vanitas could not be made this time. Please try again.'; }
+  } catch (e) { st.textContent = 'Sorry, your memento could not be made this time. Please try again.'; }
   finally { btn.disabled = false; }
 };
 $('ww-print').onclick = async () => {
   const st = $('ww-pcstatus'), btn = $('ww-print');
-  if (btn.disabled) return; btn.disabled = true; st.textContent = 'Making your vanitas\u2026';
+  if (btn.disabled) return; btn.disabled = true; st.textContent = 'Making your memento\u2026';
   try {
     const blob = await memImage('png'), a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = memName('png'); document.body.append(a); a.click(); a.remove();
     st.textContent = 'Your memento is saved as a picture, ready to post, text or print.';
-  } catch (e) { st.textContent = 'Sorry, your vanitas could not be made this time. Please try again.'; }
+  } catch (e) { st.textContent = 'Sorry, your memento could not be made this time. Please try again.'; }
   finally { btn.disabled = false; }
 };
 $('ww-email').onclick = () => {
@@ -1396,10 +1424,22 @@ function readVanitas() {
   const v = VAN[hearth] || VAN.calm;
   return { hearth, v, spread, habitat: top[0], title: 'The ' + v.fig };
 }
+function shortTitle(o) {
+  let t = String(o.title || '').replace(/\s+/g, ' ').trim();
+  if (!t || /^[A-Z0-9]{2,}[-_ .]?[A-Za-z0-9-]*\d{3,}[A-Za-z0-9-]*$/.test(t) || /^[A-Z]{2,5}-\d/.test(t)) t = o.medium || o.maker || 'Untitled';
+  if (t.length > 60) { const s1 = t.split(/(?<=[.;:])\s/)[0]; t = s1.length >= 12 && s1.length <= 60 ? s1 : t.slice(0, 58).replace(/\s+\S*$/, '') + '\u2026'; }
+  return t.replace(/[.,;:]$/, '');
+}
 function layTable() {
   $('ww-pc').querySelectorAll('.tab-tag.extra').forEach(t => t.remove());
   const box = $('ww-vthumbs'), svg = $('ww-thread'); box.innerHTML = ''; svg.innerHTML = '';
-  try { $('ww-tdate').textContent = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); } catch (e) {}
+  const now = new Date(), dstr = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }), city = state.place.name.split(',')[0].trim();
+  $('ww-tdate').textContent = dstr;
+  let h = 0; for (const c of city + yours.map(it => it.o.id).join('|') + now.getTime()) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const pad = n => String(n).padStart(2, '0');
+  $('ww-tno').textContent = 'No. ' + now.getFullYear() + '\u00b7' + pad(now.getMonth() + 1) + pad(now.getDate()) + '\u00b7' + String(h % 10000).padStart(4, '0');
+  $('ww-gift').textContent = 'This is your memento terrae: ' + yours.length + ' objects from the world\u2019s collections, placed by you in ' + city + ' on ' + dstr + '. No one else has this one.';
+  setTimeout(() => { $('ww-pcstatus').textContent = 'Type a label for your memento: a name, a date, a person.'; $('ww-sig').classList.add('glow'); }, 600);
   const CX = 500, CY = 360;
   const dot = it => [(it.mx || .5) * 1000, (it.my || .5) * 666.7];
   const SLOTS = [[70, 90], [70, 245], [70, 400], [70, 555], [930, 90], [930, 245], [930, 400], [930, 555]];
@@ -1421,11 +1461,11 @@ function layTable() {
     lines += '<circle cx="' + (dx + 1.5).toFixed(1) + '" cy="' + (dy + 3).toFixed(1) + '" r="6" fill="#000" fill-opacity=".3" filter="url(#tw-sh)"/><circle cx="' + dx.toFixed(1) + '" cy="' + dy.toFixed(1) + '" r="5.6" fill="url(#tw-pin)" stroke="#5a3f14" stroke-width=".6"/><circle cx="' + (dx - 1.6).toFixed(1) + '" cy="' + (dy - 1.8).toFixed(1) + '" r="1.5" fill="#fff" fill-opacity=".75"/>';
     const b = document.createElement('button'), fr = document.createElement('span'), im = document.createElement('img'), cap = document.createElement('span'), w = document.createElement('b'), t = document.createElement('i');
     b.type = 'button'; fr.className = 'tab-fr'; cap.className = 'tab-cap'; im.alt = ''; im.src = p.it.o.img;
-    w.textContent = p.it.label; t.textContent = String(p.it.o.title || '').replace(/\s+/g, ' ').trim();
+    w.textContent = p.it.label; t.textContent = shortTitle(p.it.o);
     const loc = document.createElement('em'); const nm = (state.names && state.names[p.it.key]) || ''; loc.textContent = nm ? 'at ' + String(nm).split(',')[0] : '';
     b.style.cssText = 'left:' + ((x - 55) / 10) + 'cqw;top:' + ((y - 62) / 10) + 'cqw';
     b.setAttribute('aria-label', p.it.label + ': ' + t.textContent + '. Tap to see it larger and where it lives.');
-    fr.append(im); cap.append(w, t); if (loc.textContent) cap.append(loc); b.append(fr, cap); b.onclick = () => openCard(p.it.o); box.append(b);
+    fr.append(im); cap.append(w, t); if (loc.textContent) cap.append(loc); if (p.it.o.audio) { const sn = document.createElement('span'); sn.className = 'tab-snd'; sn.textContent = '\u266a listen'; cap.append(sn); } b.append(fr, cap); b.onclick = () => openCard(p.it.o); box.append(b);
   });
   svg.innerHTML = '<defs><filter id="tw-sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter><radialGradient id="tw-pin" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#f6dc8e"/><stop offset=".55" stop-color="#b88a2e"/><stop offset="1" stop-color="#6b4a12"/></radialGradient></defs>' + lines;
 }
@@ -1516,6 +1556,9 @@ function renderExplore() {
 }
 renderExplore();
 $('ww-toexplore').onclick = () => goTo(3);
+$('ww-morebtn').onclick = () => { const m = $('ww-more'), open = m.hidden; m.hidden = !open; $('ww-morebtn').setAttribute('aria-expanded', open); $('ww-morebtn').hidden = open; };
+$('ww-zoom').onclick = e => { e.stopPropagation(); $('ww-pcflip').classList.toggle('big'); $('ww-zoom').textContent = $('ww-pcflip').classList.contains('big') ? '\u2715' : '\u2922'; };
+$('ww-pcflip').addEventListener('click', e => { if (e.target === $('ww-pcflip') && $('ww-pcflip').classList.contains('big')) { $('ww-pcflip').classList.remove('big'); $('ww-zoom').textContent = '\u2922'; } });
 $('ww-restart').onclick = () => { location.href = location.pathname + '?new=' + Date.now(); };
 const closeCard = () => { const pa = document.querySelector('#ww-caudio audio'); if (pa) pa.pause(); $('ww-card').classList.remove('on'); $('ww-about').classList.remove('on'); $('ww-shade').classList.remove('on'); };
 $('ww-aboutbtn').onclick = () => { $('ww-about').classList.add('on'); $('ww-shade').classList.add('on'); $('ww-aboutx').focus(); };
